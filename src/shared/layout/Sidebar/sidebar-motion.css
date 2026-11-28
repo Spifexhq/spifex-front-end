@@ -111,6 +111,12 @@
     visibility: visible;
     transition-delay: 0s;
   }
+  /* Keep the close button clear of the product title on the drawer header. */
+  .sidebar-motion[data-mobile="true"] .sidebar-header {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 10px;
+    width: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sidebar-mobile-backdrop, .sidebar-motion[data-mobile="true"] { transition: none; }
