@@ -266,8 +266,6 @@
   "receivable": "Entrée · à recevoir",
   "payable": "Sortie · à payer",
   "untitledTransaction": "Transaction sans titre",
-  "baseAmount": "Montant dans la devise de l'espace",
-  "bankAmount": "Montant sur le compte",
   "exchangeRate": "Taux de change",
   "transactionAmount": "Montant initial",
   "settlement": "Règlement",

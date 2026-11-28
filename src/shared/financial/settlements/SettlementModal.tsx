@@ -1,7 +1,7 @@
 import SegmentedControl from "@/shared/ui/SegmentedControl";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import FloatingDialog, { DialogSkeleton } from "@/components/Modal/FloatingDialog";
 import Button from "@/shared/ui/Button";
 import Checkbox from "@/shared/ui/Checkbox";
@@ -34,7 +34,22 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
   const [dirty, setDirty] = useState(false), [discard, setDiscard] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null);
   const [removed, setRemoved] = useState<SettlementDraft | null>(null);
   const submitting = useRef(false), formRef = useRef<HTMLFormElement>(null), alertRef = useRef<HTMLDivElement>(null);
-  const filtered = useMemo(() => rows.filter(row => (!search || `${row.description} ${row.dueDate}`.toLowerCase().includes(search.toLowerCase())) && (filter === "all" || (filter === "issues" ? Boolean(draftIssue(row,banks)) : filter === "unassigned" ? !row.bankId : row.tx === filter))), [rows, search, filter, banks]);
+  const filterOptions = useMemo(() => [
+    { id: "all", label: t("batch.filter.all") },
+    { id: "unassigned", label: t("batch.filter.unassigned") },
+    { id: "credit", label: t("batch.filter.credit") },
+    { id: "debit", label: t("batch.filter.debit") },
+    { id: "issues", label: t("batch.filter.issues") },
+    ...banks.map(bank => ({ id: `bank:${bank.id}`, label: `${bank.institution} · ${bank.currency}` })),
+  ], [banks, t]);
+  const filtered = useMemo(() => rows.filter(row => {
+    if (search && !`${row.description} ${row.dueDate}`.toLowerCase().includes(search.toLowerCase())) return false;
+    if (filter === "all") return true;
+    if (filter === "issues") return Boolean(draftIssue(row, banks));
+    if (filter === "unassigned") return !row.bankId;
+    if (filter.startsWith("bank:")) return row.bankId === filter.slice(5);
+    return row.tx === filter;
+  }), [rows, search, filter, banks]);
   const selection = useShiftSelect(filtered, row => row.id);
   const checked = new Set(selection.selectedIds);
   const resetSelection = useRef(selection.clearSelection); resetSelection.current = selection.clearSelection;
@@ -86,11 +101,78 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
     {loading ? <DialogSkeleton fields={7} label={t("batch.loading")} /> : draft.error || banksData.error ? <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><p>{draft.error?t("batch.loadError"):banksData.error}</p><Button type="button" className="mt-3" variant="secondary" onClick={()=>{if(draft.error) draft.retry();onRetryBanks?.();}}>{t("batch.retry")}</Button></div> : <div id="settlement-panel" role="tabpanel" aria-labelledby={`settlement-${tab}`} className="space-y-4 [&_button]:min-h-11 [&_input:not([type=checkbox])]:min-h-11 sm:[&_button]:min-h-8 sm:[&_input:not([type=checkbox])]:min-h-8">
       {error && <div ref={alertRef} tabIndex={-1} role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs leading-5 text-rose-800">{error}<p>{t("batch.retained")}</p><Button type="button" variant="secondary" className="mt-2" onClick={()=>{draft.refreshBalances();onRetryBanks?.();setError(null);setTab("prepare");}}>{t("batch.reloadBalances")}</Button></div>}
       {tab==="prepare" ? <>
-        <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50/60 p-3"><p className="text-xs font-medium text-slate-600">{t("batch.applyTo",{count:target.length})}</p><div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0">{bankSelect(chosen,setBankId,t("banks.title"))}</div><Button type="button" variant="secondary" disabled={!chosen || !target.length} onClick={()=>apply(row=>({...row,bankId:chosen!.id}))}>{t("batch.assignBank")}</Button></div><div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0 space-y-2"><p className="text-xs font-medium text-slate-600">{t("batch.date")}</p><SegmentedControl<"custom" | "due"> value={dateMode} onChange={setDateMode} label={t("batch.date")} items={[{value:"custom",label:t("batch.customDate")},{value:"due",label:t("batch.useDueDate")}]}/>{dateMode === "custom" ? <div className="max-w-52"><Input kind="date" size="sm" value={date} onValueChange={setDate} aria-label={t("batch.date")}/></div> : <p className="text-[11px] leading-5 text-slate-500">{t("batch.dueDateHelp")}</p>}</div><Button type="button" variant="secondary" disabled={(dateMode === "custom" && !date) || !target.length} onClick={()=>apply(row=>applySettlementDate(row,dateMode,date))}>{t("actions.bulkDate")}</Button></div><details className="mt-3 text-xs text-slate-500"><summary className="cursor-pointer">{t("batch.partialTools")}</summary><div className="mt-3 flex flex-wrap items-end gap-2"><div className="w-28"><Input kind="text" size="sm" inputMode="decimal" label={t("batch.percent")} value={percent} onChange={event=>setPercent(event.target.value.replace(",","."))}/></div><Button type="button" variant="secondary" disabled={!target.length || (cents(percent)??0n)<=0n || (cents(percent)??0n)>10000n} onClick={()=>apply(row=>applyPercentage(row,percent))}>{t("batch.applyPercent")}</Button><Button type="button" variant="secondary" disabled={!target.length} onClick={()=>apply(row=>({...row,amount:row.remaining}))}>{t("batch.full")}</Button></div></details><p className="mt-3 text-[11px] leading-5 text-slate-400">{t("batch.selectionHelp")}</p></div>
-        <div className="grid gap-2 sm:grid-cols-[1fr_220px]"><Input kind="text" size="sm" aria-label={t("batch.search")} placeholder={t("batch.search")} value={search} onChange={event=>setSearch(event.target.value)}/><Select<{id:string;label:string}> items={["all","unassigned","credit","debit","issues"].map(id=>({id,label:t(`batch.filter.${id}`)}))} selected={[{id:filter,label:t(`batch.filter.${filter}`)}]} onChange={items=>setFilter(items[0]?.id||"all")} getItemKey={item=>item.id} getItemLabel={item=>item.label} singleSelect hideFilter size="sm" /></div>
+        <div className="space-y-4">
+          <p className="text-xs font-medium text-slate-600">{t("batch.applyTo",{count:target.length})}</p>
+          <div className="grid gap-3 lg:grid-cols-2">
+            <section className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+              <h3 className="text-xs font-semibold text-slate-700">{t("batch.banksCard")}</h3>
+              <div className="flex items-end gap-2">
+                <div className="min-w-0 flex-1">{bankSelect(chosen,setBankId,t("batch.bankField"))}</div>
+                <Button type="button" variant="secondary" disabled={!chosen || !target.length} onClick={()=>apply(row=>({...row,bankId:chosen!.id}))}>{t("batch.assignBank")}</Button>
+              </div>
+            </section>
+            <section className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+              <h3 className="text-xs font-semibold text-slate-700">{t("batch.datesCard")}</h3>
+              <SegmentedControl<"custom" | "due"> value={dateMode} onChange={setDateMode} label={t("batch.date")} items={[{value:"custom",label:t("batch.customDate")},{value:"due",label:t("batch.useDueDate")}]}/>
+              <div className="flex items-end gap-2">
+                {dateMode === "custom" ? <div className="min-w-0 flex-1"><Input kind="date" size="sm" value={date} onValueChange={setDate} aria-label={t("batch.date")}/></div> : <p className="min-w-0 flex-1 text-[11px] leading-5 text-slate-500">{t("batch.dueDateHelp")}</p>}
+                <Button type="button" variant="secondary" disabled={(dateMode === "custom" && !date) || !target.length} onClick={()=>apply(row=>applySettlementDate(row,dateMode,date))}>{t("actions.bulkDate")}</Button>
+              </div>
+            </section>
+          </div>
+          <details className="text-xs text-slate-500"><summary className="cursor-pointer">{t("batch.partialTools")}</summary><div className="mt-3 flex flex-wrap items-end gap-2"><div className="w-28"><Input kind="text" size="sm" inputMode="decimal" label={t("batch.percent")} value={percent} onChange={event=>setPercent(event.target.value.replace(",","."))}/></div><Button type="button" variant="secondary" disabled={!target.length || (cents(percent)??0n)<=0n || (cents(percent)??0n)>10000n} onClick={()=>apply(row=>applyPercentage(row,percent))}>{t("batch.applyPercent")}</Button><Button type="button" variant="secondary" disabled={!target.length} onClick={()=>apply(row=>({...row,amount:row.remaining}))}>{t("batch.full")}</Button></div></details>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-[1fr_220px]"><Input kind="text" size="sm" aria-label={t("batch.search")} placeholder={t("batch.search")} value={search} onChange={event=>setSearch(event.target.value)}/><Select<{id:string;label:string}> items={filterOptions} selected={[filterOptions.find(option=>option.id===filter) ?? filterOptions[0]]} onChange={items=>setFilter(items[0]?.id||"all")} getItemKey={item=>item.id} getItemLabel={item=>item.label} singleSelect hideFilter size="sm" /></div>
         {removed && <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-500"><span>{t("batch.removed")}</span><Button type="button" size="sm" variant="secondary" onClick={()=>{setRows(previous=>[...previous,removed]);setRemoved(null);}}>{t("batch.undo")}</Button></div>}
         <section className="overflow-hidden rounded-lg border border-slate-200"><div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500"><Checkbox checked={filtered.length>0 && filtered.every(row=>checked.has(row.id))} indeterminate={filtered.some(row=>checked.has(row.id)) && !filtered.every(row=>checked.has(row.id))} onChange={()=>selection.setSelectedIds(filtered.every(row=>checked.has(row.id))?selection.selectedIds.filter(id=>!filtered.some(row=>row.id===id)):[...new Set([...selection.selectedIds,...filtered.map(row=>row.id)])])} aria-label={t("batch.selectMatching")}/><span>{t("batch.matching",{count:filtered.length,selected:selection.selectedIds.length})}</span>{selection.selectedIds.length>0 && <button type="button" className="ml-auto min-h-8 underline" onClick={selection.clearSelection}>{t("batch.clear")}</button>}</div>
-          <div className="divide-y divide-slate-100">{visible.map(row=>{const issue=draftIssue(row,banks);const rowBank=banks.find(bank=>bank.id===row.bankId);const cross=!!rowBank&&!!row.currency&&!!rowBank.currency&&row.currency.toUpperCase()!==rowBank.currency.toUpperCase();const previewAmount=row.fxMode==="bank"?row.bankAmount:row.fxMode==="rate"&&Number(row.rate)>0?(Number(row.amount)*Number(row.rate)).toFixed(2):"";return <div key={row.id} className="space-y-3 p-3"><div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center"><div className="flex items-start gap-3"><Checkbox checked={checked.has(row.id)} onClick={event=>selection.handleSelectRow(row.id,event)} aria-label={t("batch.selectEntry",{name:row.description})}/><div className="min-w-0 flex-1"><p className="truncate text-xs font-medium text-slate-800">{row.description||t("batch.untitled")}</p><p className="mt-1 text-[11px] text-slate-500">{formatDateFromISO(row.dueDate)} · {t(row.tx==="credit"?"batch.incoming":"batch.outgoing")} · {t("batch.remaining")} {formatCurrency(row.remaining,row.currency||undefined)}</p></div><button type="button" aria-label={t("batch.remove")} className="grid size-11 shrink-0 place-items-center rounded sm:size-9 text-slate-400 hover:bg-slate-50 hover:text-slate-700" onClick={()=>{setRows(previous=>previous.filter(item=>item.id!==row.id));selection.setSelectedIds(previous=>previous.filter(id=>id!==row.id));setRemoved(row);setDirty(true);}}><X size={15} aria-hidden="true" /></button></div><div className="grid gap-3 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">{bankSelect(rowBank,id=>edit(row.id,{bankId:id,rate:"",bankAmount:""}),t("banks.title"))}<Input kind="date" size="sm" label={t("batch.date")} value={row.date} onValueChange={(value: string)=>edit(row.id,{date:value})}/><Input kind="amount" currency={row.currency||undefined} size="sm" label={t("batch.payAmount")} value={row.amount} onValueChange={(value: string)=>edit(row.id,{amount:value})}/></div></div>{cross&&supportsReferenceRate&&<div className="space-y-3 rounded-md border border-slate-200 bg-slate-50/60 p-3 lg:ml-8"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[11px] font-medium text-slate-600">{t("batch.fx.title",{from:row.currency,to:rowBank.currency})}</p><SegmentedControl<"auto"|"rate"|"bank"> value={row.fxMode} onChange={value=>edit(row.id,{fxMode:value})} label={t("batch.fx.title",{from:row.currency,to:rowBank.currency})} items={[{value:"auto",label:t("batch.fx.auto")},{value:"rate",label:t("batch.fx.rate")},{value:"bank",label:t("batch.fx.bank")}]}/></div>{row.fxMode==="rate"&&<div className="max-w-56"><Input kind="text" inputMode="decimal" size="sm" label={t("batch.fx.rateLabel",{from:row.currency,to:rowBank.currency})} value={row.rate} onChange={event=>edit(row.id,{rate:event.target.value})}/></div>}{row.fxMode==="bank"&&<div className="max-w-56"><Input kind="amount" currency={rowBank.currency} size="sm" label={t("batch.fx.bankLabel",{to:rowBank.currency})} value={row.bankAmount} onValueChange={(value: string)=>edit(row.id,{bankAmount:value})}/></div>}{row.fxMode==="auto"?<p className="text-[11px] text-slate-500">{t("batch.fx.autoHelp")}</p>:previewAmount&&(cents(previewAmount)??0n)>0n?<p className="text-[11px] font-medium text-slate-700">{t("batch.fx.preview",{amount:formatCurrency(row.amount,row.currency||undefined),bank:formatCurrency(previewAmount,rowBank.currency)})}</p>:null}</div>}{issue && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}</div>;})}{!visible.length && <p className="p-6 text-center text-xs text-slate-400">{t("batch.noMatches")}</p>}</div>
+          <div className="divide-y divide-slate-100">
+            {visible.map(row => {
+              const issue = draftIssue(row, banks);
+              const rowBank = banks.find(bank => bank.id === row.bankId);
+              const cross = !!rowBank && !!row.currency && !!rowBank.currency && row.currency.toUpperCase() !== rowBank.currency.toUpperCase();
+              const previewAmount = row.fxMode === "bank" ? row.bankAmount : row.fxMode === "rate" && Number(row.rate) > 0 ? (Number(row.amount) * Number(row.rate)).toFixed(2) : "";
+              return (
+                <div key={row.id} className="space-y-3 p-3">
+                  <div className="flex items-start gap-3">
+                    <Checkbox checked={checked.has(row.id)} onClick={event=>selection.handleSelectRow(row.id,event)} aria-label={t("batch.selectEntry",{name:row.description})}/>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-medium text-slate-800">{row.description || t("batch.untitled")}</p>
+                      <p className="mt-1 text-[11px] text-slate-500">{formatDateFromISO(row.dueDate)} · {t(row.tx === "credit" ? "batch.incoming" : "batch.outgoing")} · {t("batch.remaining")} {formatCurrency(row.remaining, row.currency || undefined)}</p>
+                    </div>
+                    <button type="button" aria-label={t("batch.remove")} title={t("batch.remove")} className="grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600" onClick={()=>{setRows(previous=>previous.filter(item=>item.id!==row.id));selection.setSelectedIds(previous=>previous.filter(id=>id!==row.id));setRemoved(row);setDirty(true);}}>
+                      <Trash2 size={16} aria-hidden="true"/>
+                    </button>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                    {bankSelect(rowBank,id=>edit(row.id,{bankId:id,rate:"",bankAmount:""}),t("batch.bankField"))}
+                    <Input kind="date" size="sm" label={t("batch.date")} value={row.date} onValueChange={(value: string)=>edit(row.id,{date:value})}/>
+                    <Input kind="amount" currency={row.currency || undefined} size="sm" label={t("batch.payAmount")} value={row.amount} onValueChange={(value: string)=>edit(row.id,{amount:value})}/>
+                  </div>
+                  {cross && supportsReferenceRate && (
+                    <div className="space-y-3 rounded-md border border-slate-200 bg-slate-50/60 p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[11px] font-medium text-slate-600">{t("batch.fx.title",{from:row.currency,to:rowBank.currency})}</p>
+                        <SegmentedControl<"auto"|"rate"|"bank"> value={row.fxMode} onChange={value=>edit(row.id,{fxMode:value})} label={t("batch.fx.title",{from:row.currency,to:rowBank.currency})} items={[{value:"auto",label:t("batch.fx.auto")},{value:"rate",label:t("batch.fx.rate")},{value:"bank",label:t("batch.fx.bank")}]}/>
+                      </div>
+                      {row.fxMode === "rate" && (
+                        <div className="max-w-56"><Input kind="text" inputMode="decimal" size="sm" label={t("batch.fx.rateLabel",{from:row.currency,to:rowBank.currency})} value={row.rate} onChange={event=>edit(row.id,{rate:event.target.value})}/></div>
+                      )}
+                      {row.fxMode === "bank" && (
+                        <div className="max-w-56"><Input kind="amount" currency={rowBank.currency} size="sm" label={t("batch.fx.bankLabel",{to:rowBank.currency})} value={row.bankAmount} onValueChange={(value: string)=>edit(row.id,{bankAmount:value})}/></div>
+                      )}
+                      {row.fxMode === "auto"
+                        ? <p className="text-[11px] text-slate-500">{t("batch.fx.autoHelp")}</p>
+                        : previewAmount && (cents(previewAmount) ?? 0n) > 0n
+                          ? <p className="text-[11px] font-medium text-slate-700">{t("batch.fx.preview",{amount:formatCurrency(row.amount,row.currency || undefined),bank:formatCurrency(previewAmount,rowBank.currency)})}</p>
+                          : null}
+                    </div>
+                  )}
+                  {issue && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}
+                </div>
+              );
+            })}
+            {!visible.length && <p className="p-6 text-center text-xs text-slate-400">{t("batch.noMatches")}</p>}
+          </div>
           <div className="flex items-center justify-between border-t border-slate-100 px-3 py-2 text-xs text-slate-500"><span>{t("batch.pageRange",{start:pageIndex*PAGE_SIZE+(visible.length?1:0),end:pageIndex*PAGE_SIZE+visible.length,count:filtered.length})}</span><div className="flex gap-1"><Button type="button" size="sm" variant="secondary" disabled={!pageIndex} aria-label={t("batch.previous")} onClick={()=>setPage(pageIndex-1)}><ChevronLeft size={15} aria-hidden="true" /></Button><Button type="button" size="sm" variant="secondary" disabled={(pageIndex+1)*PAGE_SIZE>=filtered.length} aria-label={t("batch.next")} onClick={()=>setPage(pageIndex+1)}><ChevronRight size={15} aria-hidden="true" /></Button></div></div>
         </section>
       </> : <><div className="rounded-lg border border-slate-200 bg-slate-50 p-4"><p className="text-sm font-semibold text-slate-800">{t("batch.reviewTitle",{count:rows.length})}</p><p className="mt-2 text-xs leading-5 text-slate-500">{t("batch.reviewHelp",{count:partials})}</p></div>{issues.length>0 && <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><p>{t("batch.resolve",{count:issues.length})}</p><Button type="button" className="mt-2" variant="secondary" onClick={()=>{setFilter("issues");setSearch("");setTab("prepare");selection.clearSelection();}}>{t("batch.showIssues")}</Button></div>}{banks.map(bank=>{const group=bankSummary(rows,bank.id);return group.count>0 && <section key={bank.id} className="rounded-lg border border-slate-200 p-4"><h3 className="text-xs font-semibold text-slate-800">{bankLabel(bank)}</h3><p className="mt-1 text-[11px] text-slate-400">{t("batch.entriesCount",{count:group.count})}</p>{group.currencies.map(currency=><div key={currency.currency} className="mt-4"><p className="text-[11px] font-medium text-slate-600">{t("batch.inCurrency",{currency:currency.currency})}</p><div className="mt-2 grid grid-cols-3 gap-3">{([['incoming',currency.incoming],['outgoing',currency.outgoing],['net',currency.net]] as const).map(([label,value])=><div key={label}><p className="text-[11px] text-slate-500">{t(`batch.${label}`)}</p><p className="mt-1 break-words text-sm font-semibold tabular-nums text-slate-800">{formatCurrency(value,currency.currency)}</p></div>)}</div></div>)}</section>;})}</>}

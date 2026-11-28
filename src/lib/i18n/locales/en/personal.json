@@ -266,8 +266,6 @@
   "receivable": "Incoming · receivable",
   "payable": "Outgoing · payable",
   "untitledTransaction": "Untitled transaction",
-  "baseAmount": "Workspace amount",
-  "bankAmount": "Amount in account",
   "exchangeRate": "Exchange rate",
   "transactionAmount": "Original transaction amount",
   "settlement": "Settlement",

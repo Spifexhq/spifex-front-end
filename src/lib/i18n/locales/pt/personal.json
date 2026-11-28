@@ -266,8 +266,6 @@
   "receivable": "Entrada · a receber",
   "payable": "Saída · a pagar",
   "untitledTransaction": "Movimento sem descrição",
-  "baseAmount": "Montante na moeda do espaço",
-  "bankAmount": "Montante na conta",
   "exchangeRate": "Taxa de câmbio",
   "transactionAmount": "Montante original",
   "settlement": "Liquidação",
