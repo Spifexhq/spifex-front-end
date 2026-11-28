@@ -61,6 +61,8 @@ function normalizeRows(items: TableItem[], baseCurrency: string): FinancialActiv
         direction,
         currency: transfer ? baseCurrency : item.currency || baseCurrency,
         baseAmount: transfer ? null : item.base_amount == null ? null : Math.abs(dec(item.base_amount)),
+        bankAmount: transfer || item.bank_amount == null ? null : Math.abs(dec(item.bank_amount)),
+        bankCurrency: transfer ? null : item.bank_currency || null,
         installmentIndex: transfer ? null : item.installment_index,
         installmentCount: transfer ? null : item.installment_count,
         bankName: transfer ? `${item.source_bank_name || ""} → ${item.destination_bank_name || ""}` : item.bank_name,

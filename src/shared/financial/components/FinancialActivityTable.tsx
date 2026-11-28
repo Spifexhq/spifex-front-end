@@ -15,6 +15,8 @@ export type FinancialActivityRecord<T> = {
   direction: "credit" | "debit" | "transfer";
   currency?: string | null;
   baseAmount?: number | null;
+  bankAmount?: number | null;
+  bankCurrency?: string | null;
   installmentIndex?: number | null;
   installmentCount?: number | null;
   bankName?: string | null;
@@ -99,9 +101,15 @@ export default function FinancialActivityTable<T>({ records, newestFirst = false
         const baseAbsolute = row.record?.baseAmount ?? Math.abs(row.amount);
         const baseSigned = row.amount < 0 ? -baseAbsolute : baseAbsolute;
         const native = row.record?.currency;
-        const showNative = !!native && native.toUpperCase() !== currency.toUpperCase() && row.record?.baseAmount != null && row.amount !== 0;
+        const bank = row.record?.bankAmount == null ? null : {
+          amount: row.amount < 0 ? -Math.abs(row.record.bankAmount) : Math.abs(row.record.bankAmount),
+          currency: row.record.bankCurrency || currency,
+        };
+        const showBank = row.record?.activityKind === "settlement" && !!bank && bank.currency.toUpperCase() !== currency.toUpperCase();
+        const showNative = !showBank && !!native && native.toUpperCase() !== currency.toUpperCase() && row.record?.baseAmount != null && row.amount !== 0;
         return <span className={`font-medium tabular-nums ${row.record?.direction === "transfer" || row.amount === 0 ? "text-gray-700" : row.amount > 0 ? "text-emerald-700" : "text-rose-700"}`}>
           <span className="block">{formatCurrency(baseSigned, currency)}</span>
+          {showBank && bank && <span className="block text-[10px] font-normal text-gray-500">{formatCurrency(bank.amount, bank.currency)}</span>}
           {showNative && <span className="block text-[10px] font-normal text-gray-500">{formatCurrency(row.amount, native)}</span>}
         </span>;
       },

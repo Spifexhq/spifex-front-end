@@ -28,7 +28,7 @@ import {
   reloadStoredIdentity,
 } from "@/lib/tokens";
 
-import { clearHttpCaches, AUTH_SYNC_EVENT, SUBSCRIPTION_BLOCKED_EVENT } from "@/core/api/http";
+import { clearHttpCaches, refreshAccess, AUTH_SYNC_EVENT, SUBSCRIPTION_BLOCKED_EVENT } from "@/core/api/http";
 import type { ApiErrorBody } from "@/models/Api";
 import type { SignInResponse, MfaRequiredPayload } from "@/models/auth/auth";
 
@@ -224,6 +224,9 @@ export const useAuth = () => {
           // using the HttpOnly refresh/session cookies.
           do {
             syncQueued.current = false;
+            // Recover the memory-only access token before the profile probe so a
+            // valid cookie-backed session does not produce a spurious 401.
+            if (!getAccess()) await refreshAccess();
             const res = await api.getUser();
             if (generation !== getAuthGeneration()) return;
             applyUserSnapshot(res.data);
