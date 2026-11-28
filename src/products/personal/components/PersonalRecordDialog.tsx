@@ -52,6 +52,9 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const [activeTab, setActiveTab] = useState<"details" | "currency" | "recurrence">("details");
   const [fxMode, setFxMode] = useState<"rate" | "base">("rate");
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
+  const [fxRate, setFxRate] = useState("");
+  const [fxTarget, setFxTarget] = useState("");
+  const fxRequestRef = useRef(0);
   // The auth snapshot can briefly lag behind a mode toggle. Confirm the mode
   // with the server so a foreign-currency entry is never blocked by stale UI
   // state, and keep existing foreign records editable.
@@ -164,13 +167,25 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const update = (name: string, value: string) => setForm(previous => ({ ...previous, [name]: value }));
   const baseCurrency = currency.toUpperCase();
   const selectedCurrency = (form.currency || currency).toUpperCase();
-  const isForeignCurrency = selectedCurrency !== baseCurrency;
-  const amountValue = Number(form.amount || 0);
-  const fxRateValue = Number(form.exchange_rate || 0);
-  const fxBaseValue = Number(form.base_amount || 0);
-  const fxPreviewBase = fxMode === "rate"
-    ? (fxRateValue > 0 && amountValue > 0 ? amountValue * fxRateValue : null)
-    : (fxBaseValue > 0 ? fxBaseValue : null);
+  const recordCurrency = (
+    record && "currency" in record && record.currency
+      ? record.currency
+      : baseCurrency
+  ).toUpperCase();
+  const currencyChanged = !!record && selectedCurrency !== recordCurrency;
+  const amountCurrency = record && currencyChanged ? recordCurrency : selectedCurrency;
+  const recordBaseAmount = record && "base_amount" in record && record.base_amount != null
+    ? Number(record.base_amount)
+    : recordCurrency === baseCurrency
+      ? Number((record && "amount" in record ? record.amount : form.amount) || 0)
+      : Number(form.amount || 0);
+  const fxSourceAmount = recordBaseAmount > 0 ? recordBaseAmount : Number(form.amount || 0);
+  const fxRateValue = Number(fxRate || 0);
+  const fxTargetValue = Number(fxTarget || 0);
+  const fxConverted = fxMode === "rate"
+    ? (fxRateValue > 0 && fxSourceAmount > 0 ? fxSourceAmount * fxRateValue : null)
+    : (fxTargetValue > 0 ? fxTargetValue : null);
+  const fxNeedsTarget = !!record && currencyChanged && selectedCurrency !== baseCurrency;
   const isDirty = useMemo(
     () => JSON.stringify(form) !== baselineRef.current || pendingAttachments.length > 0,
     [form, pendingAttachments]
@@ -184,7 +199,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     closeDialog();
   };
   const text = (name: string, required = true) => <Input key={name} kind="text" label={t(name)} value={form[name] || ""} required={required} maxLength={name === "notes" ? 500 : 120} disabled={busy} onChange={event => update(name, event.target.value)} />;
-  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute"} currency={kind === "transactions" ? form.currency || currency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
+  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute"} currency={kind === "transactions" ? amountCurrency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy || (kind === "transactions" && !!record && currencyChanged)} onValueChange={(value: string) => update(name, value)} />;
   const date = (name: string, required = true) => <Input key={name} kind="date" label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
   const options = (name: string, values: { id: string; name: string }[], optional = false) => {
     const items = optional ? [{ id: "", name: t(name === "category_id" ? "allCategories" : "choose") }, ...values] : values;
@@ -195,17 +210,26 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     event.preventDefault();
     if (busy || lock.current || loading || optionsFailed) return;
     if (kind === "transactions" && !editLocked && !form.category_id) { setError(t("chooseCategory")); return; }
+    let transactionAmount = form.amount;
+    const fxPayload: Record<string, string> = {};
+    if (kind === "transactions" && record && !editLocked && currencyChanged) {
+      if (selectedCurrency === baseCurrency) {
+        transactionAmount = (fxSourceAmount > 0 ? fxSourceAmount : Number(form.amount || 0)).toFixed(2);
+      } else {
+        const converted = fxMode === "rate"
+          ? (fxRateValue > 0 ? fxSourceAmount * fxRateValue : null)
+          : (fxTargetValue > 0 ? fxTargetValue : null);
+        if (converted == null || converted <= 0) {
+          setError(t("fxRequired"));
+          return;
+        }
+        transactionAmount = converted.toFixed(2);
+        fxPayload.base_amount = fxSourceAmount.toFixed(2);
+      }
+    }
     lock.current = true;
     setBusy(true);
     setError("");
-    const fxPayload: Record<string, string> = {};
-    if (record && !editLocked && multiCurrency && isForeignCurrency) {
-      if (fxMode === "rate" && (form.exchange_rate || "").trim()) {
-        fxPayload.exchange_rate = (form.exchange_rate || "").trim();
-      } else if (fxMode === "base" && (form.base_amount || "").trim()) {
-        fxPayload.base_amount = (form.base_amount || "").trim();
-      }
-    }
     try {
       if (kind === "settle") await personalApi.settle(record!.id, { bank_id: form.bank_id, amount: form.amount || undefined, value_date: form.value_date, idempotency_key: key.current });
       else if (kind === "contribute") await personalApi.contribute(record!.id, { amount: form.amount, note: form.notes, idempotency_key: key.current });
@@ -214,8 +238,8 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         let payload: Record<string, unknown> = {};
         if (kind === "transactions") payload = {
           description: form.description, notes: form.notes,
-          ...(!editLocked ? { amount: form.amount, kind: form.kind, due_date: form.due_date, category_id: form.category_id || null } : {}),
-          ...(multiCurrency || record ? { currency: form.currency || currency } : {}),
+          ...(!editLocked ? { amount: transactionAmount, kind: form.kind, due_date: form.due_date, category_id: form.category_id || null } : {}),
+          ...(multiCurrency || record ? { currency: selectedCurrency } : {}),
           ...fxPayload,
           ...(!record ? {
             installment_count: form.recurrence_enabled === "true" ? Number(form.installment_count) : 1,
@@ -235,10 +259,11 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
           const versions = Object.fromEntries(series.rows.map(row => [row.id, row.version]));
           const data: Record<string, unknown> = { description: form.description, notes: form.notes };
           if (!editLocked) {
-            data.amount = form.amount;
+            data.amount = transactionAmount;
             data.due_date = form.due_date;
             if (form.category_id) data.cashflow_category = form.category_id;
-            if (multiCurrency) data.currency = form.currency || currency;
+            if (multiCurrency) data.currency = selectedCurrency;
+            if (fxPayload.base_amount) data.base_amount = fxPayload.base_amount;
           }
           await personalApi.editRecurrence(record.id, {
             ids: [record.id, ...selectedSeries],
@@ -328,8 +353,19 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
             const next = items[0]?.value;
             if (!next) return;
             update("currency", next);
-            update("exchange_rate", "");
-            update("base_amount", "");
+            setFxRate("");
+            setFxTarget("");
+            setFxMode("rate");
+            const target = next.toUpperCase();
+            if (record && target !== baseCurrency && fxSourceAmount > 0) {
+              const requestId = ++fxRequestRef.current;
+              void api.convertCurrency(baseCurrency, target, fxSourceAmount.toFixed(2))
+                .then(({ data }) => {
+                  if (requestId !== fxRequestRef.current) return;
+                  setFxRate(String(data.rate));
+                })
+                .catch(() => { /* Leave blank; the user can enter it manually. */ });
+            }
           }}
           getItemKey={option => option.value}
           getItemLabel={option => option.label}
@@ -339,8 +375,9 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
           disabled={busy || !multiCurrency || editLocked}
         />
         {editLocked && <p className="text-xs leading-6 text-slate-500">{t("lockedTransaction")}</p>}
-        {!editLocked && multiCurrency && record && isForeignCurrency && <section className="space-y-4 rounded-lg border border-slate-200 p-4">
-          <h3 className="text-xs font-semibold text-slate-700">{t("fxTitle", { currency: baseCurrency })}</h3>
+        {!editLocked && multiCurrency && fxNeedsTarget && <section className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <h3 className="text-xs font-semibold text-slate-700">{t("fxTitle", { currency: selectedCurrency })}</h3>
+          <p className="text-xs text-slate-600">{t("fxSource", { amount: formatCurrency(fxSourceAmount, baseCurrency), currency: baseCurrency })}</p>
           <SegmentedControl<"rate" | "base">
             id="personal-fx-mode"
             value={fxMode}
@@ -348,14 +385,13 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
             label={t("fxMode")}
             items={[
               { value: "rate", label: t("fxByRate"), panelId: "personal-record-panel" },
-              { value: "base", label: t("fxByAmount", { currency: baseCurrency }), panelId: "personal-record-panel" },
+              { value: "base", label: t("fxByAmount", { currency: selectedCurrency }), panelId: "personal-record-panel" },
             ]}
           />
           {fxMode === "rate"
-            ? <Input kind="text" type="number" step="0.0000000001" min="0" label={t("fxRateLabel", { from: selectedCurrency, to: baseCurrency })} value={form.exchange_rate || ""} onChange={event => update("exchange_rate", event.target.value)} disabled={busy} />
-            : <Input kind="amount" currency={baseCurrency} label={t("fxBaseAmountLabel", { currency: baseCurrency })} value={form.base_amount || ""} onValueChange={(value: string) => update("base_amount", value)} disabled={busy} />}
-          <p className="text-[11px] leading-5 text-slate-500">{t("fxReferenceHint")}</p>
-          {fxPreviewBase != null && amountValue > 0 && <p className="text-xs font-medium text-slate-700">{t("fxPreview", { amount: formatCurrency(amountValue, selectedCurrency), from: selectedCurrency, base: formatCurrency(fxPreviewBase, baseCurrency), to: baseCurrency })}</p>}
+            ? <Input kind="text" type="number" step="0.0000000001" min="0" label={t("fxRateLabel", { from: baseCurrency, to: selectedCurrency })} value={fxRate} onChange={event => setFxRate(event.target.value)} disabled={busy} />
+            : <Input kind="amount" currency={selectedCurrency} label={t("fxBaseAmountLabel", { currency: selectedCurrency })} value={fxTarget} onValueChange={(value: string) => setFxTarget(value)} disabled={busy} />}
+          {fxConverted != null && fxSourceAmount > 0 && <p className="text-xs font-medium text-slate-700">{t("fxPreview", { amount: formatCurrency(fxSourceAmount, baseCurrency), from: baseCurrency, base: formatCurrency(fxConverted, selectedCurrency), to: selectedCurrency })}</p>}
         </section>}
       </div>}
       {activeTab === "recurrence" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">

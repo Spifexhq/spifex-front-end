@@ -291,6 +291,13 @@ export const api = {
   getOrgCurrency: () =>
     request<OrgCurrencyResponse>("organizations/current/currency/", "GET"),
 
+  convertCurrency: (from: string, to: string, amount: string | number, date?: string) =>
+    request<{ from: string; to: string; amount: string; converted: string; rate: string; rate_date: string; provider: string; is_stale: boolean }>(
+      "exchange-rates/convert/",
+      "GET",
+      { from, to, amount, date },
+    ),
+
   updateOrgCurrency: (payload: UpdateOrgCurrencyRequest) =>
     request<OrgCurrencyResponse>("organizations/current/currency/", "PUT", payload),
 
