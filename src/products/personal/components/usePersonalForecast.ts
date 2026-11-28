@@ -12,7 +12,7 @@ export const loadPersonalForecast: ForecastLoader = async (window, filters) => {
   if (filters.cashflow_category_id) params.cashflow_category_id = filters.cashflow_category_id;
   if (filters.description) params.description = filters.description;
 
-  const response = await personalApi.dashboard(false, params);
+  const response = await personalApi.dashboard(params);
   const payload = response.data;
   const balanceAllowed = payload.capabilities?.banks !== false;
   const balance = Number(payload.available_balance ?? 0);

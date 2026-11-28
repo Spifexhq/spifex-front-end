@@ -4,7 +4,6 @@ export const PERSONAL_PERMISSION = {
   settledTransactions: "personal_view_settled_transactions",
   bankAccounts: "personal_view_bank_accounts",
   financialIndicators: "personal_view_financial_indicators",
-  reports: "personal_view_reports",
   settings: "personal_view_settings",
   addTransaction: "personal_add_transaction",
   changeTransaction: "personal_change_transaction",

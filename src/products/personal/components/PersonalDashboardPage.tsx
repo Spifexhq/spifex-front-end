@@ -44,7 +44,7 @@ function cumulative(series: PersonalDashboard["series"], field: "in" | "out" | "
   return series.map(point => (total += Number(point[field] || 0)));
 }
 
-export default function PersonalOverview({ reports = false }: { reports?: boolean }) {
+export default function PersonalOverview() {
   const { t, i18n } = useTranslation("personal");
   const { organization, permissions, isOwner, isSubscribed, user } = useAuthContext();
   const readRevision = usePersonalReadRevision();
@@ -76,7 +76,7 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
       if (query.description) params.description = query.description;
       for (let attempt = 0; ; attempt++) {
         try {
-          return await personalApi.dashboard(reports, params);
+          return await personalApi.dashboard(params);
         } catch (cause) {
           if (!active || attempt >= 2 || (cause as { code?: string })?.code !== "ERR_CANCELED") throw cause;
         }
@@ -90,7 +90,7 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [reports, query, group, id, retry, t, access]);
+  }, [query, group, id, retry, t, access]);
 
   const money = (value: string | number) => formatCurrency(value, data?.currency || undefined);
   const amountCell = (row: OverviewRecord) => {
@@ -165,7 +165,7 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `spifex-personal-${reports ? "reports" : "overview"}-${data.period.start}-${data.period.end}.csv`;
+    link.download = `spifex-personal-overview-${data.period.start}-${data.period.end}.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -176,8 +176,8 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
 
   return <div className="min-w-0 space-y-5" aria-busy={loading}>
     <header className="space-y-1">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{reports ? t("reports") : t(`greetings.${greeting}`, { ns: "overview", name: displayName })}</h1>
-      <p className="text-sm text-slate-500">{t(reports ? "reportsDescription" : "overviewDescription")}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(`greetings.${greeting}`, { ns: "overview", name: displayName })}</h1>
+      <p className="text-sm text-slate-500">{t("overviewDescription")}</p>
     </header>
 
     <OverviewFilterPanel toolbar={toolbar} onSubmit={event => {
@@ -206,15 +206,13 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
         <CashFlowTrend load={loadPersonalForecast} filters={query} />
         <SpendingByCategory data={data} />
       </div>
-      {!reports && <>
-        <div className="grid gap-3 lg:grid-cols-2">{([['budgets', data.budgets], ['goals', data.goals]] as const).map(([kind, items]) => <Card as="section" key={kind} radius="xl" tone="slate" padding="compact" title={t(kind)} actions={<Link to={`/p/${kind}`} className="text-xs font-medium text-slate-500 hover:text-slate-900">{t("viewAll")}</Link>}>
+      <div className="grid gap-3 lg:grid-cols-2">{([['budgets', data.budgets], ['goals', data.goals]] as const).map(([kind, items]) => <Card as="section" key={kind} radius="xl" tone="slate" padding="compact" title={t(kind)} actions={<Link to={`/p/${kind}`} className="text-xs font-medium text-slate-500 hover:text-slate-900">{t("viewAll")}</Link>}>
           {!items.length ? <EmptyState size="xs" title={t("empty")} /> : <ul className="space-y-4">{items.slice(0, 4).map(item => <li key={item.id}><div className="flex justify-between gap-4 text-xs"><span className="truncate text-slate-700">{item.name}</span><span className="tabular-nums text-slate-500">{Math.round(Number(item.progress) || 0)}%</span></div><div className="mt-2 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.max(0, Math.min(100, Number(item.progress) || 0))}%` }} /></div></li>)}</ul>}
         </Card>)}</div>
         <TableCard title={t("recent")}>
           <DataTable frame={false} items={data.recent} columns={[{ key: "name", label: t("description"), render: row => row.description }, { key: "date", label: t("due_date"), render: row => row.date }, { key: "amount", mobile: true, label: t("amount"), render: row => amountCell(row) }]} emptyLabel={t("empty")} pagination={false} inspectable={false} />
         </TableCard>
         <Card as="section" radius="xl" tone="slate" padding="compact" title={t("upcoming")}><ul className="divide-y divide-slate-100">{data.upcoming.map(item => <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-xs"><div><p className="font-medium text-slate-700">{item.description}</p><p className="mt-1 text-slate-500">{item.date}</p></div><span className="tabular-nums">{amountCell(item)}</span></li>)}</ul>{!data.upcoming.length && <EmptyState size="xs" title={t("empty")} />}</Card>
-      </>}
     </>}
   </div>;
 }

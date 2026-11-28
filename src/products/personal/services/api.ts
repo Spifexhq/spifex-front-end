@@ -27,7 +27,7 @@ export const personalApi = {
     if(generation !== getAuthGeneration() || workspace !== getOrgExternalIdStored()) throw new Error("Workspace changed during file download");
     return response.data;
   },
-  dashboard: (reports = false, params: Record<string,string> = {}) => request<PersonalDashboard>(`personal/${reports ? "reports" : "dashboard"}/`, "GET", params),
+  dashboard: (params: Record<string,string> = {}) => request<PersonalDashboard>("personal/dashboard/", "GET", params),
   list: <T extends PersonalRecord>(collection: PersonalCollection, params: Record<string,unknown> = {}) => request<PersonalPage<T>>(`personal/${collection}/`, "GET", params),
   create: (collection: Exclude<PersonalCollection,"transfers">, payload: Record<string,unknown>) => request<PersonalRecord | {created_count:number;transactions:PersonalTransaction[]}>(`personal/${collection}/`, "POST", payload),
   edit: (collection: Exclude<PersonalCollection,"transfers">, id: string, payload: Record<string,unknown>) => request<PersonalRecord>(`personal/${collection}/${id}/`, "PATCH", payload),

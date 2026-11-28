@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Menu, LayoutDashboard, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, CircleGauge, Target, ChartNoAxesCombined, CircleCheck, FileUp, Settings2, Wallet } from "lucide-react";
+import { Menu, LayoutDashboard, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, CircleGauge, Target, CircleCheck, FileUp, Settings2, Wallet } from "lucide-react";
 import { useAuthContext } from "@/hooks/useAuth";
 import { productPathname } from "@/app/routing/productPaths";
 import SidebarFrame from "@/shared/layout/Sidebar/SidebarFrame";
@@ -28,7 +28,6 @@ const groups = [
   { id: "planning", items: [
     { key: "budgets", label: "budgets", to: "/p/budgets", Icon: CircleGauge },
     { key: "goals", label: "goals", to: "/p/goals", Icon: Target },
-    { key: "reports", label: "reports", to: "/p/reports", Icon: ChartNoAxesCombined },
   ] },
 ];
 

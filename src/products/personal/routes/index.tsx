@@ -6,7 +6,6 @@ import { PERSONAL_PERMISSION } from "../access/permissions";
 const Layout = lazy(() => import("../layouts/PersonalLayout"));
 const SettingsLayout = lazy(() => import("../layouts/PersonalSettingsLayout"));
 const Overview = lazy(() => import("../pages/Overview"));
-const Reports = lazy(() => import("../pages/Reports"));
 const Transactions = lazy(() => import("../pages/Transactions"));
 const BankAccounts = lazy(() => import("../pages/BankAccounts"));
 const Categories = lazy(() => import("../pages/Categories"));
@@ -27,7 +26,6 @@ const Help = lazy(() => import("@/pages/Help"));
 export const personalRoutes: RouteObject[] = [{ path: ":userExternalId/p/:organizationExternalId", element: <ProductPrefixGuard product="p"><Layout/></ProductPrefixGuard>, children: [
   { index: true, element: <Navigate to="overview" replace/> },
   { path: "overview", element: <PersonalPermissionRoute permission={PERSONAL_PERMISSION.overview}><Overview/></PersonalPermissionRoute> },
-  { path: "reports", element: <PersonalPermissionRoute permission={PERSONAL_PERMISSION.reports}><Reports/></PersonalPermissionRoute> },
   { path: "transactions", element: <PersonalPermissionRoute permission={PERSONAL_PERMISSION.transactions}><Transactions basis="outstanding"/></PersonalPermissionRoute> },
   { path: "transactions/settled", element: <PersonalPermissionRoute permission={PERSONAL_PERMISSION.settledTransactions}><Transactions basis="settled"/></PersonalPermissionRoute> },
   { path: "accounts", element: <Navigate to="/p/settings/accounts" replace/> },
