@@ -77,7 +77,7 @@
     "retry": "Neu laden",
     "failed": "Die Buchungen konnten nicht beglichen werden.",
     "retained": "Ihr Entwurf bleibt erhalten. Prüfen Sie nach einer Verbindungsunterbrechung die aktuellen Restbeträge vor einem erneuten Versuch.",
-    "applyTo": "Auf {{count}} Buchungen anwenden",
+    "applyTo": "Auf Buchungen anwenden ({{count}})",
     "assignBank": "Bank zuweisen",
     "banksCard": "Bankkonten",
     "datesCard": "Zahlungsdatum",
