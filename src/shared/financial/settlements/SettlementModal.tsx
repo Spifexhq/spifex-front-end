@@ -96,7 +96,15 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
     finally { submitting.current = false; setBusy(false); }
   };
   const bankLabel = (bank: BankAccount) => `${bank.institution} · ${bank.account_number || bank.iban || bank.branch || bank.account_type} · ${bank.currency}`;
-  const bankSelect = (value: BankAccount | undefined, change: (id: string) => void, label: string) => <Select<BankAccount> label={label} items={banks} selected={value ? [value] : []} onChange={items => change(items[0]?.id || "")} getItemKey={bank => bank.id} getItemLabel={bankLabel} buttonLabel={t("footer.selectBank")} singleSelect size="sm" virtualize />;
+  const bankSelect = (value: BankAccount | undefined, change: (id: string) => void, label: string, error?: string) => (
+    <div className="flex w-full min-w-0 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
+        <span className="select-none text-[11px] font-semibold text-gray-700">{label}</span>
+        {error && <span className="text-[11px] leading-tight text-amber-700">{error}</span>}
+      </div>
+      <Select<BankAccount> items={banks} selected={value ? [value] : []} onChange={items => change(items[0]?.id || "")} getItemKey={bank => bank.id} getItemLabel={bankLabel} buttonLabel={t("footer.selectBank")} ariaLabel={label} singleSelect size="sm" virtualize />
+    </div>
+  );
   return <FloatingDialog isOpen={isOpen} title={t("batch.title",{count:rows.length || selectedEntries.length})} eyebrow={t("header.kind")} description={t("batch.intro")} width={1080} height={760} onClose={close} closeLabel={t("actions.close")} onSubmit={submit} formRef={formRef} busy={busy} loading={loading}
     tabs={<div role="tablist" aria-label={t("header.kind")} className="flex gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">{(["prepare","review"] as const).map((value,i) => <button key={value} id={`settlement-${value}`} type="button" role="tab" aria-selected={tab===value} aria-controls="settlement-panel" tabIndex={tab===value ? 0 : -1} disabled={busy} onClick={()=>setTab(value)} onKeyDown={event=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(event.key)){event.preventDefault();const next=event.key==="Home"?"prepare":event.key==="End"?"review":value==="prepare"?"review":"prepare";setTab(next);document.getElementById(`settlement-${next}`)?.focus();}}} className="min-h-10 flex-1 rounded-md border border-transparent px-3 text-xs font-medium text-slate-500 aria-selected:border-slate-200 aria-selected:bg-white aria-selected:text-slate-800 sm:min-h-8">{i+1}. {t(`batch.${value}`)}</button>)}</div>}
     footer={<div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-slate-500">{t("batch.progress",{count:rows.length,ready:rows.length-issues.length})}</p><div className="ml-auto flex max-w-full flex-wrap justify-end gap-2">{tab==="review" && <Button type="button" variant="secondary" className="hidden sm:inline-flex" disabled={busy} onClick={()=>setTab("prepare")}>{t("batch.back")}</Button>}<Button type="button" variant="secondary" disabled={busy} onClick={close}>{t("actions.cancel")}</Button>{tab==="prepare" ? <Button type="button" disabled={loading || draft.error || !rows.length || Boolean(banksData.error)} onClick={()=>setTab("review")}>{t("batch.review")}</Button> : <Button type="submit" disabled={invalid || busy}>{busy?t("batch.saving"):t("batch.confirm",{count:rows.length})}</Button>}</div></div>}
@@ -142,7 +150,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
                       <p className="truncate text-xs font-medium text-slate-800">{row.description || t("batch.untitled")}</p>
                       <p className="mt-1 text-[11px] text-slate-500">{formatDateFromISO(row.dueDate)} · {t(row.tx === "credit" ? "batch.incoming" : "batch.outgoing")} · {t("batch.remaining")} {formatCurrency(row.remaining, row.currency || undefined)}</p>
                     </div>
-                    {bankSelect(rowBank,id=>edit(row.id,{bankId:id,rate:"",bankAmount:""}),t("batch.bankField"))}
+                    {bankSelect(rowBank,id=>edit(row.id,{bankId:id,rate:"",bankAmount:""}),t("batch.bankField"),issue === "bank" ? t("batch.issue.bank") : undefined)}
                     <Input kind="date" size="sm" label={t("batch.date")} value={row.date} onValueChange={(value: string)=>edit(row.id,{date:value})}/>
                     <Input kind="amount" currency={row.currency || undefined} size="sm" label={t("batch.payAmount")} value={row.amount} onValueChange={(value: string)=>edit(row.id,{amount:value})}/>
                     <button type="button" aria-label={t("batch.remove")} title={t("batch.remove")} className="grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700" onClick={()=>{setRows(previous=>previous.filter(item=>item.id!==row.id));selection.setSelectedIds(previous=>previous.filter(id=>id!==row.id));setRemoved(row);setDirty(true);}}>
@@ -168,7 +176,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
                           : null}
                     </div>
                   )}
-                  {issue && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}
+                  {issue && issue !== "bank" && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}
                 </div>
               );
             })}
