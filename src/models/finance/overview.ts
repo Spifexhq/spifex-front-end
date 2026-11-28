@@ -2,7 +2,7 @@ export type OverviewBasis = "settled" | "planned";
 export type OverviewQuery = { start_date: string; end_date: string; basis: OverviewBasis; group_by: "day" | "week" | "month"; bank_id?: string; cashflow_category_id?: string; description?: string };
 export type PeriodPoint = { date: string; in: string; out: string; net: string; count: number };
 export type OverviewTotals = { in: string; out: string; net: string; count: number };
-export type OverviewRecord = { id: string; entry_id?: string; description: string; date: string; amount: string; currency?: string; tx_type: number; category?: string | null; bank?: string | null };
+export type OverviewRecord = { id: string; entry_id?: string; description: string; date: string; amount: string; base_amount?: string | null; currency?: string; tx_type: number; category?: string | null; bank?: string | null };
 export type OverviewData = {
   organization: { id: string; name: string }; currency: string | null;
   base_currency?: string | null;

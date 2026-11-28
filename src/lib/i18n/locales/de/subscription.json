@@ -21,6 +21,7 @@
   },
   "status": {
     "none": "Kein Tarif",
+    "free": "Kostenlos",
     "active": "Aktiv",
     "trialing": "Testphase",
     "past_due": "Überfällig",
@@ -49,6 +50,10 @@
     "none": {
       "title": "Sie haben noch keinen aktiven Tarif.",
       "body": "Wählen Sie unten einen Tarif aus. Nach dem Abschluss können Sie die Abrechnung jederzeit im Portal verwalten."
+    },
+    "free": {
+      "title": "Sie nutzen den kostenlosen Tarif.",
+      "body": "Wählen Sie unten ein Upgrade, um mehr Kapazität und Funktionen freizuschalten."
     },
     "active": {
       "title": "Ihr Abonnement ist aktiv.",

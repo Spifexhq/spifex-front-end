@@ -8,6 +8,7 @@ import { formatCompactCurrency, formatCurrency, formatDateFromISO } from "@/lib"
 import { CHART_COLORS, trendColor } from "@/shared/financial/chartColors";
 import { apiErrorMessage } from "@/lib/apiErrorMessage";
 import type { PersonalDashboard } from "@/products/personal/types";
+import type { OverviewRecord } from "@/models/finance/overview";
 import Input from "@/shared/ui/Input";
 import Button from "@/shared/ui/Button";
 import SegmentedControl from "@/shared/ui/SegmentedControl";
@@ -92,6 +93,15 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
   }, [reports, query, group, id, retry, t, access]);
 
   const money = (value: string | number) => formatCurrency(value, data?.currency || undefined);
+  const amountCell = (row: OverviewRecord) => {
+    const baseCode = data?.base_currency || data?.currency || undefined;
+    const primary = row.base_amount ?? row.amount;
+    const showNative = !!row.currency && !!baseCode && row.currency.toUpperCase() !== String(baseCode).toUpperCase() && row.base_amount != null;
+    return <span className="flex flex-col items-end">
+      <span>{money(primary)}</span>
+      {showNative && <span className="text-[10px] font-normal text-gray-500">{formatCurrency(row.amount, row.currency)}</span>}
+    </span>;
+  };
   const metricCards = useMemo<OverviewMetricCard[]>(() => {
     if (!data) return [];
     const formatMoney = (value: string | number) => formatCompactCurrency(Number(value), data.currency || undefined);
@@ -201,9 +211,9 @@ export default function PersonalOverview({ reports = false }: { reports?: boolea
           {!items.length ? <EmptyState size="xs" title={t("empty")} /> : <ul className="space-y-4">{items.slice(0, 4).map(item => <li key={item.id}><div className="flex justify-between gap-4 text-xs"><span className="truncate text-slate-700">{item.name}</span><span className="tabular-nums text-slate-500">{Math.round(Number(item.progress) || 0)}%</span></div><div className="mt-2 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.max(0, Math.min(100, Number(item.progress) || 0))}%` }} /></div></li>)}</ul>}
         </Card>)}</div>
         <TableCard title={t("recent")}>
-          <DataTable frame={false} items={data.recent} columns={[{ key: "name", label: t("description"), render: row => row.description }, { key: "date", label: t("due_date"), render: row => row.date }, { key: "amount", mobile: true, label: t("amount"), render: row => money(row.amount) }]} emptyLabel={t("empty")} pagination={false} inspectable={false} />
+          <DataTable frame={false} items={data.recent} columns={[{ key: "name", label: t("description"), render: row => row.description }, { key: "date", label: t("due_date"), render: row => row.date }, { key: "amount", mobile: true, label: t("amount"), render: row => amountCell(row) }]} emptyLabel={t("empty")} pagination={false} inspectable={false} />
         </TableCard>
-        <Card as="section" radius="xl" tone="slate" padding="compact" title={t("upcoming")}><ul className="divide-y divide-slate-100">{data.upcoming.map(item => <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-xs"><div><p className="font-medium text-slate-700">{item.description}</p><p className="mt-1 text-slate-500">{item.date}</p></div><span className="tabular-nums">{money(item.amount)}</span></li>)}</ul>{!data.upcoming.length && <EmptyState size="xs" title={t("empty")} />}</Card>
+        <Card as="section" radius="xl" tone="slate" padding="compact" title={t("upcoming")}><ul className="divide-y divide-slate-100">{data.upcoming.map(item => <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-xs"><div><p className="font-medium text-slate-700">{item.description}</p><p className="mt-1 text-slate-500">{item.date}</p></div><span className="tabular-nums">{amountCell(item)}</span></li>)}</ul>{!data.upcoming.length && <EmptyState size="xs" title={t("empty")} />}</Card>
       </>}
     </>}
   </div>;

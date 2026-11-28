@@ -21,6 +21,7 @@
   },
   "status": {
     "none": "Aucun forfait",
+    "free": "Gratuit",
     "active": "Actif",
     "trialing": "Essai",
     "past_due": "Paiement en retard",
@@ -49,6 +50,10 @@
     "none": {
       "title": "Vous n’avez pas encore de forfait actif.",
       "body": "Choisissez un forfait ci-dessous. Vous pourrez gérer la facturation à tout moment depuis le portail après l’abonnement."
+    },
+    "free": {
+      "title": "Vous êtes sur le forfait Gratuit.",
+      "body": "Choisissez une offre supérieure ci-dessous pour débloquer plus de capacité et de fonctionnalités."
     },
     "active": {
       "title": "Votre abonnement est actif.",

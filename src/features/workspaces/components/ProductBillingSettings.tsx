@@ -50,9 +50,10 @@ export default function ProductBillingSettings() {
     return () => { active = false; };
   }, [auth.organization?.organization?.id, category, organization?.selected_plan_code, retry, t]);
 
-  const status = subscription?.subscription?.status || "none";
+  const currentPlanCode = billing.current;
+  const currentPlan = useMemo(() => plans.find(plan => plan.code === currentPlanCode), [plans, currentPlanCode]);
+  const status = subscription?.subscription?.status || (currentPlan?.tier === "free" ? "free" : "none");
   const statusTone = status === "active" || status === "trialing" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : status === "past_due" || status === "incomplete" ? "border-amber-200 bg-amber-50 text-amber-800" : status === "unpaid" ? "border-rose-200 bg-rose-50 text-rose-800" : "border-gray-200 bg-gray-50 text-gray-700";
-  const currentPlan = useMemo(() => plans.find(plan => plan.code === billing.current), [plans, billing.current]);
   const periodDate = subscription?.subscription?.current_period_end;
   const endedDate = subscription?.subscription?.ended_at;
   const isCanceled = status === "canceled";
@@ -86,8 +87,8 @@ export default function ProductBillingSettings() {
   if (loading) return <PageSkeleton variant="billing" rows={3} />;
   const subscriptionBody = status === "active" || status === "trialing"
     ? subscription?.subscription?.cancel_at_period_end ? t("callout.active.cancelAtBody", { date: dateLabel(periodDate, i18n.language) }) : t(status === "trialing" ? "callout.trialing.title" : "callout.active.renewsBody", { date: dateLabel(periodDate, i18n.language) })
-    : status === "past_due" ? t("callout.pastDue.body") : status === "incomplete" ? t("callout.incomplete.body") : status === "unpaid" ? t("callout.unpaid.body") : status === "canceled" ? t(subscription?.subscription?.ended_at ? "callout.canceled.bodyEnded" : "callout.canceled.bodyNoAccess", { date: dateLabel(subscription?.subscription?.ended_at, i18n.language) }) : t("callout.none.body");
-  const statusTitle = status === "active" ? t("callout.active.title") : status === "trialing" ? t("callout.trialing.title") : status === "past_due" ? t("callout.pastDue.title") : status === "incomplete" ? t("callout.incomplete.title") : status === "unpaid" ? t("callout.unpaid.title") : status === "canceled" ? t("callout.canceled.title") : t("callout.none.title");
+    : status === "past_due" ? t("callout.pastDue.body") : status === "incomplete" ? t("callout.incomplete.body") : status === "unpaid" ? t("callout.unpaid.body") : status === "free" ? t("callout.free.body") : status === "canceled" ? t(subscription?.subscription?.ended_at ? "callout.canceled.bodyEnded" : "callout.canceled.bodyNoAccess", { date: dateLabel(subscription?.subscription?.ended_at, i18n.language) }) : t("callout.none.body");
+  const statusTitle = status === "active" ? t("callout.active.title") : status === "trialing" ? t("callout.trialing.title") : status === "past_due" ? t("callout.pastDue.title") : status === "incomplete" ? t("callout.incomplete.title") : status === "unpaid" ? t("callout.unpaid.title") : status === "free" ? t("callout.free.title") : status === "canceled" ? t("callout.canceled.title") : t("callout.none.title");
   return <div className="space-y-5">
     <Card className="overflow-hidden" padding="none">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4"><div className="flex min-w-0 items-center gap-3"><h2 className="text-sm font-semibold text-gray-900">{t("section.withPlan")}</h2><span className={`rounded-full border px-2 py-1 text-[10px] font-medium ${statusTone}`}>{t(`status.${status}`, t("status.unknown"))}</span></div></div>

@@ -14,13 +14,14 @@ export const loadPersonalForecast: ForecastLoader = async (window, filters) => {
 
   const response = await personalApi.dashboard(false, params);
   const payload = response.data;
-  const mixed = (payload.balances_by_currency?.length ?? 0) > 1;
   const balanceAllowed = payload.capabilities?.banks !== false;
   const balance = Number(payload.available_balance ?? 0);
 
   return {
     buckets: Array.isArray(payload.series) ? payload.series : [],
     currency: payload.currency ?? null,
-    opening: !balanceAllowed || mixed || !Number.isFinite(balance) ? null : balance,
+    // available_balance is already converted to the workspace currency, so a
+    // mixed-currency workspace can still use it as the projection opening.
+    opening: !balanceAllowed || !Number.isFinite(balance) ? null : balance,
   };
 };

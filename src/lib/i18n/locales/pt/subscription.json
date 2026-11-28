@@ -21,6 +21,7 @@
   },
   "status": {
     "none": "Sem plano",
+    "free": "Gratuito",
     "active": "Ativo",
     "trialing": "Em teste",
     "past_due": "Pagamento atrasado",
@@ -49,6 +50,10 @@
     "none": {
       "title": "Você ainda não tem um plano ativo.",
       "body": "Escolha um plano abaixo. Depois de assinar, você pode gerenciar a cobrança a qualquer momento no portal."
+    },
+    "free": {
+      "title": "Você está no plano Gratuito.",
+      "body": "Escolha um upgrade abaixo para desbloquear mais capacidade e funcionalidades."
     },
     "active": {
       "title": "Sua assinatura está ativa.",

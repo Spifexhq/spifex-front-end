@@ -21,6 +21,7 @@
   },
   "status": {
     "none": "No plan",
+    "free": "Free",
     "active": "Active",
     "trialing": "Trialing",
     "past_due": "Past due",
@@ -49,6 +50,10 @@
     "none": {
       "title": "You don’t have an active plan yet.",
       "body": "Choose a plan below. You can manage billing anytime from the portal after subscribing."
+    },
+    "free": {
+      "title": "You’re on the Free plan.",
+      "body": "Choose an upgrade below to unlock more capacity and features."
     },
     "active": {
       "title": "Your subscription is active.",

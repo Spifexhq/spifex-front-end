@@ -170,10 +170,11 @@ export function CashFlowTrendView({
   const yTicks = useMemo(() => niceTicks(min, max, 4), [min, max]);
 
   /** The projected balance is a cumulative position: only Projected + Cumulative. */
-  const balancePath = useMemo(
-    () => (showBalance ? linePath(balance, innerWidth, HEIGHT, min, max) : ""),
-    [balance, innerWidth, max, min, showBalance]
-  );
+  const balancePath = useMemo(() => {
+    if (!showBalance) return "";
+    const path = linePath(balance, innerWidth, HEIGHT, min, max);
+    return path && path !== "undefined" ? path : "";
+  }, [balance, innerWidth, max, min, showBalance]);
 
   const totalIn = inValues.reduce((sum, value) => sum + value, 0);
   const totalOut = outValues.reduce((sum, value) => sum + value, 0);
@@ -215,7 +216,7 @@ export function CashFlowTrendView({
               y: HEIGHT - ((valueAt(resample(balance), ratio) - min) / (max - min || 1)) * HEIGHT,
             }]
           : []),
-      ];
+      ].filter((marker) => Number.isFinite(marker.y));
 
   const ticks = useMemo(() => {
     if (!buckets.length) return [];
@@ -415,7 +416,7 @@ export function CashFlowTrendView({
                     );
                   })}
 
-                  {paths.map((row) => (
+                  {paths.map((row) => row.line && row.line !== "undefined" ? (
                     <g key={row.key}>
                       <motion.path
                         d={row.line}
@@ -442,7 +443,7 @@ export function CashFlowTrendView({
                         clipPath={`url(#${pastClipId})`}
                       />
                     </g>
-                  ))}
+                  ) : null)}
 
                   <AnimatePresence>
                     {balancePath ? (
@@ -455,6 +456,7 @@ export function CashFlowTrendView({
                       >
                         <motion.path
                           d={balancePath}
+                          initial={false}
                           animate={{ d: balancePath }}
                           transition={reduced ? { duration: 0 } : MORPH_SPRING}
                           fill="none"
@@ -466,6 +468,7 @@ export function CashFlowTrendView({
                         />
                         <motion.path
                           d={balancePath}
+                          initial={false}
                           animate={{ d: balancePath }}
                           transition={reduced ? { duration: 0 } : MORPH_SPRING}
                           fill="none"
