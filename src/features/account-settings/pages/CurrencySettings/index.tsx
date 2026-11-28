@@ -28,7 +28,7 @@ import type { CurrencyOption } from "@/lib/currency/currencies";
 import { getCurrencies } from "@/lib/currency/currencies";
 
 import type { RootState } from "@/redux/store";
-import { setUserOrganization } from "@/redux";
+import { setAuthSnapshot, setUserOrganization } from "@/redux";
 import { useAuthContext } from "@/hooks/useAuth";
 
 /* ------------------------------- Types ----------------------------------- */
@@ -295,6 +295,15 @@ const CurrencySettings: React.FC = () => {
         current_password: modePassword,
       });
       applyResponse(resp);
+      // The auth snapshot drives `multi_currency_enabled` in the entry and
+      // account dialogs. Without this refresh the workspace stays "single
+      // currency" in the UI until a full page reload.
+      try {
+        const profile = await api.getUser();
+        dispatch(setAuthSnapshot(profile.data));
+      } catch {
+        // The mode was saved; the next auth/session refresh will pick it up.
+      }
       setSnack({
         message: nextModeEnabled
           ? t("currencySettings:toast.modeEnabled")
@@ -314,7 +323,7 @@ const CurrencySettings: React.FC = () => {
     } finally {
       setIsSubmitting(false);
     }
-  }, [canManage, modePassword, nextModeEnabled, applyResponse, t, closeModeModal]);
+  }, [canManage, modePassword, nextModeEnabled, applyResponse, dispatch, t, closeModeModal]);
 
   const onEsc = useCallback(() => {
     closeModal();

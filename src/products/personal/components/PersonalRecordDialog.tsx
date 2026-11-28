@@ -12,6 +12,7 @@ import { ErrorState } from "@/shared/ui/State";
 import { Select } from "@/shared/ui/Select";
 import SegmentedControl from "@/shared/ui/SegmentedControl";
 import { personalApi } from "@/products/personal/services/api";
+import { api } from "@/core/api/requests";
 import { apiErrorMessage } from "@/lib/apiErrorMessage";
 import { formatCurrency, formatDateFromISO } from "@/lib";
 import type { PersonalAccount, PersonalCategory, PersonalCollection, PersonalRecord, PersonalTransaction } from "@/products/personal/types";
@@ -50,6 +51,23 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const [seriesRetry, setSeriesRetry] = useState(0);
   const [activeTab, setActiveTab] = useState<"details" | "currency" | "recurrence">("details");
   const [fxMode, setFxMode] = useState<"rate" | "base">("rate");
+  // The auth snapshot can briefly lag behind a mode toggle. Confirm the mode
+  // with the server so a foreign-currency entry is never blocked by stale UI
+  // state, and keep existing foreign records editable.
+  const [multiCurrency, setMultiCurrency] = useState(multiCurrencyEnabled);
+  useEffect(() => {
+    setMultiCurrency(multiCurrencyEnabled);
+    if (kind !== "transactions") return;
+    let active = true;
+    void api.getOrgCurrency().then(({ data }) => {
+      if (!active) return;
+      const serverAllows = Boolean(data.multi_currency_enabled)
+        && (data as { foreign_writes_allowed?: boolean }).foreign_writes_allowed !== false;
+      const foreignRecord = !!record && "currency" in record && !!record.currency && record.currency.toUpperCase() !== currency.toUpperCase();
+      setMultiCurrency(serverAllows || foreignRecord);
+    }).catch(() => { /* Keep the provided value when the probe fails. */ });
+    return () => { active = false; };
+  }, [kind, multiCurrencyEnabled, record, currency]);
   const [pendingAttachments, setPendingAttachments] = useState<PendingAttachment[]>([]);
   const createdRef = useRef<string[] | null>(null);
   const key = useRef(crypto.randomUUID());
@@ -166,7 +184,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     setBusy(true);
     setError("");
     const fxPayload: Record<string, string> = {};
-    if (record && !editLocked && multiCurrencyEnabled && isForeignCurrency) {
+    if (record && !editLocked && multiCurrency && isForeignCurrency) {
       if (fxMode === "rate" && (form.exchange_rate || "").trim()) {
         fxPayload.exchange_rate = (form.exchange_rate || "").trim();
       } else if (fxMode === "base" && (form.base_amount || "").trim()) {
@@ -182,7 +200,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         if (kind === "transactions") payload = {
           description: form.description, notes: form.notes,
           ...(!editLocked ? { amount: form.amount, kind: form.kind, due_date: form.due_date, category_id: form.category_id || null } : {}),
-          ...(multiCurrencyEnabled || record ? { currency: form.currency || currency } : {}),
+          ...(multiCurrency || record ? { currency: form.currency || currency } : {}),
           ...fxPayload,
           ...(!record ? {
             installment_count: form.recurrence_enabled === "true" ? Number(form.installment_count) : 1,
@@ -205,7 +223,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
             data.amount = form.amount;
             data.due_date = form.due_date;
             if (form.category_id) data.cashflow_category = form.category_id;
-            if (multiCurrencyEnabled) data.currency = form.currency || currency;
+            if (multiCurrency) data.currency = form.currency || currency;
           }
           await personalApi.editRecurrence(record.id, {
             ids: [record.id, ...selectedSeries],
@@ -275,7 +293,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         {kind === "contribute" && <>{amount("amount")}{text("notes", false)}<p className="text-xs leading-6 text-slate-500 sm:col-span-2">{t("contributionHint")}</p></>}
       </>}
       {activeTab === "currency" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">
-        <p className="text-xs leading-6 text-slate-500">{multiCurrencyEnabled ? t("currencyHint") : t("currencySingleHint")}</p>
+        <p className="text-xs leading-6 text-slate-500">{multiCurrency ? t("currencyHint") : t("currencySingleHint")}</p>
         <Select<CurrencyOption>
           label={t("currency")}
           items={currencyOptions}
@@ -292,10 +310,10 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
           singleSelect
           hideCheckboxes
           buttonLabel={t("currency")}
-          disabled={busy || !multiCurrencyEnabled || editLocked}
+          disabled={busy || !multiCurrency || editLocked}
         />
         {editLocked && <p className="text-xs leading-6 text-slate-500">{t("lockedTransaction")}</p>}
-        {!editLocked && multiCurrencyEnabled && record && isForeignCurrency && <section className="space-y-4 rounded-lg border border-slate-200 p-4">
+        {!editLocked && multiCurrency && record && isForeignCurrency && <section className="space-y-4 rounded-lg border border-slate-200 p-4">
           <h3 className="text-xs font-semibold text-slate-700">{t("fxTitle", { currency: baseCurrency })}</h3>
           <SegmentedControl<"rate" | "base">
             id="personal-fx-mode"
