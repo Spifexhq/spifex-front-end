@@ -1,10 +1,10 @@
 {
-  "title": "Moeda da OrganizaÃ§Ã£o",
+  "title": "Moeda da Organização",
   "permissionRequired": "Você não tem permissão para alterar o modo de moeda.",
-  "currencyLocked": "A moeda base estÃ¡ bloqueada porque jÃ¡ existem registros financeiros.",
+  "currencyLocked": "A moeda base está bloqueada porque já existem registros financeiros.",
   "header": {
-    "settings": "ConfiguraÃ§Ãµes",
-    "title": "Moeda padrÃ£o da organizaÃ§Ã£o"
+    "settings": "Configurações",
+    "title": "Moeda padrão da organização"
   },
   "section": {
     "currency": "Moeda",
@@ -17,12 +17,12 @@
     "mode": "Multimoeda"
   },
   "mode": {
-    "single": "Moeda Ãºnica",
+    "single": "Moeda única",
     "multi": "Multimoeda",
     "singleHint": "Todas as contas e registros usam a moeda do workspace.",
-    "multiHint": "As contas podem usar outras moedas; os relatÃ³rios continuam na moeda do workspace.",
-    "alreadySingle": "O workspace jÃ¡ usa uma moeda Ãºnica.",
-    "blocked": "DesativaÃ§Ã£o bloqueada por registros existentes: {{blockers}}."
+    "multiHint": "As contas podem usar outras moedas; os relatórios continuam na moeda do workspace.",
+    "alreadySingle": "O workspace já usa uma moeda única.",
+    "blocked": "Desativação bloqueada por registros existentes: {{blockers}}."
   },
   "blockers": {
     "foreign_accounts": "contas em outra moeda"
@@ -38,21 +38,21 @@
     "currency": "Selecionar moeda"
   },
   "modal": {
-    "title": "Alterar moeda da organizaÃ§Ã£o",
+    "title": "Alterar moeda da organização",
     "close": "Fechar",
     "enableModeTitle": "Ativar multimoeda",
     "disableModeTitle": "Desativar multimoeda",
-    "enableModeBody": "VocÃª poderÃ¡ criar contas em outras moedas. Valores e histÃ³rico existentes permanecem inalterados.",
-    "disableModeBody": "SÃ³ Ã© possÃ­vel voltar para moeda Ãºnica quando nenhum registro usar outra moeda."
+    "enableModeBody": "Você poderá criar contas em outras moedas. Valores e histórico existentes permanecem inalterados.",
+    "disableModeBody": "Só é possível voltar para moeda única quando nenhum registro usar outra moeda."
   },
   "toast": {
     "success": "Moeda atualizada com sucesso.",
-    "updateError": "NÃ£o foi possÃ­vel atualizar a moeda.",
+    "updateError": "Não foi possível atualizar a moeda.",
     "noSelection": "Selecione uma moeda para continuar.",
     "missingPassword": "Informe sua senha atual para alterar a moeda.",
     "invalidPassword": "Senha incorreta.",
     "modeEnabled": "Multimoeda ativada.",
     "modeDisabled": "Multimoeda desativada.",
-    "modeError": "NÃ£o foi possÃ­vel atualizar o modo de moeda."
+    "modeError": "Não foi possível atualizar o modo de moeda."
   }
 }

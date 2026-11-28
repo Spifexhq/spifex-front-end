@@ -1,58 +1,58 @@
 {
-  "title": "WÃ¤hrung der Organisation",
+  "title": "Währung der Organisation",
   "permissionRequired": "Sie haben keine Berechtigung, den Währungsmodus zu ändern.",
-  "currencyLocked": "Die BasiswÃ¤hrung ist gesperrt, weil bereits FinanzdatensÃ¤tze vorhanden sind.",
+  "currencyLocked": "Die Basiswährung ist gesperrt, weil bereits Finanzdatensätze vorhanden sind.",
   "header": {
     "settings": "Einstellungen",
-    "title": "StandardwÃ¤hrung der Organisation"
+    "title": "Standardwährung der Organisation"
   },
   "section": {
-    "currency": "WÃ¤hrung",
-    "mode": "WÃ¤hrungsmodus"
+    "currency": "Währung",
+    "mode": "Währungsmodus"
   },
   "field": {
-    "current": "Aktuelle WÃ¤hrung",
-    "currency": "Neue WÃ¤hrung",
+    "current": "Aktuelle Währung",
+    "currency": "Neue Währung",
     "password": "Aktuelles Passwort",
-    "mode": "Mehrere WÃ¤hrungen"
+    "mode": "Mehrere Währungen"
   },
   "mode": {
-    "single": "Eine WÃ¤hrung",
-    "multi": "Mehrere WÃ¤hrungen",
-    "singleHint": "Alle Konten und DatensÃ¤tze verwenden die Workspace-WÃ¤hrung.",
-    "multiHint": "Konten kÃ¶nnen andere WÃ¤hrungen verwenden; die Berichterstattung bleibt in der Workspace-WÃ¤hrung.",
-    "alreadySingle": "Der Workspace verwendet bereits eine einzige WÃ¤hrung.",
-    "blocked": "Deaktivierung durch vorhandene DatensÃ¤tze blockiert: {{blockers}}."
+    "single": "Eine Währung",
+    "multi": "Mehrere Währungen",
+    "singleHint": "Alle Konten und Datensätze verwenden die Workspace-Währung.",
+    "multiHint": "Konten können andere Währungen verwenden; die Berichterstattung bleibt in der Workspace-Währung.",
+    "alreadySingle": "Der Workspace verwendet bereits eine einzige Währung.",
+    "blocked": "Deaktivierung durch vorhandene Datensätze blockiert: {{blockers}}."
   },
   "blockers": {
-    "foreign_accounts": "Konten in einer anderen WÃ¤hrung"
+    "foreign_accounts": "Konten in einer anderen Währung"
   },
   "btn": {
-    "change": "WÃ¤hrung Ã¤ndern",
+    "change": "Währung ändern",
     "cancel": "Abbrechen",
     "save": "Speichern",
-    "enableMulti": "Mehrere WÃ¤hrungen aktivieren",
-    "disableMulti": "Mehrere WÃ¤hrungen deaktivieren"
+    "enableMulti": "Mehrere Währungen aktivieren",
+    "disableMulti": "Mehrere Währungen deaktivieren"
   },
   "btnLabel": {
-    "currency": "WÃ¤hrung auswÃ¤hlen"
+    "currency": "Währung auswählen"
   },
   "modal": {
-    "title": "WÃ¤hrung der Organisation Ã¤ndern",
-    "close": "SchlieÃŸen",
-    "enableModeTitle": "Mehrere WÃ¤hrungen aktivieren",
-    "disableModeTitle": "Mehrere WÃ¤hrungen deaktivieren",
-    "enableModeBody": "Sie kÃ¶nnen anschlieÃŸend Konten in anderen WÃ¤hrungen anlegen. Bestehende BetrÃ¤ge und VerlÃ¤ufe bleiben unverÃ¤ndert.",
-    "disableModeBody": "Eine RÃ¼ckkehr zu einer einzigen WÃ¤hrung ist nur mÃ¶glich, wenn keine DatensÃ¤tze eine andere WÃ¤hrung verwenden."
+    "title": "Währung der Organisation ändern",
+    "close": "Schließen",
+    "enableModeTitle": "Mehrere Währungen aktivieren",
+    "disableModeTitle": "Mehrere Währungen deaktivieren",
+    "enableModeBody": "Sie können anschließend Konten in anderen Währungen anlegen. Bestehende Beträge und Verläufe bleiben unverändert.",
+    "disableModeBody": "Eine Rückkehr zu einer einzigen Währung ist nur möglich, wenn keine Datensätze eine andere Währung verwenden."
   },
   "toast": {
-    "success": "WÃ¤hrung erfolgreich aktualisiert.",
-    "updateError": "Die WÃ¤hrung konnte nicht aktualisiert werden.",
-    "noSelection": "Bitte wÃ¤hlen Sie eine WÃ¤hrung aus, um fortzufahren.",
-    "missingPassword": "Bitte geben Sie Ihr aktuelles Passwort ein, um die WÃ¤hrung zu Ã¤ndern.",
+    "success": "Währung erfolgreich aktualisiert.",
+    "updateError": "Die Währung konnte nicht aktualisiert werden.",
+    "noSelection": "Bitte wählen Sie eine Währung aus, um fortzufahren.",
+    "missingPassword": "Bitte geben Sie Ihr aktuelles Passwort ein, um die Währung zu ändern.",
     "invalidPassword": "Falsches Passwort.",
-    "modeEnabled": "Mehrere WÃ¤hrungen aktiviert.",
-    "modeDisabled": "Mehrere WÃ¤hrungen deaktiviert.",
-    "modeError": "Der WÃ¤hrungsmodus konnte nicht aktualisiert werden."
+    "modeEnabled": "Mehrere Währungen aktiviert.",
+    "modeDisabled": "Mehrere Währungen deaktiviert.",
+    "modeError": "Der Währungsmodus konnte nicht aktualisiert werden."
   }
 }

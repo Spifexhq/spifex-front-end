@@ -4,12 +4,21 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = "src/lib/i18n/locales";
-const languages = ["pt", "fr", "de"];
-const corruption = /\?\?|[A-Za-zÀ-ÿ]\?[A-Za-zÀ-ÿ]|\?[A-Za-zÀ-ÿ]|\?\s+[a-zà-ÿ]/u;
+const languages = fs
+  .readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+const corruption = /\?\?|[A-Za-zÀ-ÿ]\?[A-Za-zÀ-ÿ]|\?[A-Za-zÀ-ÿ]|\?\s+[a-zà-ÿ]|\uFFFD/u;
+// UTF-8 text that was decoded as Latin-1/Windows-1252: accented Portuguese or
+// German letters become two characters and smart quotes become three.
+// Legitimate localized words never start with "Ã", "Â" or "â" followed by a
+// non-ASCII character.
+const mojibake = /(?:[\u00C3\u00C2][^\x00-\x7F]|\u00E2\u20AC|\u00C3\u201A|\u00C3\u0192|\u00EF\u00BF\u00BD)/u;
 
 function inspect(value, keyPath, failures) {
   if (typeof value === "string") {
     if (corruption.test(value)) failures.push(`${keyPath}: ${value}`);
+    if (mojibake.test(value)) failures.push(`${keyPath}: mojibake: ${value}`);
     return;
   }
   if (Array.isArray(value)) {
