@@ -169,6 +169,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
                       {row.fxMode === "bank" && (
                         <div className="max-w-56"><Input kind="amount" currency={rowBank.currency} size="sm" label={t("batch.fx.bankLabel",{to:rowBank.currency})} value={row.bankAmount} onValueChange={(value: string)=>edit(row.id,{bankAmount:value})}/></div>
                       )}
+                      {issue === "fx" && <p className="text-[11px] text-amber-700">{t("batch.issue.fx")}</p>}
                       {row.fxMode === "auto"
                         ? <p className="text-[11px] text-slate-500">{t("batch.fx.autoHelp")}</p>
                         : previewAmount && (cents(previewAmount) ?? 0n) > 0n
@@ -176,7 +177,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
                           : null}
                     </div>
                   )}
-                  {issue && issue !== "bank" && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}
+                  {issue && issue !== "bank" && issue !== "fx" && <p className="text-[11px] text-amber-700">{t(`batch.issue.${issue}`)}</p>}
                 </div>
               );
             })}
