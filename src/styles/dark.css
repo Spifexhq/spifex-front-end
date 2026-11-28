@@ -393,7 +393,7 @@ html.dark .switch-knob {
 
 /* ---------------------------------- Forms --------------------------------- */
 
-html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([data-date-slot]),
 html.dark select,
 html.dark textarea {
   background-color: #10161e !important;
@@ -406,24 +406,59 @@ html.dark textarea::placeholder {
   color: #6f7b8c !important;
 }
 
-html.dark input:disabled,
+html.dark input:not([data-date-slot]):disabled,
 html.dark select:disabled,
 html.dark textarea:disabled {
   background-color: #141a22 !important;
   color: var(--dm-text-subtle) !important;
 }
 
-html.dark input:not([type="checkbox"]):not([type="radio"]):hover,
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([data-date-slot]):hover,
 html.dark select:hover,
 html.dark textarea:hover {
   background-color: #151d27 !important;
 }
 
-html.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([data-date-slot]):focus,
 html.dark select:focus,
 html.dark textarea:focus {
   background-color: #1b2430 !important;
   border-color: #4b5a70 !important;
+}
+
+/* Date fields render day/month/year segment inputs inside a single bordered
+   control. Keep the segments transparent so the shared field surface shows
+   through instead of painting a darker box behind each number. */
+html.dark input[data-date-slot],
+html.dark input[data-date-slot]:hover,
+html.dark input[data-date-slot]:focus,
+html.dark input[data-date-slot]:disabled {
+  background-color: transparent !important;
+}
+
+html.dark input[data-date-slot]:disabled {
+  color: var(--dm-text-subtle) !important;
+}
+
+/* Match the date control surface and states to the other dark input fields. */
+html.dark [data-date-field] {
+  background-color: #10161e !important;
+  border-color: #303c4c !important;
+}
+
+html.dark [data-date-field]:hover {
+  background-color: #151d27 !important;
+}
+
+html.dark [data-date-field]:focus-within {
+  background-color: #1b2430 !important;
+  border-color: #4b5a70 !important;
+}
+
+/* Selected day/month in the date picker mirrors the inverted primary action. */
+html.dark [data-calendar-portal] .bg-gray-900 {
+  background-color: var(--dm-text-strong) !important;
+  color: var(--dm-bg) !important;
 }
 
 html.dark option {

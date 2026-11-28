@@ -720,7 +720,7 @@ const DateField = forwardRef<HTMLInputElement, DateInputProps>(
         ) : null}
 
         <div className="relative w-full min-w-0">
-          <div className={containerClasses}>
+          <div className={containerClasses} data-date-field>
             <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden pr-8">
               <input
                 id={id}
