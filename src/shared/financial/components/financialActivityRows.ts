@@ -15,7 +15,10 @@ export function buildFinancialActivityRows<T>(records: FinancialActivityRecord<T
     const nextMonth = record.date.slice(0, 7);
     if (month && month !== nextMonth) { closeMonth(); totalMinor = 0; }
     month = nextMonth;
-    if (record.direction !== "transfer") totalMinor += Math.round(record.amount * 100);
+    if (record.direction !== "transfer") {
+      const absolute = record.baseAmount ?? Math.abs(record.amount);
+      totalMinor += Math.round((record.amount < 0 ? -absolute : absolute) * 100);
+    }
     balance = record.balance;
     rows.push({ id: record.id, kind: "record", record, date: record.date, amount: record.amount, balance });
   }

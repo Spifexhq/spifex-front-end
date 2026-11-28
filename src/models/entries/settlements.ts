@@ -46,6 +46,11 @@ export interface SettledEntry {
 
   amount: string; // decimal string
   tx_type: string;
+  currency?: string;
+  base_currency?: string;
+  base_amount?: string | null;
+  bank_currency?: string;
+  base_bank_amount?: string | null;
 
   value_date: string; // YYYY-MM-DD
   settled_on: string; // ISO datetime

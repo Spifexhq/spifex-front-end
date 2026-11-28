@@ -77,7 +77,9 @@ function normalizeRows(items: TableItem[], baseCurrency: string): FinancialActiv
       balance: transaction.running_balance == null ? null : dec(transaction.running_balance),
       direction: transaction.kind === "income" ? "credit" : "debit",
       currency: transaction.currency || baseCurrency,
-      baseAmount: transaction.base_amount == null ? null : Math.abs(dec(transaction.base_amount)),
+      baseAmount: transaction.base_open_amount == null
+        ? transaction.base_amount == null ? null : Math.abs(dec(transaction.base_amount))
+        : Math.abs(dec(transaction.base_open_amount)),
       installmentIndex: transaction.installment_index,
       installmentCount: transaction.installment_count,
       activityKind: "entry",

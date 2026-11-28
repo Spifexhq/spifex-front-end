@@ -95,7 +95,16 @@ export default function FinancialActivityTable<T>({ records, newestFirst = false
       mobile: true,
       mobileWidth: "100px",
       label: t("amount"),
-      render: row => <span className={`font-medium tabular-nums ${row.record?.direction === "transfer" || row.amount === 0 ? "text-gray-700" : row.amount > 0 ? "text-emerald-700" : "text-rose-700"}`}>{formatCurrency(row.amount, row.record?.currency || currency)}</span>,
+      render: row => {
+        const baseAbsolute = row.record?.baseAmount ?? Math.abs(row.amount);
+        const baseSigned = row.amount < 0 ? -baseAbsolute : baseAbsolute;
+        const native = row.record?.currency;
+        const showNative = !!native && native.toUpperCase() !== currency.toUpperCase() && row.record?.baseAmount != null && row.amount !== 0;
+        return <span className={`font-medium tabular-nums ${row.record?.direction === "transfer" || row.amount === 0 ? "text-gray-700" : row.amount > 0 ? "text-emerald-700" : "text-rose-700"}`}>
+          <span className="block">{formatCurrency(baseSigned, currency)}</span>
+          {showNative && <span className="block text-[10px] font-normal text-gray-500">{formatCurrency(row.amount, native)}</span>}
+        </span>;
+      },
     };
     const balanceColumn: Column<FinancialActivityRow<T>> = {
       key: "balance",

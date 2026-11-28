@@ -29,10 +29,13 @@ const EntryTable = forwardRef<EntryTableHandle, EntryTableProps>(({ settled, fil
   const records = useMemo<FinancialActivityRecord<FinancialEntry>[]>(() => pager.items.map(entry => {
     const signed = signedAmount(entry);
     const rawBalance = entry.running_balance;
+    const baseAmount = entry.base_amount == null ? null : Math.abs(Number(entry.base_amount));
     return {
       id: entryId(entry), description: entry.description || "", date: entryDate(entry), amount: signed,
       balance: rawBalance != null && rawBalance !== "" && Number.isFinite(Number(rawBalance)) ? Number(rawBalance) : null,
       direction: signed >= 0 ? "credit" : "debit",
+      currency: entry.currency || null,
+      baseAmount,
       installmentIndex: entry.installment_index, installmentCount: entry.installment_count,
       bankName: isSettlement(entry) ? entry.bank?.institution : null,
       activityKind: isSettlement(entry) ? "settlement" : "entry", source: entry,
