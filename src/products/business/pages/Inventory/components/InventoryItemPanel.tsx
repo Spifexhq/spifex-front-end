@@ -226,8 +226,6 @@ export default function InventoryItemPanel({
   return (
     <SidePanel mode="edit" isOpen={isOpen} title={title} onClose={attemptClose} busy={busy}>
       <SidePanelForm
-        recordLabel={t("common.item")}
-        recordName={form.name.trim() || form.sku.trim()}
         onSubmit={submit}
         className="space-y-4 pb-4 md:pb-6"
       >

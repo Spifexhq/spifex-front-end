@@ -482,18 +482,15 @@ const LedgerAccountModal: React.FC<Props> = ({
             ) : null}
 
           </div>
-          <SidePanelFooter
-          >
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <p className="hidden text-xs text-gray-600 md:block">
-                {form.name.trim() ? <>{translate("footer.account")} <b>{form.name.trim()}</b></> : <>{translate("footer.enterName")}</>}
-                <span className="ml-3 text-gray-500">{translate("footer.shortcuts")}</span>
-              </p>
-              <div className="grid grid-cols-2 gap-2 md:ml-auto md:flex md:gap-2">
-                <Button type="button" variant="secondary" onClick={onClose} disabled={busy} className="w-full md:w-auto">{translate("btn.cancel")}</Button>
-                <Button type="submit" disabled={busy} className="w-full md:w-auto">
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={busy}>
                   {translate("btn.save")}
                 </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
+                <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>{translate("btn.cancel")}</Button>
               </div>
             </div>
           </SidePanelFooter>

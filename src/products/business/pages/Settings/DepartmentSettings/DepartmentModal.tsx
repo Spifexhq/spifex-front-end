@@ -298,26 +298,16 @@ const DepartmentModal: React.FC<DepartmentModalProps> = ({
             )}
           </div>
 
-          <SidePanelFooter
-          >
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <p className="text-xs text-gray-600 hidden md:block">
-                {formData.name.trim() ? (
-                  <>
-                    {t("footer.department")} <b>{formData.name.trim()}</b>
-                  </>
-                ) : (
-                  <>{t("footer.enterName")}</>
-                )}
-                <span className="ml-3 text-gray-500">{t("footer.shortcuts")}</span>
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 md:flex md:gap-2 md:ml-auto">
-                <Button variant="secondary" type="button" onClick={attemptClose} disabled={effectiveBusy} className="w-full md:w-auto">
-                  {t("buttons.cancel")}
-                </Button>
-                <Button type="submit" disabled={isSaveDisabled} className="w-full md:w-auto">
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={isSaveDisabled}>
                   {t("buttons.save")}
+                </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
+                <Button variant="secondary" type="button" onClick={attemptClose} disabled={effectiveBusy}>
+                  {t("buttons.cancel")}
                 </Button>
               </div>
             </div>

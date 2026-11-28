@@ -1,6 +1,6 @@
 import { Suspense, Children, isValidElement, useId, type ReactNode, type RefObject } from "react";
 import { SidePanelFrame, SidePanelHeader } from "./SidePanelFrame";
-import { SidePanelForm, SidePanelFooter, SidePanelHint } from "./SidePanelForm";
+import { SidePanelForm, SidePanelFooter } from "./SidePanelForm";
 import { SidePanelContext } from "./SidePanelContext";
 import SidePanelFooterClose from "./SidePanelFooterClose";
 
@@ -20,8 +20,6 @@ type Props = {
   overlay?: ReactNode;
   onClose(): void;
   children: ReactNode;
-  recordLabel?: ReactNode;
-  recordName?: string;
   contentClassName?: string;
   className?: string;
   /** Preview stack depth; >0 narrows the drawer to reveal the previous page edge. */
@@ -53,8 +51,6 @@ export default function SidePanel({
   eyebrow,
   onClose,
   children,
-  recordLabel,
-  recordName,
   contentClassName = "",
   className,
   footer,
@@ -96,7 +92,6 @@ export default function SidePanel({
             </div>
             <SidePanelFooter>
               <div className="settings-modal-footer-layout">
-                <SidePanelHint recordLabel={recordLabel ?? title} recordName={recordName} />
                 <div className="settings-modal-action-buttons">
                   {loading ? <FooterActionsSkeleton /> : footer}
                 </div>

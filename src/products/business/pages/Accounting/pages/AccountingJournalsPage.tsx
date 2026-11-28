@@ -485,7 +485,7 @@ const AccountingJournalsPage: React.FC = () => {
         {lookupsLoading ? (
           <div className="settings-modal-scroll"><PageSkeleton variant="panel" rows={5} /></div>
         ) : (
-          <SidePanelForm recordLabel={t("footer.journal", "Journal")} recordName={form.memo} onSubmit={submit} className="space-y-5 pb-4 md:pb-6">
+          <SidePanelForm onSubmit={submit} className="space-y-5 pb-4 md:pb-6">
             <section className="overflow-hidden rounded-lg border border-gray-200 bg-white">
               <div className="border-b border-gray-200 bg-gray-50 px-4 py-3">
                 <div className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{t("journalsPage.modal.headerSection", "Journal header")}</div>
@@ -702,8 +702,6 @@ const AccountingJournalsPage: React.FC = () => {
         onClose={closePreview}
         stackDepth={Math.max(0, previewStack.length - 1)}
         title={activeJournal ? t("redesign.journalDetails", "Journal details") : relatedData?.description || financeT("entryDetails")}
-        recordLabel={activeJournal ? t("footer.journal", "Journal") : undefined}
-        recordName={activeJournal ? journalDisplayId(activeJournal) : undefined}
         footer={!activeJournal ? <Button type="button" variant="secondary" onClick={closePreview}>{t("journalsPage.backToJournal", "Back")}</Button> : undefined}
       >
         <motion.div

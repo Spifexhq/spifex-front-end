@@ -213,27 +213,21 @@ const GroupModal: React.FC<GroupModalProps> = ({
             )}
           </div>
 
-          <SidePanelFooter
-          >
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <p className="text-xs text-gray-600 hidden md:block">{t("modal.shortcuts")}</p>
-
-              <div className="grid grid-cols-2 gap-2 md:flex md:gap-2 md:ml-auto">
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={effectiveBusy || !name.trim()}>
+                  {t("btn.save")}
+                </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
                 <Button
                   variant="secondary"
                   type="button"
                   onClick={attemptClose}
                   disabled={effectiveBusy}
-                  className="w-full md:w-auto"
                 >
                   {t("btn.cancel")}
-                </Button>
-                <Button
-                  type="submit"
-                  disabled={effectiveBusy || !name.trim()}
-                  className="w-full md:w-auto"
-                >
-                  {t("btn.save")}
                 </Button>
               </div>
             </div>

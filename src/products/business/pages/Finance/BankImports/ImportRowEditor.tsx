@@ -110,7 +110,19 @@ export default function ImportRowEditor({ isOpen, row, sessionId, lookups, perso
         </fieldset>
         {error && <ErrorState message={error} variant="inline" size="sm" />}
       </div>
-      <SidePanelFooter><div className="flex w-full flex-wrap items-center justify-end gap-2"><Button variant="secondary" disabled={busy} onClick={close}>{t("workspace.cancel")}</Button>{!readOnly && <><Button variant="secondary" disabled={busy} onClick={() => void save(true)}>{t("workspace.exclude")}</Button><Button variant="primary" type="submit" isLoading={busy} disabled={busy}>{t("workspace.save")}</Button></>}</div></SidePanelFooter>
+      <SidePanelFooter>
+        <div className="settings-modal-footer-layout">
+          <div className="settings-modal-action-buttons">
+            {!readOnly && <>
+              <Button variant="secondary" disabled={busy} onClick={() => void save(true)}>{t("workspace.exclude")}</Button>
+              <Button variant="primary" type="submit" isLoading={busy} disabled={busy}>{t("workspace.save")}</Button>
+            </>}
+          </div>
+          <div className="settings-modal-footer-dismiss">
+            <Button variant="secondary" disabled={busy} onClick={close}>{t("workspace.cancel")}</Button>
+          </div>
+        </div>
+      </SidePanelFooter>
     </form>
   </SidePanel>;
 }

@@ -16,8 +16,8 @@
 .settings-modal-scroll { flex: 1 1 0%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }
 .settings-modal-scroll:has(.settings-modal-form) { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .settings-modal-inner:has(.settings-modal-form) { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; padding: 0; }
-.settings-modal-footer, .settings-modal-form > footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; border-top: 1px solid #e3e6eb; background: white; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); }
-.settings-modal-footer > div { position: static; width: 100%; display: flex; justify-content: flex-end; gap: 8px; padding: 0; border: 0; background: transparent; }
+.settings-modal-footer, .settings-modal-form > footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #e3e6eb; background: white; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); }
+.settings-modal-footer > div { position: static; width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 0; border: 0; background: transparent; }
 .settings-modal-footer button, .settings-modal-form > footer button { min-height: 34px; font-size: 12px; border-radius: 6px; }
 @media(max-width:767px) { .settings-modal { width: 100vw; } .settings-modal > header { padding: 14px 16px; } .settings-modal-close { height: 44px; width: 44px; } .settings-modal-scroll { padding: 16px; } .settings-modal-footer, .settings-modal-form > footer { padding-inline: 16px; } .settings-modal-footer button, .settings-modal-form > footer button { min-height: 40px; }}
 .settings-modal > header.settings-modal-header-with-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
@@ -35,20 +35,14 @@
 .settings-modal :is(.settings-modal-footer,form > footer) [data-ui="button"] { min-height: 34px; height: 34px; padding: 6px 14px; font-size: 12px; line-height: 20px; font-weight: 500; }
 @media(max-width:767px) { .settings-modal :is(.settings-modal-footer,form > footer) [data-ui="button"] { min-height: 40px; height: 40px; }}
 .settings-modal-footer .settings-modal-footer-layout { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
-.settings-modal-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; font-size: 12px; line-height: 18px; color: #687385; }
-.settings-modal-hint b { color: #465164; font-weight: 600; overflow-wrap: anywhere; }
-.settings-modal-hint > span:last-child { color: #99a1ad; }
-.settings-modal-action-buttons { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
-.settings-modal-footer .settings-modal-action-buttons { margin-left: auto; }
+.settings-modal-action-buttons { display: flex; flex-wrap: wrap; min-width: 0; flex-shrink: 0; align-items: center; gap: 8px; }
+.settings-modal-footer .settings-modal-action-buttons { margin-left: 0 !important; }
+.settings-modal-footer-dismiss { display: flex; flex-shrink: 0; align-items: center; gap: 8px; margin-left: auto; }
 .settings-modal-action-buttons > div { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; position: static; }
 .settings-modal-footer-skeleton { display: flex; align-items: center; gap: 8px; }
 .settings-modal-footer-close { display: inline-flex; }
 @media(max-width:767px) {
-  .settings-modal-hint { display: none; }
-  .settings-modal-footer .settings-modal-footer-layout { justify-content: space-between; }
-  .settings-modal-footer .settings-modal-action-buttons { margin-left: 0; }
-  .settings-modal-footer .settings-modal-footer-layout--actions-only .settings-modal-action-buttons { margin-left: auto; }
-  .settings-modal-footer-close { margin-left: auto; }
+  .settings-modal-footer .settings-modal-footer-layout { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

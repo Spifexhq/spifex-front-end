@@ -257,26 +257,27 @@ const SecurityAndPrivacyModal: React.FC<SecurityAndPrivacyModalProps> = ({
             </div>
           </div>
 
-          <SidePanelFooter
-          >
-            <div className="grid grid-cols-2 gap-2 md:flex md:justify-end">
-              <Button
-                variant="secondary"
-                type="button"
-                onClick={onClose}
-                disabled={isBusy}
-                className="w-full md:w-auto"
-              >
-                {t("btn.cancel")}
-              </Button>
-
-              <Button type="submit" disabled={submitDisabled} className="w-full md:w-auto">
-                {modalMode === "password"
-                  ? t("btn.save")
-                  : modalMode === "email"
-                  ? t("btn.saveEmail")
-                  : t("btn.confirm")}
-              </Button>
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={submitDisabled}>
+                  {modalMode === "password"
+                    ? t("btn.save")
+                    : modalMode === "email"
+                    ? t("btn.saveEmail")
+                    : t("btn.confirm")}
+                </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
+                <Button
+                  variant="secondary"
+                  type="button"
+                  onClick={onClose}
+                  disabled={isBusy}
+                >
+                  {t("btn.cancel")}
+                </Button>
+              </div>
             </div>
           </SidePanelFooter>
         </form>

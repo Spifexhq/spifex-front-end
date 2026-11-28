@@ -759,9 +759,7 @@ html.dark .settings-modal-form > footer {
 
 html.dark .settings-modal-scroll,
 html.dark .settings-modal-title,
-html.dark .settings-modal-kicker,
-html.dark .settings-modal-hint,
-html.dark .settings-modal-hint b {
+html.dark .settings-modal-kicker {
   color: var(--dm-text) !important;
 }
 

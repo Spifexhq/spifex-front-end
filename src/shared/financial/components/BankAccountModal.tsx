@@ -457,32 +457,21 @@ const BankAccountModal: React.FC<BankAccountModalProps> = ({
             )}
           </div>
 
-          <SidePanelFooter
-          >
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <p className="text-xs text-gray-600 hidden md:block">
-                {formData.institution.trim() ? (
-                  <>
-                    {t("footer.account")} <b>{formData.institution.trim()}</b>
-                  </>
-                ) : (
-                  <>{t("footer.enterInstitution")}</>
-                )}
-                <span className="ml-3 text-gray-500">{t("footer.shortcuts")}</span>
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 md:flex md:gap-2 md:ml-auto">
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={isSaveDisabled}>
+                  {t("btn.save")}
+                </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
                 <Button
                   variant="secondary"
                   type="button"
                   onClick={attemptClose}
                   disabled={effectiveBusy}
-                  className="w-full md:w-auto"
                 >
                   {t("btn.cancel")}
-                </Button>
-                <Button type="submit" disabled={isSaveDisabled} className="w-full md:w-auto">
-                  {t("btn.save")}
                 </Button>
               </div>
             </div>

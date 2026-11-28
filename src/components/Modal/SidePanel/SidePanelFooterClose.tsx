@@ -3,9 +3,7 @@ import Button from "@/shared/ui/Button";
 import { useSidePanel } from "./SidePanelContext";
 
 /**
- * Footer close. Desktop keeps the actions right-aligned with Close as the
- * rightmost button; on small screens the main actions move to the left and this
- * button stays on the right edge.
+ * Footer close. Main actions lead on the left; Close keeps the right edge.
  */
 export default function SidePanelFooterClose() {
   const { t } = useTranslation("common");

@@ -268,21 +268,23 @@ const OrganizationSettingsModal: React.FC<OrganizationSettingsModalProps> = ({
             </div>
           </div>
 
-          <SidePanelFooter
-          >
-            <div className="grid grid-cols-2 gap-2 md:flex md:justify-end">
-              <Button
-                variant="secondary"
-                type="button"
-                onClick={onClose}
-                disabled={isSubmitting}
-                className="w-full md:w-auto"
-              >
-                {t("btn.cancel")}
-              </Button>
-              <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto">
-                {t("btn.save")}
-              </Button>
+          <SidePanelFooter>
+            <div className="settings-modal-footer-layout">
+              <div className="settings-modal-action-buttons">
+                <Button type="submit" disabled={isSubmitting}>
+                  {t("btn.save")}
+                </Button>
+              </div>
+              <div className="settings-modal-footer-dismiss">
+                <Button
+                  variant="secondary"
+                  type="button"
+                  onClick={onClose}
+                  disabled={isSubmitting}
+                >
+                  {t("btn.cancel")}
+                </Button>
+              </div>
             </div>
           </SidePanelFooter>
         </form>
