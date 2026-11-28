@@ -420,7 +420,7 @@ export function CashFlowTrendView({
                     <g key={row.key}>
                       <motion.path
                         d={row.line}
-                        initial={{ d: row.line, opacity: 0 }}
+                        initial={false}
                         animate={{ d: row.line, opacity: 1 }}
                         transition={reduced ? { duration: 0 } : { d: MORPH_SPRING, opacity: { duration: 0.3, ease: "easeOut" } }}
                         fill="none"
@@ -432,7 +432,7 @@ export function CashFlowTrendView({
                       />
                       <motion.path
                         d={row.line}
-                        initial={{ d: row.line, opacity: 0 }}
+                        initial={false}
                         animate={{ d: row.line, opacity: 1 }}
                         transition={reduced ? { duration: 0 } : { d: MORPH_SPRING, opacity: { duration: 0.3, ease: "easeOut" } }}
                         fill="none"
@@ -449,7 +449,7 @@ export function CashFlowTrendView({
                     {balancePath ? (
                       <motion.g
                         key="balance"
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={reduced ? { duration: 0 } : { opacity: { duration: 0.3, ease: "easeOut" } }}

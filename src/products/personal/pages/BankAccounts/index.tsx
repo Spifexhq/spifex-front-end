@@ -138,6 +138,7 @@ export default function PersonalBankAccountsPage() {
   const columns = useMemo<Column<PersonalAccount>[]>(() => [
     { key: "name", label: personalT("name"), render: account => account.name },
     { key: "account_type", label: personalT("account_type"), render: account => bankT(`accountType.${account.account_type}`, { defaultValue: account.account_type }) },
+    { key: "currency", label: bankT("field.currency"), render: account => account.currency },
     { key: "account_number", label: bankT("field.accountNumber"), render: account => account.account_number || "" },
   ], [bankT, personalT]);
 
@@ -188,7 +189,7 @@ export default function PersonalBankAccountsPage() {
         items={pager.items}
         columns={columns}
         previewColumns={previewColumns}
-        initialWidths={[45, 27, 28]}
+        initialWidths={[38, 20, 14, 28]}
         pager={pager}
         busy={pager.loading}
         error={pager.error}

@@ -23,8 +23,8 @@ export default function Sparkline({ values, color = "#6366f1", className = "", l
   return <svg role="img" aria-label={label} viewBox="0 0 96 40" className={`h-10 w-24 shrink-0 overflow-visible ${className}`}>
     <title>{label}</title>
     <defs><linearGradient id={`spark-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity={.12}/><stop offset="100%" stopColor={color} stopOpacity={0}/></linearGradient></defs>
-    <motion.path d={geometry.area} fill={`url(#spark-${id})`} stroke="none" initial={reduced ? false : {opacity:0}} animate={{d:geometry.area,opacity:1}} transition={transition}/>
-    <motion.path d={geometry.line} fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" initial={reduced ? false : {pathLength:0,opacity:0}} animate={{d:geometry.line,pathLength:1,opacity:1}} transition={transition}/>
-    <motion.circle cx={geometry.last[0]} cy={geometry.last[1]} r={2.4} fill={color} initial={reduced ? false : {opacity:0}} animate={{cx:geometry.last[0],cy:geometry.last[1],opacity:1}} transition={transition}/>
+    <motion.path d={geometry.area} fill={`url(#spark-${id})`} stroke="none" initial={false} animate={{d:geometry.area,opacity:1}} transition={transition}/>
+    <motion.path d={geometry.line} fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" initial={false} animate={{d:geometry.line,pathLength:1,opacity:1}} transition={transition}/>
+    <motion.circle cx={geometry.last[0]} cy={geometry.last[1]} r={2.4} fill={color} initial={false} animate={{cx:geometry.last[0],cy:geometry.last[1],opacity:1}} transition={transition}/>
   </svg>;
 }
