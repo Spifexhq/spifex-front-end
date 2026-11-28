@@ -389,6 +389,7 @@
   "fxByAmount": "Betrag in {{currency}}",
   "fxRateLabel": "Kurs ({{from}} → {{to}})",
   "fxBaseAmountLabel": "Betrag in {{currency}}",
+  "fxImplicitRate": "Implizierter Kurs: {{from}} → {{to}} = {{rate}}",
   "fxPreview": "{{amount}} {{from}} = {{base}} {{to}}",
   "notRecurring": "Diese Transaktion gehört nicht zu einer wiederkehrenden Serie.",
   "applyTheseChangesTo": "Diese Änderungen anwenden auf",

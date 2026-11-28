@@ -391,6 +391,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
           {fxMode === "rate"
             ? <Input kind="text" type="number" step="0.0000000001" min="0" label={t("fxRateLabel", { from: baseCurrency, to: selectedCurrency })} value={fxRate} onChange={event => setFxRate(event.target.value)} disabled={busy} />
             : <Input kind="amount" currency={selectedCurrency} label={t("fxBaseAmountLabel", { currency: selectedCurrency })} value={fxTarget} onValueChange={(value: string) => setFxTarget(value)} disabled={busy} />}
+          {fxMode === "base" && fxTargetValue > 0 && fxSourceAmount > 0 && <p className="text-xs text-slate-600">{t("fxImplicitRate", { from: baseCurrency, to: selectedCurrency, rate: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 8 }).format(fxTargetValue / fxSourceAmount) })}</p>}
           {fxConverted != null && fxSourceAmount > 0 && <p className="text-xs font-medium text-slate-700">{t("fxPreview", { amount: formatCurrency(fxSourceAmount, baseCurrency), from: baseCurrency, base: formatCurrency(fxConverted, selectedCurrency), to: selectedCurrency })}</p>}
         </section>}
       </div>}

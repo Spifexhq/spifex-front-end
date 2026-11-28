@@ -389,6 +389,7 @@
   "fxByAmount": "Montante em {{currency}}",
   "fxRateLabel": "Taxa ({{from}} → {{to}})",
   "fxBaseAmountLabel": "Montante em {{currency}}",
+  "fxImplicitRate": "Taxa implícita: {{from}} → {{to}} = {{rate}}",
   "fxPreview": "{{amount}} {{from}} = {{base}} {{to}}",
   "notRecurring": "Esta transação não faz parte de uma série recorrente.",
   "applyTheseChangesTo": "Aplicar estas alterações a",
