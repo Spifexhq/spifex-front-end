@@ -107,6 +107,7 @@
     "resolve": "Resolve {{count}} entries before confirming",
     "showIssues": "Show issues",
     "entriesCount": "{{count}} entries",
+    "inCurrency": "Amounts in {{currency}}",
     "net": "Net movement",
     "discardTitle": "Discard this settlement draft?",
     "discardText": "Bank assignments, dates and amounts will be discarded.",
@@ -122,7 +123,18 @@
     "issue": {
       "bank": "Choose an active bank account.",
       "amount": "Enter an amount above zero and no higher than the remaining balance.",
-      "date": "Enter a valid settlement date."
+      "date": "Enter a valid settlement date.",
+      "fx": "Enter a valid exchange rate or the amount received in the bank currency."
+    },
+    "fx": {
+      "title": "{{from}} → {{to}} conversion",
+      "auto": "System rate",
+      "rate": "Exchange rate",
+      "bank": "Bank amount",
+      "rateLabel": "Rate ({{from}} → {{to}})",
+      "bankLabel": "Amount in {{to}}",
+      "autoHelp": "The system reference rate will be applied when you confirm.",
+      "preview": "{{amount}} = {{bank}} at this conversion."
     },
     "reloadBalances": "Reload current balances",
     "customDate": "Custom date",

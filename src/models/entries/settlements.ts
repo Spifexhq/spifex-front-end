@@ -103,6 +103,8 @@ export interface BulkSettleItem {
   entry_id: string;
   bank_id: string;
   amount: string;     // decimal string
+  bank_amount?: string;
+  exchange_rate?: string;
   value_date: string; // YYYY-MM-DD
 }
 
@@ -126,4 +128,4 @@ export type BulkSettleResponse =
 export interface DeleteSettledEntriesBulkRequest {
   ids: string[];
 }
-export type SettlementSource = Pick<Entry, "id" | "version" | "description" | "due_date" | "amount" | "open_amount" | "tx_type">;
+export type SettlementSource = Pick<Entry, "id" | "version" | "description" | "due_date" | "amount" | "open_amount" | "tx_type"> & { currency?: string; base_currency?: string; base_open_amount?: string | null };

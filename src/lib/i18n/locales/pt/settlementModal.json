@@ -107,6 +107,7 @@
     "resolve": "Corrija {{count}} lançamentos antes de confirmar",
     "showIssues": "Ver problemas",
     "entriesCount": "{{count}} lançamentos",
+    "inCurrency": "Montantes em {{currency}}",
     "net": "Movimento líquido",
     "discardTitle": "Descartar este rascunho?",
     "discardText": "As atribuições de bancos, datas e valores serão descartadas.",
@@ -122,7 +123,18 @@
     "issue": {
       "bank": "Escolha uma conta bancária ativa.",
       "amount": "Informe um valor maior que zero e até ao saldo em aberto.",
-      "date": "Informe uma data de liquidação válida."
+      "date": "Informe uma data de liquidação válida.",
+      "fx": "Informe uma taxa de câmbio válida ou o montante recebido na moeda da conta."
+    },
+    "fx": {
+      "title": "Conversão {{from}} → {{to}}",
+      "auto": "Taxa do sistema",
+      "rate": "Taxa de câmbio",
+      "bank": "Montante na conta",
+      "rateLabel": "Taxa ({{from}} → {{to}})",
+      "bankLabel": "Montante em {{to}}",
+      "autoHelp": "A taxa de referência do sistema será aplicada ao confirmar.",
+      "preview": "{{amount}} = {{bank}} nesta conversão."
     },
     "reloadBalances": "Atualizar saldos atuais",
     "customDate": "Data personalizada",

@@ -107,6 +107,7 @@
     "resolve": "Corrigez {{count}} écritures avant de confirmer",
     "showIssues": "Voir les problèmes",
     "entriesCount": "{{count}} écritures",
+    "inCurrency": "Montants en {{currency}}",
     "net": "Mouvement net",
     "discardTitle": "Abandonner ce brouillon ?",
     "discardText": "Les banques, dates et montants saisis seront abandonnés.",
@@ -122,7 +123,18 @@
     "issue": {
       "bank": "Choisissez un compte bancaire actif.",
       "amount": "Indiquez un montant positif ne dépassant pas le solde restant.",
-      "date": "Indiquez une date de règlement valide."
+      "date": "Indiquez une date de règlement valide.",
+      "fx": "Indiquez un taux de change valide ou le montant reçu dans la devise du compte."
+    },
+    "fx": {
+      "title": "Conversion {{from}} → {{to}}",
+      "auto": "Taux du système",
+      "rate": "Taux de change",
+      "bank": "Montant sur le compte",
+      "rateLabel": "Taux ({{from}} → {{to}})",
+      "bankLabel": "Montant en {{to}}",
+      "autoHelp": "Le taux de référence du système sera appliqué à la confirmation.",
+      "preview": "{{amount}} = {{bank}} avec cette conversion."
     },
     "reloadBalances": "Actualiser les soldes",
     "customDate": "Date personnalisée",

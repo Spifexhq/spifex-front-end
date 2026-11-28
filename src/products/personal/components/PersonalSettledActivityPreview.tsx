@@ -14,19 +14,30 @@ export default function PersonalSettledActivityPreview({ item, currency, onClose
   const [error, setError] = useState("");
   if (!item) return <SidePanel isOpen={false} title="" onClose={onClose}><></></SidePanel>;
   const transfer = item.kind === "transfer";
+  const itemCurrency = (item.currency || currency || "").toUpperCase();
+  const baseCurrency = (item.base_currency || currency || "").toUpperCase();
+  const bankCurrency = (item.bank_currency || "").toUpperCase();
+  const crossCurrency = Boolean(bankCurrency && bankCurrency !== itemCurrency);
   const fields = [
     { label: t("kind"), value: t(item.kind) },
     { label: t("value_date"), value: formatDateFromISO(item.value_date) },
-    { label: t("amount"), value: formatCurrency(item.amount, currency) },
-    { label: t("balance"), value: item.running_balance != null ? formatCurrency(item.running_balance, currency) : "—" },
+    { label: t("settlementAmount"), value: formatCurrency(item.amount, itemCurrency || undefined) },
+    ...(baseCurrency && baseCurrency !== itemCurrency && item.base_amount != null ? [
+      { label: t("baseAmount"), value: formatCurrency(item.base_amount, baseCurrency) },
+    ] : []),
+    { label: t("balance"), value: item.running_balance != null ? formatCurrency(item.running_balance, baseCurrency || undefined) : "—" },
     ...(transfer ? [
       { label: t("source_bank_id"), value: item.source_bank_name || "—" },
       { label: t("destination_bank_id"), value: item.destination_bank_name || "—" },
     ] : [
       { label: t("bank_name"), value: item.bank_name || "—" },
+      ...(crossCurrency && item.bank_amount != null ? [
+        { label: t("bankAmount"), value: formatCurrency(item.bank_amount, bankCurrency) },
+        { label: t("exchangeRate"), value: item.exchange_rate ? `${item.exchange_rate} (${itemCurrency} → ${bankCurrency})` : "—" },
+      ] : []),
       { label: t("due_date"), value: formatDateFromISO(item.due_date) },
-      { label: t("transactionAmount"), value: formatCurrency(item.transaction_amount, currency) },
-      { label: t("remaining"), value: formatCurrency(item.open_amount, currency) },
+      { label: t("transactionAmount"), value: formatCurrency(item.transaction_amount, itemCurrency || undefined) },
+      { label: t("remaining"), value: formatCurrency(item.open_amount, itemCurrency || undefined) },
       { label: t("category_name"), value: item.category_name || "—" },
       ...(item.installment_count && item.installment_count > 1 ? [{ label: t("installment_index"), value: `${item.installment_index || 1} / ${item.installment_count}` }] : []),
     ]),

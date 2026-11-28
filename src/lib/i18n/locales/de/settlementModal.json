@@ -107,6 +107,7 @@
     "resolve": "Korrigieren Sie {{count}} Buchungen vor der Bestätigung",
     "showIssues": "Probleme anzeigen",
     "entriesCount": "{{count}} Buchungen",
+    "inCurrency": "Beträge in {{currency}}",
     "net": "Nettobewegung",
     "discardTitle": "Diesen Entwurf verwerfen?",
     "discardText": "Bankzuweisungen, Daten und Beträge werden verworfen.",
@@ -122,7 +123,18 @@
     "issue": {
       "bank": "Wählen Sie ein aktives Bankkonto.",
       "amount": "Geben Sie einen positiven Betrag bis zur Höhe des Restbetrags ein.",
-      "date": "Geben Sie ein gültiges Zahlungsdatum ein."
+      "date": "Geben Sie ein gültiges Zahlungsdatum ein.",
+      "fx": "Geben Sie einen gültigen Wechselkurs oder den erhaltenen Betrag in der Kontowährung ein."
+    },
+    "fx": {
+      "title": "Umrechnung {{from}} → {{to}}",
+      "auto": "Systemkurs",
+      "rate": "Wechselkurs",
+      "bank": "Kontobetrag",
+      "rateLabel": "Kurs ({{from}} → {{to}})",
+      "bankLabel": "Betrag in {{to}}",
+      "autoHelp": "Der Referenzkurs des Systems wird beim Bestätigen angewendet.",
+      "preview": "{{amount}} = {{bank}} bei dieser Umrechnung."
     },
     "reloadBalances": "Aktuelle Restbeträge laden",
     "customDate": "Eigenes Datum",
