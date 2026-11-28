@@ -89,6 +89,8 @@ export function useBankBalances(selectedBankIds: string[] | undefined, refreshKe
             account_number: account.account_number || "",
             iban: account.iban || "",
             currency: account.currency,
+            base_currency: account.base_currency || base,
+            base_consolidated_balance: account.base_balance ?? null,
             is_active: account.is_active,
             consolidated_balance: account.consolidated_balance ?? account.balance ?? null,
           }));

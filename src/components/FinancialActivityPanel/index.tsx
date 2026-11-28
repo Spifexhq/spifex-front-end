@@ -126,7 +126,15 @@ export default function FinancialActivityPanel({ children, filters, onApply, con
                 <div className="truncate text-[11px] text-gray-500">{bank.iban || t("banksTable:labels.branchAccount", { branch: bank.branch || "—", account: bank.account_number || "—" })}</div>
               </div>
             </div>
-            <span className="shrink-0 text-xs font-medium text-gray-800 tabular-nums">{bank.consolidated_balance == null ? "—" : <AnimatedNumber value={Number(bank.consolidated_balance)} format={value => formatCurrency(value, bank.currency)} finalValue={formatCurrency(bank.consolidated_balance, bank.currency)} />}</span>
+            <span className="flex shrink-0 flex-col items-end text-xs font-medium text-gray-800 tabular-nums">{(() => {
+              const baseCode = bank.base_currency || bankState.baseCurrency || bank.currency || undefined;
+              const baseValue = bank.base_consolidated_balance ?? bank.consolidated_balance;
+              const nativeValue = bank.currency && baseCode && bank.currency.toUpperCase() !== baseCode.toUpperCase() ? bank.consolidated_balance : null;
+              return <>
+                {baseValue == null ? "—" : <AnimatedNumber value={Number(baseValue)} format={value => formatCurrency(value, baseCode)} finalValue={formatCurrency(baseValue, baseCode)} />}
+                {nativeValue != null && <span className="text-[10px] font-normal text-gray-500">{formatCurrency(Number(nativeValue), bank.currency)}</span>}
+              </>;
+            })()}</span>
           </li>)}</ul>}
         </div>
       </motion.section>}

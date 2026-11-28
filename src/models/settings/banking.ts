@@ -27,6 +27,8 @@ export interface BankAccountTableRow {
   branch: string;
   account_number: string;
   consolidated_balance: string | null;
+  base_currency?: string | null;
+  base_consolidated_balance?: string | null;
 
   iban?: string;
   currency?: string;
