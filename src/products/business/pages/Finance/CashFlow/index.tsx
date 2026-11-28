@@ -143,6 +143,8 @@ const CashFlow = () => {
             handleCloseEditingModal();
             bumpCashflow();
             bumpKpis();
+            setSelectedEntries([]);
+            tableRef.current?.clearSelection();
           }}
           onTransferenceSaved={() => bumpBanks()}
           entryModalState={editingEntryModalState}

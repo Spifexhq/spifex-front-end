@@ -95,7 +95,7 @@ export default function ImportReview({ sessionId, canEdit, personal = false }: {
         />} />
       <p className="border-t border-slate-100 px-4 py-3 text-xs leading-5 text-slate-400">{t("workspace.savedHelp")}</p>
     </Card>
-    {row && <ImportRowEditor isOpen={editorOpen} key={row.id} row={row} sessionId={sessionId} lookups={lookups!} personal={personal} readOnly={!editable} onClose={() => setEditorOpen(false)} onSaved={refresh} />}
+    {row && <ImportRowEditor isOpen={editorOpen} key={row.id} row={row} sessionId={sessionId} lookups={lookups!} personal={personal} readOnly={!editable} onClose={() => setEditorOpen(false)} onSaved={async () => { await refresh(); setClearSelection(value => value + 1); }} />}
     <ConfirmToast open={confirm} text={t("workspace.confirm", { count: summary.ready_rows || 0 })} confirmLabel={t("workspace.create", { count: summary.ready_rows || 0 })} cancelLabel={t("workspace.cancel")} busy={busy} onCancel={() => setConfirm(false)} onConfirm={() => { setConfirm(false); void run(async () => { const result = await api.commitStatementImportSession(sessionId); setNotice(t("workspace.created", { count: result.created_count })); }); }} />
   </section>;
 }

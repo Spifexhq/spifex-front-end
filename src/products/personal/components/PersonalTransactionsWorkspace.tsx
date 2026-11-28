@@ -196,10 +196,10 @@ function SelectionActions({ basis, items, currency, onClear, onSettle, onDelete,
   </SelectionBar>;
 }
 
-function ActivityTable({ basis, items, loading, mutating, error, pager, currency, readOnly, selectionSuppressed = false, onInspect, onEdit, onSettle, onDeleted, onSelectionBusy }: {
+function ActivityTable({ basis, items, loading, mutating, error, pager, currency, readOnly, selectionSuppressed = false, clearSelectionToken, onInspect, onEdit, onSettle, onDeleted, onSelectionBusy }: {
   basis: Basis; items: TableItem[]; loading: boolean; mutating: boolean; error: string | null;
   pager: ReturnType<typeof useCursorPager<TableItem>>; currency: string; readOnly: boolean;
-  selectionSuppressed?: boolean;
+  selectionSuppressed?: boolean; clearSelectionToken?: number;
   onInspect(item: TableItem): void; onEdit(item: PersonalTransaction): void; onSettle(item: PersonalTransaction[]): void;
   onDeleted(): void; onSelectionBusy(busy: boolean): void;
 }) {
@@ -277,7 +277,7 @@ function ActivityTable({ basis, items, loading, mutating, error, pager, currency
     onEdit={row => { if ("open_amount" in row) edit(row); }}
     onDelete={deleteOne} onDeleted={onDeleted}
     onSelection={onSelection} onEndReached={() => { if (pager.canNext && !pager.loading && !pager.error) void pager.next(); }}
-    loadMore={pager.loading && !!pager.items.length} onRetry={() => void pager.refresh()}
+    loadMore={pager.loading && !!pager.items.length} onRetry={() => void pager.refresh()} clearSelectionToken={clearSelectionToken}
   />;
 }
 
@@ -302,6 +302,7 @@ export default function PersonalTransactionsWorkspace({ basis = "outstanding" }:
   const [accounts, setAccounts] = useState<PersonalAccount[]>([]);
   const [accountsLoading, setAccountsLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [clearSelection, setClearSelection] = useState(0);
   const readRevision = usePersonalReadRevision();
   const query = useMemo(() => queryFromFilters(filters, activityKind), [activityKind, filters]);
   const pager = useCursorPager<TableItem>(async (cursor, pageSize) => {
@@ -337,6 +338,7 @@ export default function PersonalTransactionsWorkspace({ basis = "outstanding" }:
     setFilters({ ...next, settlement_status: basis === "settled" });
   }, [basis, params, setParams]);
   const refresh = useCallback(() => { setRevision(value => value + 1); setPanelRevision(value => value + 1); }, []);
+  const handleSaved = useCallback(() => { setClearSelection(value => value + 1); refresh(); }, [refresh]);
   useEffect(() => {
     window.addEventListener(PERSONAL_FINANCE_CHANGED, refresh);
     return () => window.removeEventListener(PERSONAL_FINANCE_CHANGED, refresh);
@@ -380,12 +382,12 @@ export default function PersonalTransactionsWorkspace({ basis = "outstanding" }:
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
       <FinancialActivityPanel key={basis} filters={filters} onApply={applyFilters} contextSettlement={basis === "settled"} refreshToken={panelRevision} banksRefreshKey={panelRevision} manageBanksPath="/p/settings/accounts" excludeObservationFilter
         exportQuery={(range) => ({ ...queryFromFilters(filters, activityKind), ...(basis === "outstanding" ? { basis: "outstanding" } : {}), start_date: range.start || undefined, end_date: range.end || undefined })}>
-        <ActivityTable basis={basis} items={pager.items} loading={pager.loading} mutating={busy} error={pager.error} pager={pagerForTable} currency={currency} readOnly={readOnly} selectionSuppressed={settlementOpen} onInspect={inspect} onEdit={edit} onSettle={openSettlement} onDeleted={refreshPanel} onSelectionBusy={setBusy}/>
+        <ActivityTable basis={basis} items={pager.items} loading={pager.loading} mutating={busy} error={pager.error} pager={pagerForTable} currency={currency} readOnly={readOnly} selectionSuppressed={settlementOpen} clearSelectionToken={clearSelection} onInspect={inspect} onEdit={edit} onSettle={openSettlement} onDeleted={refreshPanel} onSelectionBusy={setBusy}/>
       </FinancialActivityPanel>
     </div>
     <PersonalRecordPreview collection="transactions" record={entryPreview} currency={currency} readOnly={readOnly} onClose={() => setEntryPreview(null)} onEdit={item => edit(item as PersonalTransaction)} onSettle={item => { setEntryPreview(null); openSettlement([item as PersonalTransaction]); }} onContribute={() => {}}/>
     <PersonalSettledActivityPreview item={activityPreview} currency={currency} onClose={() => setActivityPreview(null)} onReverse={!readOnly && (activityPreview?.transfer_id ? access.can(PERSONAL_PERMISSION.deleteTransfer) : access.can(PERSONAL_PERMISSION.reverseSettlement)) ? reverseActivity : undefined}/>
-    {dialog && <PersonalRecordDialog key={`${dialog.kind}:${dialog.record?.id || "new"}:${dialog.transactionKind || ""}`} kind={dialog.kind} record={dialog.record} currency={currency} multiCurrencyEnabled={Boolean(workspace?.multi_currency_enabled)} transactionKind={dialog.transactionKind} onClose={() => setDialog(null)} onSaved={refresh} onEditRelated={editRelated}/>}
+    {dialog && <PersonalRecordDialog key={`${dialog.kind}:${dialog.record?.id || "new"}:${dialog.transactionKind || ""}`} kind={dialog.kind} record={dialog.record} currency={currency} multiCurrencyEnabled={Boolean(workspace?.multi_currency_enabled)} transactionKind={dialog.transactionKind} onClose={() => setDialog(null)} onSaved={handleSaved} onEditRelated={editRelated}/>}
     <SettlementModal isOpen={settlementOpen} onClose={() => { setSettlementOpen(false); setSelected([]); setBusy(false); }} onSave={() => { setSettlementOpen(false); setSelected([]); setBusy(false); refresh(); }} selectedEntries={selectedForSettlement} banksData={settlementBanks} adapter={settlementAdapter}/>
     {basis === "settled" && busy && <span className="sr-only" role="status">{t("loading")}</span>}
   </div>;
