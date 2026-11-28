@@ -350,12 +350,34 @@ html.dark .settings-row.settings-row-static:hover {
   background-color: transparent !important;
 }
 
+html.dark .settings-filter,
+html.dark .settings-filters-toggle {
+  background-color: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html.dark .settings-filter-trigger,
+html.dark .settings-filter-clear,
+html.dark .settings-clear-filters {
+  color: var(--dm-text-muted) !important;
+}
+
+html.dark .settings-filter-value {
+  color: var(--dm-text-strong) !important;
+}
+
+html.dark .settings-filter-trigger > svg {
+  color: var(--dm-text-subtle) !important;
+}
+
 html.dark .settings-filter:hover {
+  background-color: var(--dm-surface-3) !important;
   border-color: #46536a !important;
 }
 
 html.dark .settings-filter[data-active] {
-  background-color: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-3) !important;
   border-color: #46536a !important;
 }
 
@@ -659,9 +681,32 @@ html.dark [class*="ring-white"] {
   --tw-ring-color: #303b4a !important;
 }
 
+/* Sidebar rows follow the light behaviour: transparent by default, a subtle
+   hover wash, and a single highlight for the current page. */
+html.dark .sidebar-row {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark .sidebar-row:hover {
+  background-color: rgba(255, 255, 255, 0.065) !important;
+  color: var(--dm-text-strong) !important;
+}
+
 html.dark .sidebar-row[aria-current="page"] {
   background-color: var(--dm-surface-3) !important;
   color: var(--dm-text-strong) !important;
+  box-shadow: none !important;
+}
+
+html.dark .sidebar-toggle > button {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark .sidebar-toggle > button:hover {
+  background-color: rgba(255, 255, 255, 0.065) !important;
 }
 
 /* ----------------------------- Settings drawers --------------------------- */
