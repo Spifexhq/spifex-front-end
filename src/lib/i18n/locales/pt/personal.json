@@ -380,7 +380,6 @@
   "tabDetails": "Detalhes",
   "tabCurrency": "Moeda",
   "tabRecurrence": "Recorrência",
-  "currencyHint": "Escolha a moeda da transação. O valor é convertido para a moeda do workspace com a taxa de câmbio de referência.",
   "currencySingleHint": "Este workspace usa uma moeda única. Ative o modo multimoeda nas configurações de moeda para usar outra.",
   "fxTitle": "Conversão para {{currency}}",
   "fxMode": "Como definir a conversão",

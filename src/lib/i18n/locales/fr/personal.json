@@ -380,7 +380,6 @@
   "tabDetails": "Détails",
   "tabCurrency": "Devise",
   "tabRecurrence": "Récurrence",
-  "currencyHint": "Choisissez la devise de la transaction. Le montant est converti dans la devise de l’espace de travail avec le taux de référence.",
   "currencySingleHint": "Cet espace utilise une seule devise. Activez le multidevise dans les paramètres de devise pour en utiliser une autre.",
   "fxTitle": "Conversion vers {{currency}}",
   "fxMode": "Mode de conversion",

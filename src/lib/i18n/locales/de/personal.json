@@ -380,7 +380,6 @@
   "tabDetails": "Details",
   "tabCurrency": "Währung",
   "tabRecurrence": "Wiederholung",
-  "currencyHint": "Wählen Sie die Transaktionswährung. Der Betrag wird mit dem Referenzkurs in die Arbeitsbereichswährung umgerechnet.",
   "currencySingleHint": "Dieser Arbeitsbereich verwendet eine einzige Währung. Aktivieren Sie Mehrfachwährung in den Währungseinstellungen, um eine andere zu verwenden.",
   "fxTitle": "Umrechnung in {{currency}}",
   "fxMode": "Umrechnung festlegen",

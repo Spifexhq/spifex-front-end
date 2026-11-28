@@ -380,7 +380,6 @@
   "tabDetails": "Details",
   "tabCurrency": "Currency",
   "tabRecurrence": "Recurrence",
-  "currencyHint": "Choose the transaction currency. It is converted to the workspace currency using the reference exchange rate.",
   "currencySingleHint": "This workspace uses a single currency. Enable multi-currency in the currency settings to use another one.",
   "fxTitle": "Conversion to {{currency}}",
   "fxMode": "How to set the conversion",
