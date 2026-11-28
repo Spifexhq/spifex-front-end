@@ -51,6 +51,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const [seriesRetry, setSeriesRetry] = useState(0);
   const [activeTab, setActiveTab] = useState<"details" | "currency" | "recurrence">("details");
   const [fxMode, setFxMode] = useState<"rate" | "base">("rate");
+  const [showCloseConfirm, setShowCloseConfirm] = useState(false);
   // The auth snapshot can briefly lag behind a mode toggle. Confirm the mode
   // with the server so a foreign-currency entry is never blocked by stale UI
   // state, and keep existing foreign records editable.
@@ -72,6 +73,8 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const createdRef = useRef<string[] | null>(null);
   const key = useRef(crypto.randomUUID());
   const lock = useRef(false);
+  const baselineRef = useRef<string | null>(null);
+  if (baselineRef.current === null) baselineRef.current = JSON.stringify(form);
   const currencyOptions = useMemo<CurrencyOption[]>(
     () => getCurrencies(i18n.language || "en"),
     [i18n.language]
@@ -168,6 +171,18 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const fxPreviewBase = fxMode === "rate"
     ? (fxRateValue > 0 && amountValue > 0 ? amountValue * fxRateValue : null)
     : (fxBaseValue > 0 ? fxBaseValue : null);
+  const isDirty = useMemo(
+    () => JSON.stringify(form) !== baselineRef.current || pendingAttachments.length > 0,
+    [form, pendingAttachments]
+  );
+  const attemptClose = () => {
+    if (busy) return;
+    if (isDirty) {
+      setShowCloseConfirm(true);
+      return;
+    }
+    closeDialog();
+  };
   const text = (name: string, required = true) => <Input key={name} kind="text" label={t(name)} value={form[name] || ""} required={required} maxLength={name === "notes" ? 500 : 120} disabled={busy} onChange={event => update(name, event.target.value)} />;
   const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute"} currency={kind === "transactions" ? form.currency || currency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
   const date = (name: string, required = true) => <Input key={name} kind="date" label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
@@ -265,7 +280,18 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     finally { lock.current = false; setBusy(false); }
   };
 
-  return <FloatingDialog isOpen title={kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={closeDialog} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "currency" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }, { value: "currency", label: t("tabCurrency"), panelId: "personal-record-panel" }]} /> : undefined} footer={<div className="flex justify-end gap-2"><Button type="button" variant="secondary" disabled={busy} onClick={closeDialog}>{t("cancel")}</Button><Button type="submit" disabled={busy || loading || optionsFailed} isLoading={busy}>{t("save")}</Button></div>}>
+  return <FloatingDialog isOpen title={kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={attemptClose} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "currency" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }, { value: "currency", label: t("tabCurrency"), panelId: "personal-record-panel" }]} /> : undefined} overlay={showCloseConfirm ? <div className="absolute inset-0 z-20 flex items-end justify-center bg-black/20 p-0 backdrop-blur-[2px] md:items-center md:p-4" role="alertdialog" aria-modal="true" aria-labelledby="personal-close-confirm-title" aria-describedby="personal-close-confirm-desc">
+    <div className="w-full rounded-t-2xl border border-gray-200 bg-white shadow-2xl md:max-w-md md:rounded-lg">
+      <div className="border-b border-gray-100 px-5 py-4">
+        <h2 id="personal-close-confirm-title" className="text-[15px] font-semibold text-gray-900">{t("entriesModal:confirmDiscard.title")}</h2>
+        <p id="personal-close-confirm-desc" className="mt-1 text-xs text-gray-600">{t("entriesModal:confirmDiscard.message")}</p>
+      </div>
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2 px-5 py-4 md:flex-row md:items-center" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+        <Button variant="secondary" className="w-full md:w-auto !border-gray-200 !text-gray-700 hover:!bg-gray-50" onClick={() => setShowCloseConfirm(false)}>{t("entriesModal:actions.back")}</Button>
+        <Button variant="danger" className="w-full md:w-auto !bg-red-500 hover:!bg-red-600" onClick={closeDialog}>{t("entriesModal:actions.discard")}</Button>
+      </div>
+    </div>
+  </div> : undefined} footer={<div className="flex justify-end gap-2"><Button type="button" variant="secondary" disabled={busy} onClick={attemptClose}>{t("cancel")}</Button><Button type="submit" disabled={busy || loading || optionsFailed} isLoading={busy}>{t("save")}</Button></div>}>
     {error && <ErrorState message={error} size="sm" className="mb-5 leading-6" action={optionsFailed ? <Button type="button" variant="secondary" size="xs" onClick={() => setRetry(value => value + 1)}>{t("retry")}</Button> : undefined} />}
     {loading ? <DialogSkeleton label={t("loading")} /> : <div id="personal-record-panel" role="tabpanel" aria-labelledby={`personal-record-tabs-${activeTab}`} className="grid gap-5 sm:grid-cols-2">
       {activeTab === "details" && <>
