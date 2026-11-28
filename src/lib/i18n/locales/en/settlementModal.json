@@ -78,6 +78,7 @@
     "failed": "The entries could not be settled.",
     "retained": "Your draft is preserved. Check current balances before retrying if the connection was interrupted.",
     "applyTo": "Apply to entries ({{count}})",
+    "allBanks": "All banks",
     "assignBank": "Assign bank",
     "banksCard": "Banks",
     "datesCard": "Settlement date",

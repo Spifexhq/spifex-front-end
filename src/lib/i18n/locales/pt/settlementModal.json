@@ -78,6 +78,7 @@
     "failed": "Não foi possível liquidar os lançamentos.",
     "retained": "O rascunho foi preservado. Verifique os saldos atuais antes de tentar novamente se a ligação foi interrompida.",
     "applyTo": "Aplicar aos lançamentos ({{count}})",
+    "allBanks": "Todos os bancos",
     "assignBank": "Atribuir banco",
     "banksCard": "Bancos",
     "datesCard": "Data de liquidação",

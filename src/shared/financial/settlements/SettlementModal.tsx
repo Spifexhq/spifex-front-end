@@ -28,7 +28,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
   const draft = useSettlementDraft(isOpen, selectedEntries, adapter?.loadDrafts);
   const { rows, setRows } = draft;
   const banks = useMemo(() => banksData.banks.filter(bank => bank.is_active !== false).sort((a,b) => a.institution.localeCompare(b.institution)), [banksData.banks]);
-  const [tab, setTab] = useState<"prepare" | "review">("prepare"), [search, setSearch] = useState(""), [filter, setFilter] = useState("all"), [page, setPage] = useState(0);
+  const [tab, setTab] = useState<"prepare" | "review">("prepare"), [search, setSearch] = useState(""), [filter, setFilter] = useState("all"), [bankFilter, setBankFilter] = useState("all"), [page, setPage] = useState(0);
   const [bankId, setBankId] = useState(""), [date, setDate] = useState(localToday), [percent, setPercent] = useState("50");
   const [dateMode, setDateMode] = useState<"custom" | "due">("custom");
   const [dirty, setDirty] = useState(false), [discard, setDiscard] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null);
@@ -40,16 +40,19 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
     { id: "credit", label: t("batch.filter.credit") },
     { id: "debit", label: t("batch.filter.debit") },
     { id: "issues", label: t("batch.filter.issues") },
-    ...banks.map(bank => ({ id: `bank:${bank.id}`, label: `${bank.institution} · ${bank.currency}` })),
+  ], [t]);
+  const bankFilterOptions = useMemo(() => [
+    { id: "all", label: t("batch.allBanks") },
+    ...banks.map(bank => ({ id: bank.id, label: `${bank.institution} · ${bank.currency}` })),
   ], [banks, t]);
   const filtered = useMemo(() => rows.filter(row => {
     if (search && !`${row.description} ${row.dueDate}`.toLowerCase().includes(search.toLowerCase())) return false;
+    if (bankFilter !== "all" && row.bankId !== bankFilter) return false;
     if (filter === "all") return true;
     if (filter === "issues") return Boolean(draftIssue(row, banks));
     if (filter === "unassigned") return !row.bankId;
-    if (filter.startsWith("bank:")) return row.bankId === filter.slice(5);
     return row.tx === filter;
-  }), [rows, search, filter, banks]);
+  }), [rows, search, filter, bankFilter, banks]);
   const selection = useShiftSelect(filtered, row => row.id);
   const checked = new Set(selection.selectedIds);
   const resetSelection = useRef(selection.clearSelection); resetSelection.current = selection.clearSelection;
@@ -63,8 +66,8 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
   const supportsReferenceRate = Boolean(adapter);
   const invalid = loading || draft.error || Boolean(banksData.error) || !rows.length || issues.length > 0;
   const close = useCallback(() => { if (submitting.current) return; if (dirty) setDiscard(true); else onClose(); }, [dirty,onClose]);
-  useEffect(() => { if (!isOpen) return; setTab("prepare"); setSearch(""); setFilter("all"); setPage(0); setDirty(false); setDiscard(false); setError(null); setRemoved(null); setBankId(""); setDate(localToday()); setDateMode("custom"); setPercent("50"); resetSelection.current(); }, [isOpen]);
-  useEffect(() => { setPage(0); }, [search,filter]);
+  useEffect(() => { if (!isOpen) return; setTab("prepare"); setSearch(""); setFilter("all"); setBankFilter("all"); setPage(0); setDirty(false); setDiscard(false); setError(null); setRemoved(null); setBankId(""); setDate(localToday()); setDateMode("custom"); setPercent("50"); resetSelection.current(); }, [isOpen]);
+  useEffect(() => { setPage(0); }, [search,filter,bankFilter]);
   useEffect(() => { if (error) alertRef.current?.focus(); }, [error]);
   useEffect(() => {
     if (!isOpen) return;
@@ -122,7 +125,7 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
           </div>
           <details className="text-xs text-slate-500"><summary className="cursor-pointer">{t("batch.partialTools")}</summary><div className="mt-3 flex flex-wrap items-end gap-2"><div className="w-28"><Input kind="text" size="sm" inputMode="decimal" label={t("batch.percent")} value={percent} onChange={event=>setPercent(event.target.value.replace(",","."))}/></div><Button type="button" variant="secondary" disabled={!target.length || (cents(percent)??0n)<=0n || (cents(percent)??0n)>10000n} onClick={()=>apply(row=>applyPercentage(row,percent))}>{t("batch.applyPercent")}</Button><Button type="button" variant="secondary" disabled={!target.length} onClick={()=>apply(row=>({...row,amount:row.remaining}))}>{t("batch.full")}</Button></div></details>
         </div>
-        <div className="grid gap-2 sm:grid-cols-[1fr_220px]"><Input kind="text" size="sm" aria-label={t("batch.search")} placeholder={t("batch.search")} value={search} onChange={event=>setSearch(event.target.value)}/><Select<{id:string;label:string}> items={filterOptions} selected={[filterOptions.find(option=>option.id===filter) ?? filterOptions[0]]} onChange={items=>setFilter(items[0]?.id||"all")} getItemKey={item=>item.id} getItemLabel={item=>item.label} singleSelect hideFilter size="sm" /></div>
+        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_190px_190px]"><Input kind="text" size="sm" aria-label={t("batch.search")} placeholder={t("batch.search")} value={search} onChange={event=>setSearch(event.target.value)}/><Select<{id:string;label:string}> items={filterOptions} selected={[filterOptions.find(option=>option.id===filter) ?? filterOptions[0]]} onChange={items=>setFilter(items[0]?.id||"all")} getItemKey={item=>item.id} getItemLabel={item=>item.label} singleSelect hideFilter size="sm" /><Select<{id:string;label:string}> items={bankFilterOptions} selected={[bankFilterOptions.find(option=>option.id===bankFilter) ?? bankFilterOptions[0]]} onChange={items=>setBankFilter(items[0]?.id||"all")} getItemKey={item=>item.id} getItemLabel={item=>item.label} singleSelect hideFilter size="sm" /></div>
         {removed && <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-500"><span>{t("batch.removed")}</span><Button type="button" size="sm" variant="secondary" onClick={()=>{setRows(previous=>[...previous,removed]);setRemoved(null);}}>{t("batch.undo")}</Button></div>}
         <section className="overflow-hidden rounded-lg border border-slate-200"><div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500"><Checkbox checked={filtered.length>0 && filtered.every(row=>checked.has(row.id))} indeterminate={filtered.some(row=>checked.has(row.id)) && !filtered.every(row=>checked.has(row.id))} onChange={()=>selection.setSelectedIds(filtered.every(row=>checked.has(row.id))?selection.selectedIds.filter(id=>!filtered.some(row=>row.id===id)):[...new Set([...selection.selectedIds,...filtered.map(row=>row.id)])])} aria-label={t("batch.selectMatching")}/><span>{t("batch.matching",{count:filtered.length,selected:selection.selectedIds.length})}</span>{selection.selectedIds.length>0 && <button type="button" className="ml-auto min-h-8 underline" onClick={selection.clearSelection}>{t("batch.clear")}</button>}</div>
           <div className="divide-y divide-slate-100">
@@ -133,20 +136,18 @@ export default function SettlementModal({ isOpen, onClose, onSave, selectedEntri
               const previewAmount = row.fxMode === "bank" ? row.bankAmount : row.fxMode === "rate" && Number(row.rate) > 0 ? (Number(row.amount) * Number(row.rate)).toFixed(2) : "";
               return (
                 <div key={row.id} className="space-y-3 p-3">
-                  <div className="flex items-start gap-3">
-                    <Checkbox checked={checked.has(row.id)} onClick={event=>selection.handleSelectRow(row.id,event)} aria-label={t("batch.selectEntry",{name:row.description})}/>
-                    <div className="min-w-0 flex-1">
+                  <div className="grid gap-3 lg:grid-cols-[auto_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+                    <div className="lg:pb-2.5"><Checkbox checked={checked.has(row.id)} onClick={event=>selection.handleSelectRow(row.id,event)} aria-label={t("batch.selectEntry",{name:row.description})}/></div>
+                    <div className="min-w-0 lg:pb-1">
                       <p className="truncate text-xs font-medium text-slate-800">{row.description || t("batch.untitled")}</p>
                       <p className="mt-1 text-[11px] text-slate-500">{formatDateFromISO(row.dueDate)} · {t(row.tx === "credit" ? "batch.incoming" : "batch.outgoing")} · {t("batch.remaining")} {formatCurrency(row.remaining, row.currency || undefined)}</p>
                     </div>
-                    <button type="button" aria-label={t("batch.remove")} title={t("batch.remove")} className="grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600" onClick={()=>{setRows(previous=>previous.filter(item=>item.id!==row.id));selection.setSelectedIds(previous=>previous.filter(id=>id!==row.id));setRemoved(row);setDirty(true);}}>
-                      <Trash2 size={16} aria-hidden="true"/>
-                    </button>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
                     {bankSelect(rowBank,id=>edit(row.id,{bankId:id,rate:"",bankAmount:""}),t("batch.bankField"))}
                     <Input kind="date" size="sm" label={t("batch.date")} value={row.date} onValueChange={(value: string)=>edit(row.id,{date:value})}/>
                     <Input kind="amount" currency={row.currency || undefined} size="sm" label={t("batch.payAmount")} value={row.amount} onValueChange={(value: string)=>edit(row.id,{amount:value})}/>
+                    <button type="button" aria-label={t("batch.remove")} title={t("batch.remove")} className="grid size-9 shrink-0 place-items-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700" onClick={()=>{setRows(previous=>previous.filter(item=>item.id!==row.id));selection.setSelectedIds(previous=>previous.filter(id=>id!==row.id));setRemoved(row);setDirty(true);}}>
+                      <Trash2 size={16} aria-hidden="true"/>
+                    </button>
                   </div>
                   {cross && supportsReferenceRate && (
                     <div className="space-y-3 rounded-md border border-slate-200 bg-slate-50/60 p-3">

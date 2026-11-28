@@ -78,6 +78,7 @@
     "failed": "Impossible de régler ces écritures.",
     "retained": "Votre brouillon est conservé. Vérifiez les soldes actuels avant de réessayer si la connexion a été interrompue.",
     "applyTo": "Appliquer aux écritures ({{count}})",
+    "allBanks": "Toutes les banques",
     "assignBank": "Attribuer la banque",
     "banksCard": "Comptes bancaires",
     "datesCard": "Date de règlement",

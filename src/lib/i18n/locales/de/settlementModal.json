@@ -78,6 +78,7 @@
     "failed": "Die Buchungen konnten nicht beglichen werden.",
     "retained": "Ihr Entwurf bleibt erhalten. Prüfen Sie nach einer Verbindungsunterbrechung die aktuellen Restbeträge vor einem erneuten Versuch.",
     "applyTo": "Auf Buchungen anwenden ({{count}})",
+    "allBanks": "Alle Bankkonten",
     "assignBank": "Bank zuweisen",
     "banksCard": "Bankkonten",
     "datesCard": "Zahlungsdatum",
