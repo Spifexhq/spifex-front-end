@@ -13,6 +13,8 @@ export type FinancialActivityRecord<T> = {
   amount: number;
   balance: number | null;
   direction: "credit" | "debit" | "transfer";
+  currency?: string | null;
+  baseAmount?: number | null;
   installmentIndex?: number | null;
   installmentCount?: number | null;
   bankName?: string | null;
@@ -93,7 +95,7 @@ export default function FinancialActivityTable<T>({ records, newestFirst = false
       mobile: true,
       mobileWidth: "100px",
       label: t("amount"),
-      render: row => <span className={`font-medium tabular-nums ${row.record?.direction === "transfer" || row.amount === 0 ? "text-gray-700" : row.amount > 0 ? "text-emerald-700" : "text-rose-700"}`}>{formatCurrency(row.amount, currency)}</span>,
+      render: row => <span className={`font-medium tabular-nums ${row.record?.direction === "transfer" || row.amount === 0 ? "text-gray-700" : row.amount > 0 ? "text-emerald-700" : "text-rose-700"}`}>{formatCurrency(row.amount, row.record?.currency || currency)}</span>,
     };
     const balanceColumn: Column<FinancialActivityRow<T>> = {
       key: "balance",

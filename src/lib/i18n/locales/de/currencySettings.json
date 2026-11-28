@@ -1,7 +1,7 @@
 {
   "title": "Währung der Organisation",
   "permissionRequired": "Sie haben keine Berechtigung, den Währungsmodus zu ändern.",
-  "currencyLocked": "Die Basiswährung ist gesperrt, weil bereits Finanzdatensätze vorhanden sind.",
+  "currencyLocked": "Die Basiswährung ist gesperrt, weil Buchhaltungsjournal-Einträge gebucht wurden.",
   "header": {
     "settings": "Einstellungen",
     "title": "Standardwährung der Organisation"
@@ -22,7 +22,8 @@
     "singleHint": "Alle Konten und Datensätze verwenden die Workspace-Währung.",
     "multiHint": "Konten können andere Währungen verwenden; die Berichterstattung bleibt in der Workspace-Währung.",
     "alreadySingle": "Der Workspace verwendet bereits eine einzige Währung.",
-    "blocked": "Deaktivierung durch vorhandene Datensätze blockiert: {{blockers}}."
+    "blocked": "Deaktivierung durch vorhandene Datensätze blockiert: {{blockers}}.",
+    "rebaseHint": "Vorhandene Salden, Buchungen, Budgets und Ziele werden mit dem heutigen Referenzkurs in die neue Währung umgerechnet. Dies wird nicht automatisch rückgängig gemacht."
   },
   "blockers": {
     "foreign_accounts": "Konten in einer anderen Währung"

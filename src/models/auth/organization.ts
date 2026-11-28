@@ -61,6 +61,7 @@ export interface OrgCurrencyResponse {
   can_change?: boolean;
   can_manage?: boolean;
   reason?: string | null;
+  rebases_history?: boolean;
 }
 
 export interface UpdateOrgCurrencyRequest {

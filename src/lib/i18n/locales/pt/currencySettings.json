@@ -1,7 +1,7 @@
 {
   "title": "Moeda da Organização",
   "permissionRequired": "Você não tem permissão para alterar o modo de moeda.",
-  "currencyLocked": "A moeda base está bloqueada porque já existem registros financeiros.",
+  "currencyLocked": "A moeda base está bloqueada porque existem lançamentos contabilísticos publicados.",
   "header": {
     "settings": "Configurações",
     "title": "Moeda padrão da organização"
@@ -22,7 +22,8 @@
     "singleHint": "Todas as contas e registros usam a moeda do workspace.",
     "multiHint": "As contas podem usar outras moedas; os relatórios continuam na moeda do workspace.",
     "alreadySingle": "O workspace já usa uma moeda única.",
-    "blocked": "Desativação bloqueada por registros existentes: {{blockers}}."
+    "blocked": "Desativação bloqueada por registros existentes: {{blockers}}.",
+    "rebaseHint": "Os saldos, movimentos, orçamentos e metas existentes serão convertidos para a nova moeda com a taxa de referência de hoje. Esta operação não é revertida automaticamente."
   },
   "blockers": {
     "foreign_accounts": "contas em outra moeda"

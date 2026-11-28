@@ -1,7 +1,7 @@
 {
   "title": "Organization Currency",
   "permissionRequired": "You do not have permission to change the currency mode.",
-  "currencyLocked": "The base currency is locked because financial records already exist.",
+  "currencyLocked": "The base currency is locked because accounting journal entries have been posted.",
   "header": {
     "settings": "Settings",
     "title": "Default organization currency"
@@ -22,7 +22,8 @@
     "singleHint": "All accounts and records use the workspace currency.",
     "multiHint": "Accounts can use other currencies; reporting stays in the workspace currency.",
     "alreadySingle": "The workspace already uses a single currency.",
-    "blocked": "Disable blocked by existing records: {{blockers}}."
+    "blocked": "Disable blocked by existing records: {{blockers}}.",
+    "rebaseHint": "Existing balances, transactions, budgets and goals will be converted to the new currency with today's reference rate. This is not undone automatically."
   },
   "blockers": {
     "foreign_accounts": "accounts in another currency"

@@ -47,7 +47,7 @@ function queryFromFilters(filters: EntryFilters, activityKind?: string): FilterQ
   };
 }
 
-function normalizeRows(items: TableItem[]): FinancialActivityRecord<TableItem>[] {
+function normalizeRows(items: TableItem[], baseCurrency: string): FinancialActivityRecord<TableItem>[] {
   return items.map(item => {
     if ("value_date" in item) {
       const transfer = transferRow(item);
@@ -59,6 +59,8 @@ function normalizeRows(items: TableItem[]): FinancialActivityRecord<TableItem>[]
         amount: transfer ? dec(item.amount) : direction === "credit" ? dec(item.amount) : -dec(item.amount),
         balance: item.running_balance == null ? null : dec(item.running_balance),
         direction,
+        currency: transfer ? baseCurrency : item.currency || baseCurrency,
+        baseAmount: transfer ? null : item.base_amount == null ? null : Math.abs(dec(item.base_amount)),
         installmentIndex: transfer ? null : item.installment_index,
         installmentCount: transfer ? null : item.installment_count,
         bankName: transfer ? `${item.source_bank_name || ""} → ${item.destination_bank_name || ""}` : item.bank_name,
@@ -74,6 +76,8 @@ function normalizeRows(items: TableItem[]): FinancialActivityRecord<TableItem>[]
       amount: transaction.kind === "income" ? dec(transaction.open_amount) : -dec(transaction.open_amount),
       balance: transaction.running_balance == null ? null : dec(transaction.running_balance),
       direction: transaction.kind === "income" ? "credit" : "debit",
+      currency: transaction.currency || baseCurrency,
+      baseAmount: transaction.base_amount == null ? null : Math.abs(dec(transaction.base_amount)),
       installmentIndex: transaction.installment_index,
       installmentCount: transaction.installment_count,
       activityKind: "entry",
@@ -105,9 +109,10 @@ function SelectionActions({ basis, items, currency, onClear, onSettle, onDelete,
   const totals = useMemo(() => records.reduce((result, row) => {
     // Transfers move money between accounts; they are neither receipts nor payments.
     if (row.activityKind === "transfer") return result;
-    const amount = Math.round(row.amount * 100);
-    if (amount >= 0) result.income += amount;
-    else result.expense -= amount;
+    // Totals are reported in the workspace currency; rows keep their native amount.
+    const amount = Math.round((row.baseAmount ?? Math.abs(row.amount)) * 100);
+    if (row.amount >= 0) result.income += amount;
+    else result.expense += amount;
     return result;
   }, { income: 0, expense: 0 }), [records]);
   const pendingEntries = records.flatMap(row => row.activityKind === "entry" && "open_amount" in row.source && row.source.status === "pending" ? [row.source] : []);
@@ -240,7 +245,7 @@ function ActivityTable({ basis, items, loading, mutating, error, pager, currency
     onDelete={canDeletePending ? deleteSelected : undefined}
     onReverse={canReverse ? reverseSelected : undefined}
   />, [basis, canDeletePending, canReverse, canSettle, currency, deleteSelected, loading, mutating, onSettle, reverseSelected, selectionSuppressed, t]);
-  const rowAdapters = normalizeRows(items);
+  const rowAdapters = normalizeRows(items, currency);
   const secondColumnLabel = t(settled ? "personal:bank_name" : "personal:category_name");
   const renderSecondary = (record: FinancialActivityRecord<TableItem>) => {
     if (record.activityKind === "entry" && "category_name" in record.source) return record.source.category_name || null;

@@ -48,7 +48,8 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   const [selectedSeries, setSelectedSeries] = useState<string[]>([]);
   const [seriesPage, setSeriesPage] = useState(0);
   const [seriesRetry, setSeriesRetry] = useState(0);
-  const [activeTab, setActiveTab] = useState<"details" | "recurrence">("details");
+  const [activeTab, setActiveTab] = useState<"details" | "currency" | "recurrence">("details");
+  const [fxMode, setFxMode] = useState<"rate" | "base">("rate");
   const [pendingAttachments, setPendingAttachments] = useState<PendingAttachment[]>([]);
   const createdRef = useRef<string[] | null>(null);
   const key = useRef(crypto.randomUUID());
@@ -140,6 +141,15 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
   };
 
   const update = (name: string, value: string) => setForm(previous => ({ ...previous, [name]: value }));
+  const baseCurrency = currency.toUpperCase();
+  const selectedCurrency = (form.currency || currency).toUpperCase();
+  const isForeignCurrency = selectedCurrency !== baseCurrency;
+  const amountValue = Number(form.amount || 0);
+  const fxRateValue = Number(form.exchange_rate || 0);
+  const fxBaseValue = Number(form.base_amount || 0);
+  const fxPreviewBase = fxMode === "rate"
+    ? (fxRateValue > 0 && amountValue > 0 ? amountValue * fxRateValue : null)
+    : (fxBaseValue > 0 ? fxBaseValue : null);
   const text = (name: string, required = true) => <Input key={name} kind="text" label={t(name)} value={form[name] || ""} required={required} maxLength={name === "notes" ? 500 : 120} disabled={busy} onChange={event => update(name, event.target.value)} />;
   const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute"} currency={kind === "transactions" ? form.currency || currency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
   const date = (name: string, required = true) => <Input key={name} kind="date" label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
@@ -155,6 +165,14 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     lock.current = true;
     setBusy(true);
     setError("");
+    const fxPayload: Record<string, string> = {};
+    if (record && !editLocked && multiCurrencyEnabled && isForeignCurrency) {
+      if (fxMode === "rate" && (form.exchange_rate || "").trim()) {
+        fxPayload.exchange_rate = (form.exchange_rate || "").trim();
+      } else if (fxMode === "base" && (form.base_amount || "").trim()) {
+        fxPayload.base_amount = (form.base_amount || "").trim();
+      }
+    }
     try {
       if (kind === "settle") await personalApi.settle(record!.id, { bank_id: form.bank_id, amount: form.amount || undefined, value_date: form.value_date, idempotency_key: key.current });
       else if (kind === "contribute") await personalApi.contribute(record!.id, { amount: form.amount, note: form.notes, idempotency_key: key.current });
@@ -164,7 +182,8 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         if (kind === "transactions") payload = {
           description: form.description, notes: form.notes,
           ...(!editLocked ? { amount: form.amount, kind: form.kind, due_date: form.due_date, category_id: form.category_id || null } : {}),
-          ...(multiCurrencyEnabled ? { currency: form.currency || currency } : {}),
+          ...(multiCurrencyEnabled || record ? { currency: form.currency || currency } : {}),
+          ...fxPayload,
           ...(!record ? {
             installment_count: form.recurrence_enabled === "true" ? Number(form.installment_count) : 1,
             interval_months: Number(form.interval_months),
@@ -228,13 +247,13 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     finally { lock.current = false; setBusy(false); }
   };
 
-  return <FloatingDialog isOpen title={kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={closeDialog} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }]} /> : undefined} footer={<div className="flex justify-end gap-2"><Button type="button" variant="secondary" disabled={busy} onClick={closeDialog}>{t("cancel")}</Button><Button type="submit" disabled={busy || loading || optionsFailed} isLoading={busy}>{t("save")}</Button></div>}>
+  return <FloatingDialog isOpen title={kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={closeDialog} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "currency" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "currency", label: t("tabCurrency"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }]} /> : undefined} footer={<div className="flex justify-end gap-2"><Button type="button" variant="secondary" disabled={busy} onClick={closeDialog}>{t("cancel")}</Button><Button type="submit" disabled={busy || loading || optionsFailed} isLoading={busy}>{t("save")}</Button></div>}>
     {error && <ErrorState message={error} size="sm" className="mb-5 leading-6" action={optionsFailed ? <Button type="button" variant="secondary" size="xs" onClick={() => setRetry(value => value + 1)}>{t("retry")}</Button> : undefined} />}
     {loading ? <DialogSkeleton label={t("loading")} /> : <div id="personal-record-panel" role="tabpanel" aria-labelledby={`personal-record-tabs-${activeTab}`} className="grid gap-5 sm:grid-cols-2">
       {activeTab === "details" && <>
         {kind === "transactions" && <>
           <div className="sm:col-span-2">{text("description")}</div>
-          {!editLocked && <>{(record || !transactionKind) && choices("kind", ["income", "expense"])}{multiCurrencyEnabled && <Select<CurrencyOption> label={t("currency")} items={currencyOptions} selected={currencyOptions.filter(option => option.value === (form.currency || currency).toUpperCase())} onChange={items => items[0] && update("currency", items[0].value)} getItemKey={option => option.value} getItemLabel={option => option.label} singleSelect hideCheckboxes buttonLabel={t("currency")} disabled={busy} />}{amount("amount")}{date("due_date")}{options("category_id", categories.filter(item => !item.kind || item.kind === form.kind))}</>}
+          {!editLocked && <>{(record || !transactionKind) && choices("kind", ["income", "expense"])}{amount("amount")}{date("due_date")}{options("category_id", categories.filter(item => !item.kind || item.kind === form.kind))}</>}
           <div className="sm:col-span-2">{text("notes", false)}{record ? <TransactionAttachments entryId={record.id} editable/> : kind === "transactions" ? <PendingAttachments
             files={pendingAttachments}
             maxFiles={ATTACHMENT_LIMITS.maxFiles}
@@ -255,6 +274,46 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         {kind === "transfer" && <>{options("source_bank_id", accounts)}{options("destination_bank_id", accounts.filter(item => item.id !== form.source_bank_id))}{amount("amount")}{date("value_date")}{text("notes", false)}</>}
         {kind === "contribute" && <>{amount("amount")}{text("notes", false)}<p className="text-xs leading-6 text-slate-500 sm:col-span-2">{t("contributionHint")}</p></>}
       </>}
+      {activeTab === "currency" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">
+        <p className="text-xs leading-6 text-slate-500">{multiCurrencyEnabled ? t("currencyHint") : t("currencySingleHint")}</p>
+        <Select<CurrencyOption>
+          label={t("currency")}
+          items={currencyOptions}
+          selected={currencyOptions.filter(option => option.value === selectedCurrency)}
+          onChange={items => {
+            const next = items[0]?.value;
+            if (!next) return;
+            update("currency", next);
+            update("exchange_rate", "");
+            update("base_amount", "");
+          }}
+          getItemKey={option => option.value}
+          getItemLabel={option => option.label}
+          singleSelect
+          hideCheckboxes
+          buttonLabel={t("currency")}
+          disabled={busy || !multiCurrencyEnabled || editLocked}
+        />
+        {editLocked && <p className="text-xs leading-6 text-slate-500">{t("lockedTransaction")}</p>}
+        {!editLocked && multiCurrencyEnabled && record && isForeignCurrency && <section className="space-y-4 rounded-lg border border-slate-200 p-4">
+          <h3 className="text-xs font-semibold text-slate-700">{t("fxTitle", { currency: baseCurrency })}</h3>
+          <SegmentedControl<"rate" | "base">
+            id="personal-fx-mode"
+            value={fxMode}
+            onChange={setFxMode}
+            label={t("fxMode")}
+            items={[
+              { value: "rate", label: t("fxByRate"), panelId: "personal-record-panel" },
+              { value: "base", label: t("fxByAmount", { currency: baseCurrency }), panelId: "personal-record-panel" },
+            ]}
+          />
+          {fxMode === "rate"
+            ? <Input kind="text" type="number" step="0.0000000001" min="0" label={t("fxRateLabel", { from: selectedCurrency, to: baseCurrency })} value={form.exchange_rate || ""} onChange={event => update("exchange_rate", event.target.value)} disabled={busy} />
+            : <Input kind="amount" currency={baseCurrency} label={t("fxBaseAmountLabel", { currency: baseCurrency })} value={form.base_amount || ""} onValueChange={(value: string) => update("base_amount", value)} disabled={busy} />}
+          <p className="text-[11px] leading-5 text-slate-500">{t("fxReferenceHint")}</p>
+          {fxPreviewBase != null && amountValue > 0 && <p className="text-xs font-medium text-slate-700">{t("fxPreview", { amount: formatCurrency(amountValue, selectedCurrency), from: selectedCurrency, base: formatCurrency(fxPreviewBase, baseCurrency), to: baseCurrency })}</p>}
+        </section>}
+      </div>}
       {activeTab === "recurrence" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">
         {!record ? <>
           <ToggleSwitch checked={form.recurrence_enabled === "true"} onChange={enabled => { update("recurrence_enabled", String(enabled)); if (enabled && Number(form.installment_count) < 2) update("installment_count", "2"); }} label={t("repeatTransaction")} description={t("recurrenceHelp")} disabled={busy}/>

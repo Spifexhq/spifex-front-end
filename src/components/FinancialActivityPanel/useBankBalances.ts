@@ -73,8 +73,15 @@ export function useBankBalances(selectedBankIds: string[] | undefined, refreshKe
             page_size: 100,
           });
           if (!alive) return;
-          const accounts = Array.isArray(res.data?.results) ? res.data.results : [];
+          const payload = res.data as typeof res.data & { base_currency?: string };
+          const accounts = Array.isArray(payload?.results) ? payload.results : [];
           const visible = ids.length ? accounts.filter(account => ids.includes(String(account.id))) : accounts;
+          const base = String(
+            payload?.base_currency
+            || accounts.find(account => account.base_currency)?.base_currency
+            || accounts[0]?.currency
+            || ""
+          ).toUpperCase();
           banks = visible.map(account => ({
             id: account.id,
             institution: account.institution || account.name,
@@ -86,18 +93,32 @@ export function useBankBalances(selectedBankIds: string[] | undefined, refreshKe
             consolidated_balance: account.consolidated_balance ?? account.balance ?? null,
           }));
           count = visible.length;
-          total = visible.reduce((sum, account) => sum + Number(account.consolidated_balance ?? account.balance ?? 0), 0);
-          currency = banks[0]?.currency ?? null;
           const groups = new Map<string, number>();
-          for (const row of banks) {
-            const code = String(row.currency || "").toUpperCase();
-            if (!code) continue;
-            groups.set(code, (groups.get(code) ?? 0) + Number(row.consolidated_balance ?? 0));
+          let baseTotal = 0;
+          let baseMissing = false;
+          let asOf: string | null = null;
+          for (const account of visible) {
+            const accountCurrency = String(account.currency || "").toUpperCase();
+            const native = Number(account.consolidated_balance ?? account.balance ?? 0);
+            if (accountCurrency) groups.set(accountCurrency, (groups.get(accountCurrency) ?? 0) + native);
+            if (account.base_balance == null) baseMissing = true;
+            else baseTotal += Number(account.base_balance);
+            if (account.rate_date && (!asOf || account.rate_date > asOf)) asOf = account.rate_date;
           }
+          const nativeTotal = Array.from(groups.values()).reduce((sum, value) => sum + value, 0);
           mixed = groups.size > 1;
+          baseCurrency = base || null;
           totalsByCurrency = Object.fromEntries(
             Array.from(groups.entries()).map(([code, value]) => [code, value.toFixed(2)])
           );
+          const hasBaseTotal = visible.length > 0 && !baseMissing && Boolean(base);
+          mixedHasBaseTotal = hasBaseTotal;
+          total = hasBaseTotal ? baseTotal : nativeTotal;
+          currency = hasBaseTotal ? base : (visible[0]?.currency ?? null);
+          rateDate = asOf;
+          ratesMissing = hasBaseTotal
+            ? []
+            : Array.from(groups.keys()).filter(code => code !== base);
           canViewBalance = true;
         } else {
           const res: ApiSuccess<GetBanksTableResponse> = await api.getBanksTable({

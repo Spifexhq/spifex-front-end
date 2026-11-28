@@ -1,7 +1,7 @@
 {
   "title": "Devise de l'Organisation",
   "permissionRequired": "Vous n'avez pas l'autorisation de modifier le mode de devise.",
-  "currencyLocked": "La devise de base est verrouillée car des enregistrements financiers existent déjà.",
+  "currencyLocked": "La devise de base est verrouillée car des écritures comptables ont été publiées.",
   "header": {
     "settings": "Paramètres",
     "title": "Devise par défaut de l'organisation"
@@ -22,7 +22,8 @@
     "singleHint": "Tous les comptes et enregistrements utilisent la devise de l'espace de travail.",
     "multiHint": "Les comptes peuvent utiliser d'autres devises ; le reporting reste dans la devise de l'espace de travail.",
     "alreadySingle": "L'espace de travail utilise déjà une devise unique.",
-    "blocked": "Désactivation bloquée par des enregistrements existants : {{blockers}}."
+    "blocked": "Désactivation bloquée par des enregistrements existants : {{blockers}}.",
+    "rebaseHint": "Les soldes, transactions, budgets et objectifs existants seront convertis dans la nouvelle devise avec le taux de référence du jour. Cette opération n'est pas annulée automatiquement."
   },
   "blockers": {
     "foreign_accounts": "comptes dans une autre devise"

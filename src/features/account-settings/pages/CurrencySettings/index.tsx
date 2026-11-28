@@ -118,6 +118,7 @@ const CurrencySettings: React.FC = () => {
   const [selectedCurrencyOption, setSelectedCurrencyOption] = useState<CurrencyOption[]>([]);
 
   const [multiCurrencyEnabled, setMultiCurrencyEnabled] = useState(false);
+  const [rebasesHistory, setRebasesHistory] = useState(false);
   const [canEnableMulti, setCanEnableMulti] = useState(true);
   const [canDisableMulti, setCanDisableMulti] = useState(false);
   const [disableBlockers, setDisableBlockers] = useState<Record<string, number>>({});
@@ -157,6 +158,7 @@ const CurrencySettings: React.FC = () => {
       disable_blockers?: Record<string, number>;
       can_change?: boolean;
       can_manage?: boolean;
+      rebases_history?: boolean;
     };
     if (data.currency !== undefined) {
       const code = (data.currency ?? null) as string | null;
@@ -172,6 +174,7 @@ const CurrencySettings: React.FC = () => {
     setCanDisableMulti(data.can_disable_multi_currency ?? enabled);
     setDisableBlockers(data.disable_blockers ?? {});
     setServerCanManage(data.can_manage === true);
+    setRebasesHistory(data.rebases_history === true);
   }, []);
 
   useEffect(() => {
@@ -485,6 +488,12 @@ const CurrencySettings: React.FC = () => {
                   buttonLabel={t("currencySettings:btnLabel.currency")}
                   customStyles={{ maxHeight: "260px" }}
                 />
+
+                {rebasesHistory && (
+                  <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-[12px] leading-5 text-amber-900">
+                    {t("currencySettings:mode.rebaseHint")}
+                  </p>
+                )}
 
                 <Input
                   kind="text"
