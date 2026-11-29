@@ -43,6 +43,12 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
   const [optionsFailed, setOptionsFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   const [accounts, setAccounts] = useState<PersonalAccount[]>([]);
+  const sourceAccount = kind === "transfer" ? accounts.find(account => account.id === form.source_bank_id) : undefined;
+  const destinationAccount = kind === "transfer" ? accounts.find(account => account.id === form.destination_bank_id) : undefined;
+  const transferSourceCurrency = (sourceAccount?.currency || currency).toUpperCase();
+  const transferDestinationCurrency = (destinationAccount?.currency || currency).toUpperCase();
+  const transferCrossCurrency = Boolean(sourceAccount && destinationAccount && transferSourceCurrency !== transferDestinationCurrency);
+  const transferAccounts = accounts.map(account => ({ id: account.id, name: `${account.name} · ${account.currency}` }));
   const [categories, setCategories] = useState<PersonalCategory[]>([]);
   const [series, setSeries] = useState<{ loading: boolean; error: string; rows: RecurrenceEntry[] }>({ loading: false, error: "", rows: [] });
   const [scope, setScope] = useState<"single" | "selected">("single");
@@ -54,6 +60,9 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
   const [fxRate, setFxRate] = useState("");
   const [fxTarget, setFxTarget] = useState("");
+  const [transferFxMode, setTransferFxMode] = useState<"auto" | "rate" | "destination">("auto");
+  const [transferRate, setTransferRate] = useState("");
+  const [transferDestination, setTransferDestination] = useState("");
   const fxRequestRef = useRef(0);
   // The auth snapshot can briefly lag behind a mode toggle. Confirm the mode
   // with the server so a foreign-currency entry is never blocked by stale UI
@@ -72,6 +81,12 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
     }).catch(() => { /* Keep the provided value when the probe fails. */ });
     return () => { active = false; };
   }, [kind, multiCurrencyEnabled, record, currency]);
+  useEffect(() => {
+    if (kind !== "transfer") return;
+    setTransferFxMode("auto");
+    setTransferRate("");
+    setTransferDestination("");
+  }, [kind, form.source_bank_id, form.destination_bank_id]);
   const [pendingAttachments, setPendingAttachments] = useState<PendingAttachment[]>([]);
   const createdRef = useRef<string[] | null>(null);
   const key = useRef(crypto.randomUUID());
@@ -186,6 +201,15 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
     ? (fxRateValue > 0 && fxSourceAmount > 0 ? fxSourceAmount * fxRateValue : null)
     : (fxTargetValue > 0 ? fxTargetValue : null);
   const fxNeedsTarget = !!record && currencyChanged && selectedCurrency !== baseCurrency;
+  const transferRateValue = Number(transferRate || 0);
+  const transferDestinationValue = Number(transferDestination || 0);
+  const transferPreview = transferCrossCurrency
+    ? transferFxMode === "rate" && transferRateValue > 0
+      ? Number(form.amount || 0) * transferRateValue
+      : transferFxMode === "destination" && transferDestinationValue > 0
+        ? transferDestinationValue
+        : null
+    : null;
   const isDirty = useMemo(
     () => JSON.stringify(form) !== baselineRef.current || pendingAttachments.length > 0,
     [form, pendingAttachments]
@@ -199,7 +223,7 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
     closeDialog();
   };
   const text = (name: string, required = true) => <Input key={name} kind="text" label={t(name)} value={form[name] || ""} required={required} maxLength={name === "notes" ? 500 : 120} disabled={busy} onChange={event => update(name, event.target.value)} />;
-  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute" || kind === "contribution"} currency={kind === "transactions" ? amountCurrency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy || (kind === "transactions" && !!record && currencyChanged)} onValueChange={(value: string) => update(name, value)} />;
+  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute" || kind === "contribution"} currency={kind === "transactions" ? amountCurrency : kind === "transfer" ? transferSourceCurrency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy || (kind === "transactions" && !!record && currencyChanged)} onValueChange={(value: string) => update(name, value)} />;
   const date = (name: string, required = true) => <Input key={name} kind="date" label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
   const options = (name: string, values: { id: string; name: string }[], optional = false) => {
     const items = optional ? [{ id: "", name: t(name === "category_id" ? "allCategories" : "choose") }, ...values] : values;
@@ -210,6 +234,12 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
     event.preventDefault();
     if (busy || lock.current || loading || optionsFailed) return;
     if (kind === "transactions" && !editLocked && !form.category_id) { setError(t("chooseCategory")); return; }
+    if (kind === "transfer" && transferCrossCurrency) {
+      const rate = Number(transferRate);
+      const destinationAmount = Number(transferDestination);
+      if (transferFxMode === "rate" && !(rate > 0)) { setError(t("transferFxRequired")); return; }
+      if (transferFxMode === "destination" && !(destinationAmount > 0)) { setError(t("transferFxRequired")); return; }
+    }
     let transactionAmount = form.amount;
     const fxPayload: Record<string, string> = {};
     if (kind === "transactions" && record && !editLocked && currencyChanged) {
@@ -237,7 +267,16 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
         if (!goal || !record) throw new Error(t("error"));
         await personalApi.editContribution(goal.id, record.id, { amount: form.amount, note: form.notes });
       }
-      else if (kind === "transfer") await personalApi.transfer({ source_bank_id: form.source_bank_id, destination_bank_id: form.destination_bank_id, amount: form.amount, value_date: form.value_date, notes: form.notes, idempotency_key: key.current });
+      else if (kind === "transfer") await personalApi.transfer({
+        source_bank_id: form.source_bank_id,
+        destination_bank_id: form.destination_bank_id,
+        amount: form.amount,
+        value_date: form.value_date,
+        notes: form.notes,
+        idempotency_key: key.current,
+        ...(transferCrossCurrency && transferFxMode === "rate" ? { exchange_rate: transferRate } : {}),
+        ...(transferCrossCurrency && transferFxMode === "destination" ? { destination_amount: transferDestination } : {}),
+      });
       else {
         let payload: Record<string, unknown> = {};
         if (kind === "transactions") payload = {
@@ -344,7 +383,31 @@ export default function PersonalRecordDialog({ kind, record, goal, currency, mul
         {kind === "budgets" && <>{text("name")}{date("month")}{options("category_id", categories.filter(item => item.kind !== "income"), true)}{amount("limit")}</>}
         {kind === "goals" && <>{text("name")}{amount("target")}{date("target_date", false)}</>}
         {kind === "settle" && <><div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs leading-6 text-gray-600 sm:col-span-2">{t("partialPaymentHint")}<p className="mt-1 font-medium text-gray-800">{t("open_amount")}: {formatCurrency(record && "open_amount" in record ? record.open_amount : "0", currency)}</p></div>{options("bank_id", accounts)}{amount("amount")}{date("value_date")}</>}
-        {kind === "transfer" && <>{options("source_bank_id", accounts)}{options("destination_bank_id", accounts.filter(item => item.id !== form.source_bank_id))}{amount("amount")}{date("value_date")}{text("notes", false)}</>}
+        {kind === "transfer" && <>
+          {options("source_bank_id", transferAccounts)}
+          {options("destination_bank_id", transferAccounts.filter(item => item.id !== form.source_bank_id))}
+          {amount("amount")}
+          {date("value_date")}
+          {text("notes", false)}
+          {transferCrossCurrency && <section className="space-y-4 rounded-lg border border-slate-200 p-4 sm:col-span-2">
+            <h3 className="text-xs font-semibold text-slate-700">{t("transferFxTitle", { from: transferSourceCurrency, to: transferDestinationCurrency })}</h3>
+            <SegmentedControl<"auto" | "rate" | "destination">
+              value={transferFxMode}
+              onChange={setTransferFxMode}
+              label={t("transferFxTitle", { from: transferSourceCurrency, to: transferDestinationCurrency })}
+              items={[
+                { value: "auto", label: t("transferFxSystem") },
+                { value: "rate", label: t("transferFxRate") },
+                { value: "destination", label: t("transferFxDestination") },
+              ]}
+            />
+            {transferFxMode === "rate" && <Input kind="text" inputMode="decimal" label={t("fxRateLabel", { from: transferSourceCurrency, to: transferDestinationCurrency })} value={transferRate} onChange={event => setTransferRate(event.target.value)} disabled={busy}/>}
+            {transferFxMode === "destination" && <Input kind="amount" currency={transferDestinationCurrency} label={t("fxBaseAmountLabel", { currency: transferDestinationCurrency })} value={transferDestination} onValueChange={(value: string) => setTransferDestination(value)} disabled={busy}/>}
+            {transferFxMode === "auto" && <p className="text-xs leading-5 text-slate-500">{t("transferFxAutoHelp")}</p>}
+            {transferFxMode === "destination" && transferDestinationValue > 0 && Number(form.amount || 0) > 0 && <p className="text-xs text-slate-600">{t("fxImplicitRate", { from: transferSourceCurrency, to: transferDestinationCurrency, rate: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 8 }).format(transferDestinationValue / Number(form.amount || 1)) })}</p>}
+            {transferPreview != null && Number(form.amount || 0) > 0 && <p className="text-xs font-medium text-slate-700">{t("fxPreview", { amount: formatCurrency(form.amount, transferSourceCurrency), from: transferSourceCurrency, base: formatCurrency(String(transferPreview), transferDestinationCurrency), to: transferDestinationCurrency })}</p>}
+          </section>}
+        </>}
         {(kind === "contribute" || kind === "contribution") && <>{amount("amount")}{text("notes", false)}{kind === "contribute" && <p className="text-xs leading-6 text-slate-500 sm:col-span-2">{t("contributionHint")}</p>}</>}
       </>}
       {activeTab === "currency" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">
