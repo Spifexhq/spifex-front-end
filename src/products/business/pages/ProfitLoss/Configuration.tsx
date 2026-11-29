@@ -8,7 +8,6 @@ import { useAuthContext } from "@/hooks/useAuth";
 import type { PnlConfig, PnlSource, PnlTreatment } from "@/models/finance/profitLoss";
 import type { AccountingBook } from "@/models/settings/accounting";
 import type { LedgerAccount } from "@/models/settings/ledgerAccounts";
-import Badge from "@/shared/ui/Badge";
 import Button from "@/shared/ui/Button";
 import Card from "@/shared/ui/Card";
 import Checkbox from "@/shared/ui/Checkbox";
@@ -17,6 +16,7 @@ import { Select } from "@/shared/ui/Select";
 import Snackbar from "@/shared/ui/Snackbar";
 import TableCard from "@/shared/ui/TableCard";
 import TopProgress from "@/shared/ui/Loaders/TopProgress";
+import { pnlLineLabel } from "./labels";
 
 type Snack =
   | { message: string; severity: "success" | "error" | "warning" | "info" }
@@ -366,14 +366,7 @@ export default function ProfitLossConfiguration() {
         </div>
       </Card>
 
-      <TableCard
-        title={t("config.mappingsTitle")}
-        actions={
-          <Badge tone="neutral" variant="outline">
-            {t("config.mappingVersion", { version: config.mapping_version })}
-          </Badge>
-        }
-      >
+      <TableCard title={t("config.mappingsTitle")}>
         <div className="space-y-3 px-5 py-4">
           <p className="text-xs leading-5 text-slate-500">{t("config.mappingsHint")}</p>
           {config.unmapped_categories.length > 0 ? (
@@ -430,7 +423,7 @@ export default function ProfitLossConfiguration() {
                           selected={options.filter((line) => line.code === row.line)}
                           onChange={(items) => updateRow(row.categoryId, { line: items[0]?.code ?? "" })}
                           getItemKey={(line) => line.code}
-                          getItemLabel={(line) => line.name}
+                          getItemLabel={(line) => pnlLineLabel(line.name, t)}
                           singleSelect
                           hideCheckboxes
                           hideFilter
@@ -540,7 +533,7 @@ export default function ProfitLossConfiguration() {
                             setDirtyAccounts((current) => new Set(current).add(account.id));
                           }}
                           getItemKey={(line) => line.code}
-                          getItemLabel={(line) => line.name}
+                          getItemLabel={(line) => pnlLineLabel(line.name, t)}
                           singleSelect
                           hideCheckboxes
                           hideFilter

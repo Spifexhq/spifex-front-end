@@ -15,6 +15,7 @@ import { Select } from "@/shared/ui/Select";
 import Snackbar from "@/shared/ui/Snackbar";
 import TableCard from "@/shared/ui/TableCard";
 import TopProgress from "@/shared/ui/Loaders/TopProgress";
+import { pnlLineLabel } from "./labels";
 
 type Snack =
   | { message: string; severity: "success" | "error" | "warning" | "info" }
@@ -34,29 +35,7 @@ const SUBTOTAL_ORDER = [
   "net_profit",
 ];
 
-/**
- * Standard template line names come from the backend in English. Keep custom
- * line names untouched, but map the known system lines to the active locale.
- */
-const LINE_LABEL_KEYS: Record<string, string> = {
-  "Operating revenue": "operatingRevenue",
-  "Service revenue": "serviceRevenue",
-  "Product sales": "productSales",
-  "Sales deductions": "salesDeductions",
-  "Discounts and credits": "discountsAndCredits",
-  "Discounts and returns": "discountsAndReturns",
-  "Subcontracted services": "subcontractedServices",
-  "Cost of goods sold": "costOfGoodsSold",
-  "Cost of sales": "costOfSales",
-  "Payroll": "payroll",
-  "Operating expenses": "operatingExpenses",
-  "Other operating expenses": "otherOperatingExpenses",
-  "Depreciation and amortization": "depreciationAmortization",
-  "Financial income": "financialIncome",
-  "Financial expenses": "financialExpenses",
-  "Income tax": "incomeTax",
-  "Other income and expenses": "otherIncomeExpenses",
-};
+
 
 function defaultPeriod() {
   const now = new Date();
@@ -178,11 +157,6 @@ export default function ProfitLossReport() {
     ? t(`sources.${report.source}.label`)
     : t("nav.title");
 
-  const lineLabel = (label: string) => {
-    const key = LINE_LABEL_KEYS[label];
-    return key ? t(`report.lines.${key}`, { defaultValue: label }) : label;
-  };
-
   const subtotals = useMemo(
     () =>
       report
@@ -210,8 +184,7 @@ export default function ProfitLossReport() {
           </h1>
           {report ? (
             <p className="mt-1 text-xs leading-5 text-gray-500">
-              {report.period.start} – {report.period.end} · {report.base_currency} ·{" "}
-              {t("report.mappingVersion", { version: report.mapping_version })}
+              {report.period.start} – {report.period.end} · {report.base_currency}
             </p>
           ) : null}
         </div>
@@ -307,7 +280,7 @@ export default function ProfitLossReport() {
                       label={t(`report.sections.${section.key}`, { defaultValue: section.label })}
                       rows={section.lines.map((line) => ({
                         code: line.code,
-                        label: lineLabel(line.label),
+                        label: pnlLineLabel(line.label, t),
                         amount: line.amount,
                         previous: line.previous,
                       }))}

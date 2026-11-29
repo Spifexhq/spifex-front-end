@@ -221,7 +221,7 @@ export default function FinancialModulesSettings() {
                   <p className="mt-1 text-[12px] leading-5 text-gray-500">{t("modules.descriptionPnl")}</p>
                   {pnl.enabled ? (
                     <p className="mt-1 text-[12px] leading-5 text-gray-500">
-                      {t("modules.pnlDisclosure", { version: pnl.mapping_version })}
+                      {t("modules.pnlDisclosure")}
                     </p>
                   ) : null}
                 </div>
