@@ -132,6 +132,7 @@ export default function PersonalRecordPreview({ collection, record, currency, re
             frame={false}
             fitContent
             initialWidths={[50, 26]}
+            tableMinWidth={false}
             rowHeight={40}
             emptyLabel={t("noSavingsHistory")}
             busy={contribLoading}
