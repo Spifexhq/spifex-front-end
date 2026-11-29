@@ -15,6 +15,7 @@ import SettingsFilters from "@/shared/ui/Settings/SettingsFilters";
 import SettingsSurface from "@/shared/ui/Settings/SettingsSurface";
 import { SettingsClearFilters, SettingsFilter } from "@/shared/ui/Settings/SettingsFilter";
 import { personalApi } from "../services/api";
+import { PERSONAL_FINANCE_CHANGED } from "../events";
 import { usePersonalReadRevision } from "../hooks/usePersonalReadRevision";
 import { useCollectionColumns } from "./useCollectionColumns";
 import type { PersonalWorkspaceCollection, PersonalRecord, PersonalGoal, PersonalGoalContribution, PersonalCategory } from "../types";
@@ -73,6 +74,11 @@ export default function PersonalCollectionWorkspace({ collection, settings = fal
   const columns = useCollectionColumns(collection, workspace?.currency);
   useEffect(() => { setPreview(null); setDialog(null); setError(""); setNotice(""); setSearch(""); setAppliedSearch(""); setKind([]); setAppliedKind([]); setStatuses(["active"]); setAppliedStatuses(["active"]); }, [collection, workspace?.id]);
   const refresh = () => { void pager.refresh(); void access.refresh(); setRevision(value => value + 1); setPreview(null); };
+  useEffect(() => {
+    const handleFinanceChanged = () => setRevision(value => value + 1);
+    window.addEventListener(PERSONAL_FINANCE_CHANGED, handleFinanceChanged);
+    return () => window.removeEventListener(PERSONAL_FINANCE_CHANGED, handleFinanceChanged);
+  }, []);
   const edit = (row: PersonalRecord) => setDialog({ kind: collection, record: row });
   const importDefaults = async (language: CategoryImportLanguage) => {
     try {
