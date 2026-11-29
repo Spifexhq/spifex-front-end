@@ -4,9 +4,18 @@
     "configuration": "Configuration du résultat"
   },
   "sources": {
-    "cash_settled": { "label": "Résultat de gestion (base caisse)", "short": "Trésorerie réglée" },
-    "cash_committed": { "label": "Résultat de gestion (base engagée)", "short": "Émis / engagé" },
-    "ledger": { "label": "Résultat issu du grand livre", "short": "Grand livre comptable" }
+    "cash_settled": {
+      "label": "Résultat de gestion (base caisse)",
+      "short": "Trésorerie réglée"
+    },
+    "cash_committed": {
+      "label": "Résultat de gestion (base engagée)",
+      "short": "Émis / engagé"
+    },
+    "ledger": {
+      "label": "Résultat issu du grand livre",
+      "short": "Grand livre comptable"
+    }
   },
   "subtotals": {
     "gross_profit": "Marge brute",
@@ -112,7 +121,37 @@
     "finalized": "Période finalisée.",
     "loadError": "Impossible de générer le rapport.",
     "exportError": "Impossible d'exporter le rapport.",
-    "finalizeError": "Impossible de finaliser la période."
+    "finalizeError": "Impossible de finaliser la période.",
+    "sections": {
+      "revenue": "Chiffre d'affaires",
+      "revenue_deductions": "Déductions du chiffre d'affaires",
+      "cost_of_sales": "Coût des ventes",
+      "operating_expenses": "Charges d'exploitation",
+      "depreciation_amortization": "Amortissements et dépréciations",
+      "financial_income": "Produits financiers",
+      "financial_expenses": "Charges financières",
+      "income_tax": "Impôt sur le résultat",
+      "other": "Autres"
+    },
+    "lines": {
+      "operatingRevenue": "Chiffre d'affaires d'exploitation",
+      "serviceRevenue": "Chiffre d'affaires services",
+      "productSales": "Ventes de produits",
+      "salesDeductions": "Déductions sur ventes",
+      "discountsAndCredits": "Remises et avoirs",
+      "discountsAndReturns": "Remises et retours",
+      "subcontractedServices": "Services sous-traités",
+      "costOfGoodsSold": "Coût des marchandises vendues",
+      "costOfSales": "Coût des ventes",
+      "payroll": "Salaires",
+      "operatingExpenses": "Charges d'exploitation",
+      "otherOperatingExpenses": "Autres charges d'exploitation",
+      "depreciationAmortization": "Amortissements et dépréciations",
+      "financialIncome": "Produits financiers",
+      "financialExpenses": "Charges financières",
+      "incomeTax": "Impôt sur le résultat",
+      "otherIncomeExpenses": "Autres produits et charges"
+    }
   },
   "config": {
     "intro": "Classez les catégories de trésorerie dans les lignes du résultat. Les catégories non associées sont exclues des totaux et signalées.",

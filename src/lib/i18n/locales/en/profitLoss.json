@@ -4,9 +4,18 @@
     "configuration": "Profit or Loss configuration"
   },
   "sources": {
-    "cash_settled": { "label": "Management P&L (cash basis)", "short": "Cash settled" },
-    "cash_committed": { "label": "Management P&L (issued basis)", "short": "Issued / committed" },
-    "ledger": { "label": "P&L from accounting ledger", "short": "Accounting ledger" }
+    "cash_settled": {
+      "label": "Management P&L (cash basis)",
+      "short": "Cash settled"
+    },
+    "cash_committed": {
+      "label": "Management P&L (issued basis)",
+      "short": "Issued / committed"
+    },
+    "ledger": {
+      "label": "P&L from accounting ledger",
+      "short": "Accounting ledger"
+    }
   },
   "subtotals": {
     "gross_profit": "Gross profit",
@@ -112,7 +121,37 @@
     "finalized": "Period finalized.",
     "loadError": "Could not generate the report.",
     "exportError": "Could not export the report.",
-    "finalizeError": "Could not finalize the period."
+    "finalizeError": "Could not finalize the period.",
+    "sections": {
+      "revenue": "Revenue",
+      "revenue_deductions": "Revenue deductions",
+      "cost_of_sales": "Cost of sales",
+      "operating_expenses": "Operating expenses",
+      "depreciation_amortization": "Depreciation and amortization",
+      "financial_income": "Financial income",
+      "financial_expenses": "Financial expenses",
+      "income_tax": "Income tax",
+      "other": "Other"
+    },
+    "lines": {
+      "operatingRevenue": "Operating revenue",
+      "serviceRevenue": "Service revenue",
+      "productSales": "Product sales",
+      "salesDeductions": "Sales deductions",
+      "discountsAndCredits": "Discounts and credits",
+      "discountsAndReturns": "Discounts and returns",
+      "subcontractedServices": "Subcontracted services",
+      "costOfGoodsSold": "Cost of goods sold",
+      "costOfSales": "Cost of sales",
+      "payroll": "Payroll",
+      "operatingExpenses": "Operating expenses",
+      "otherOperatingExpenses": "Other operating expenses",
+      "depreciationAmortization": "Depreciation and amortization",
+      "financialIncome": "Financial income",
+      "financialExpenses": "Financial expenses",
+      "incomeTax": "Income tax",
+      "otherIncomeExpenses": "Other income and expenses"
+    }
   },
   "config": {
     "intro": "Classify cash-flow categories into Profit or Loss lines. Unmapped categories stay out of the totals and are reported as warnings.",

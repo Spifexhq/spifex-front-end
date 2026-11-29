@@ -34,6 +34,30 @@ const SUBTOTAL_ORDER = [
   "net_profit",
 ];
 
+/**
+ * Standard template line names come from the backend in English. Keep custom
+ * line names untouched, but map the known system lines to the active locale.
+ */
+const LINE_LABEL_KEYS: Record<string, string> = {
+  "Operating revenue": "operatingRevenue",
+  "Service revenue": "serviceRevenue",
+  "Product sales": "productSales",
+  "Sales deductions": "salesDeductions",
+  "Discounts and credits": "discountsAndCredits",
+  "Discounts and returns": "discountsAndReturns",
+  "Subcontracted services": "subcontractedServices",
+  "Cost of goods sold": "costOfGoodsSold",
+  "Cost of sales": "costOfSales",
+  "Payroll": "payroll",
+  "Operating expenses": "operatingExpenses",
+  "Other operating expenses": "otherOperatingExpenses",
+  "Depreciation and amortization": "depreciationAmortization",
+  "Financial income": "financialIncome",
+  "Financial expenses": "financialExpenses",
+  "Income tax": "incomeTax",
+  "Other income and expenses": "otherIncomeExpenses",
+};
+
 function defaultPeriod() {
   const now = new Date();
   const start = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));
@@ -150,6 +174,15 @@ export default function ProfitLossReport() {
     [t],
   );
 
+  const reportLabel = report
+    ? t(`sources.${report.source}.label`)
+    : t("nav.title");
+
+  const lineLabel = (label: string) => {
+    const key = LINE_LABEL_KEYS[label];
+    return key ? t(`report.lines.${key}`, { defaultValue: label }) : label;
+  };
+
   const subtotals = useMemo(
     () =>
       report
@@ -173,7 +206,7 @@ export default function ProfitLossReport() {
             {t("nav.title")}
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">
-            {report?.label ?? t("nav.title")}
+            {reportLabel}
           </h1>
           {report ? (
             <p className="mt-1 text-xs leading-5 text-gray-500">
@@ -271,10 +304,10 @@ export default function ProfitLossReport() {
                   {report.sections.map((section) => (
                     <SectionRows
                       key={section.key}
-                      label={section.label}
+                      label={t(`report.sections.${section.key}`, { defaultValue: section.label })}
                       rows={section.lines.map((line) => ({
                         code: line.code,
-                        label: line.label,
+                        label: lineLabel(line.label),
                         amount: line.amount,
                         previous: line.previous,
                       }))}

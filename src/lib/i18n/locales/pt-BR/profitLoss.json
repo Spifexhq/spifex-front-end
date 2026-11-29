@@ -5,16 +5,16 @@
   },
   "sources": {
     "cash_settled": {
-      "label": "Resultado de gestão (base de caixa)",
+      "label": "Resultado gerencial (regime de caixa)",
       "short": "Caixa liquidado"
     },
     "cash_committed": {
-      "label": "Resultado de gestão (base emitida)",
+      "label": "Resultado gerencial (valores emitidos)",
       "short": "Emitido / comprometido"
     },
     "ledger": {
-      "label": "Resultado do razão contabilístico",
-      "short": "Razão contabilístico"
+      "label": "Resultado do razão contábil",
+      "short": "Razão contábil"
     }
   },
   "subtotals": {
@@ -121,7 +121,37 @@
     "finalized": "Período finalizado.",
     "loadError": "Não foi possível gerar o relatório.",
     "exportError": "Não foi possível exportar o relatório.",
-    "finalizeError": "Não foi possível finalizar o período."
+    "finalizeError": "Não foi possível finalizar o período.",
+    "sections": {
+      "revenue": "Receita",
+      "revenue_deductions": "Deduções de receita",
+      "cost_of_sales": "Custo das vendas",
+      "operating_expenses": "Despesas operacionais",
+      "depreciation_amortization": "Depreciação e amortização",
+      "financial_income": "Receitas financeiras",
+      "financial_expenses": "Despesas financeiras",
+      "income_tax": "Imposto de renda",
+      "other": "Outros"
+    },
+    "lines": {
+      "operatingRevenue": "Receita operacional",
+      "serviceRevenue": "Receita de serviços",
+      "productSales": "Vendas de produtos",
+      "salesDeductions": "Deduções de vendas",
+      "discountsAndCredits": "Descontos e créditos",
+      "discountsAndReturns": "Descontos e devoluções",
+      "subcontractedServices": "Serviços subcontratados",
+      "costOfGoodsSold": "Custo das mercadorias vendidas",
+      "costOfSales": "Custo das vendas",
+      "payroll": "Folha de pagamento",
+      "operatingExpenses": "Despesas operacionais",
+      "otherOperatingExpenses": "Outras despesas operacionais",
+      "depreciationAmortization": "Depreciação e amortização",
+      "financialIncome": "Receitas financeiras",
+      "financialExpenses": "Despesas financeiras",
+      "incomeTax": "Imposto de renda",
+      "otherIncomeExpenses": "Outras receitas e despesas"
+    }
   },
   "config": {
     "intro": "Classifique as categorias de fluxo de caixa nas linhas do resultado. Categorias não associadas ficam fora dos totais e são apresentadas como avisos.",

@@ -4,9 +4,18 @@
     "configuration": "Konfiguration der Gewinn- und Verlustrechnung"
   },
   "sources": {
-    "cash_settled": { "label": "Management-GuV (Zahlungsbasis)", "short": "Zahlungen" },
-    "cash_committed": { "label": "Management-GuV (ausgestellte Beträge)", "short": "Ausgestellt / verpflichtet" },
-    "ledger": { "label": "GuV aus dem Hauptbuch", "short": "Hauptbuch" }
+    "cash_settled": {
+      "label": "Management-GuV (Zahlungsbasis)",
+      "short": "Zahlungen"
+    },
+    "cash_committed": {
+      "label": "Management-GuV (ausgestellte Beträge)",
+      "short": "Ausgestellt / verpflichtet"
+    },
+    "ledger": {
+      "label": "GuV aus dem Hauptbuch",
+      "short": "Hauptbuch"
+    }
   },
   "subtotals": {
     "gross_profit": "Bruttoergebnis",
@@ -112,7 +121,37 @@
     "finalized": "Zeitraum finalisiert.",
     "loadError": "Bericht konnte nicht erzeugt werden.",
     "exportError": "Bericht konnte nicht exportiert werden.",
-    "finalizeError": "Zeitraum konnte nicht finalisiert werden."
+    "finalizeError": "Zeitraum konnte nicht finalisiert werden.",
+    "sections": {
+      "revenue": "Umsatzerlöse",
+      "revenue_deductions": "Umsatzabzüge",
+      "cost_of_sales": "Umsatzkosten",
+      "operating_expenses": "Betriebliche Aufwendungen",
+      "depreciation_amortization": "Abschreibungen",
+      "financial_income": "Finanzerträge",
+      "financial_expenses": "Finanzaufwendungen",
+      "income_tax": "Ertragsteuern",
+      "other": "Sonstige"
+    },
+    "lines": {
+      "operatingRevenue": "Betriebliche Umsatzerlöse",
+      "serviceRevenue": "Dienstleistungsumsätze",
+      "productSales": "Produktverkäufe",
+      "salesDeductions": "Verkaufsabzüge",
+      "discountsAndCredits": "Rabatte und Gutschriften",
+      "discountsAndReturns": "Rabatte und Rücksendungen",
+      "subcontractedServices": "Unterbeauftragte Leistungen",
+      "costOfGoodsSold": "Herstellungskosten der verkauften Waren",
+      "costOfSales": "Umsatzkosten",
+      "payroll": "Löhne und Gehälter",
+      "operatingExpenses": "Betriebliche Aufwendungen",
+      "otherOperatingExpenses": "Sonstige betriebliche Aufwendungen",
+      "depreciationAmortization": "Abschreibungen",
+      "financialIncome": "Finanzerträge",
+      "financialExpenses": "Finanzaufwendungen",
+      "incomeTax": "Ertragsteuern",
+      "otherIncomeExpenses": "Sonstige Erträge und Aufwendungen"
+    }
   },
   "config": {
     "intro": "Ordnen Sie Cashflow-Kategorien den GuV-Zeilen zu. Nicht zugeordnete Kategorien bleiben außerhalb der Summen und werden gemeldet.",

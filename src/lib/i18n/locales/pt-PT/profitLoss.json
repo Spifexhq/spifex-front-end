@@ -5,11 +5,11 @@
   },
   "sources": {
     "cash_settled": {
-      "label": "Resultado de gestão (base de caixa)",
+      "label": "Resultado de gestão (regime de caixa)",
       "short": "Caixa liquidado"
     },
     "cash_committed": {
-      "label": "Resultado de gestão (base emitida)",
+      "label": "Resultado de gestão (regime de emissão)",
       "short": "Emitido / comprometido"
     },
     "ledger": {
@@ -121,7 +121,37 @@
     "finalized": "Período finalizado.",
     "loadError": "Não foi possível gerar o relatório.",
     "exportError": "Não foi possível exportar o relatório.",
-    "finalizeError": "Não foi possível finalizar o período."
+    "finalizeError": "Não foi possível finalizar o período.",
+    "sections": {
+      "revenue": "Rendimentos",
+      "revenue_deductions": "Deduções de rendimentos",
+      "cost_of_sales": "Custo das vendas",
+      "operating_expenses": "Gastos operacionais",
+      "depreciation_amortization": "Depreciações e amortizações",
+      "financial_income": "Rendimentos financeiros",
+      "financial_expenses": "Gastos financeiros",
+      "income_tax": "Imposto sobre o rendimento",
+      "other": "Outros"
+    },
+    "lines": {
+      "operatingRevenue": "Rendimento operacional",
+      "serviceRevenue": "Rendimento de serviços",
+      "productSales": "Vendas de produtos",
+      "salesDeductions": "Deduções de vendas",
+      "discountsAndCredits": "Descontos e créditos",
+      "discountsAndReturns": "Descontos e devoluções",
+      "subcontractedServices": "Serviços subcontratados",
+      "costOfGoodsSold": "Custo das mercadorias vendidas",
+      "costOfSales": "Custo das vendas",
+      "payroll": "Gastos com pessoal",
+      "operatingExpenses": "Gastos operacionais",
+      "otherOperatingExpenses": "Outros gastos operacionais",
+      "depreciationAmortization": "Depreciações e amortizações",
+      "financialIncome": "Rendimentos financeiros",
+      "financialExpenses": "Gastos financeiros",
+      "incomeTax": "Imposto sobre o rendimento",
+      "otherIncomeExpenses": "Outros rendimentos e gastos"
+    }
   },
   "config": {
     "intro": "Classifique as categorias de fluxo de caixa nas linhas do resultado. Categorias não associadas ficam fora dos totais e são apresentadas como avisos.",
