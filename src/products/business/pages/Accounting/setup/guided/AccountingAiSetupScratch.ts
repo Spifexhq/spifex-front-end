@@ -19,7 +19,7 @@ export function readAiSetupScratch(): AiSetupScratch | null {
       level: parsed.level === "none" || parsed.level === "average" || parsed.level === "accountant" ? parsed.level : "basic",
       language: parsed.language === "pt" || parsed.language === "fr" || parsed.language === "de" ? parsed.language : "en",
       answers: parsed.answers,
-      step: typeof parsed.step === "number" ? Math.max(0, Math.min(3, parsed.step)) : 1,
+      step: typeof parsed.step === "number" ? Math.max(0, Math.min(3, parsed.step)) : 0,
     };
   } catch {
     return null;

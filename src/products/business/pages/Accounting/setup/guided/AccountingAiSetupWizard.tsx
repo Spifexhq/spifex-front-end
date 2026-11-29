@@ -33,7 +33,7 @@ function selectsOther(value: Answer | undefined) {
   return value === "other" || (Array.isArray(value) && value.includes("other"));
 }
 
-export default function AccountingAiSetupWizard({ source, onClose }: { source: string; onClose(): void }) {
+export default function AccountingAiSetupWizard({ onClose }: { source: string; onClose(): void }) {
   const { t, i18n } = useTranslation("accountingSettings");
   const { refresh } = useAccountingSetup();
   const { setHasProgress, busy, setBusy } = useAccountingAiSetup();
@@ -44,8 +44,9 @@ export default function AccountingAiSetupWizard({ source, onClose }: { source: s
   const [loading, setLoading] = useState(true);
   const [contextError, setContextError] = useState("");
   const [scratch] = useState(() => readAiSetupScratch());
-  // From a specific accounting page, the assistant skips the expertise step.
-  const [step, setStep] = useState(scratch ? Math.min(scratch.step, 2) : source === "overview" ? 0 : 1);
+  // Always start at the expertise level so the user makes an explicit choice,
+  // even when the assistant is opened from a specific accounting page.
+  const [step, setStep] = useState(0);
   const [level, setLevel] = useState<AiSetupLevel>(scratch?.level || "basic");
   const [language, setLanguage] = useState<AiSetupLanguage>(scratch?.language || "en");
   const [answers, setAnswers] = useState<Answers>(scratch?.answers || {});
