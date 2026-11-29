@@ -278,25 +278,28 @@ export default function ProfitLossConfiguration() {
 
   if (!config) {
     return (
-      <div className="mx-auto w-full max-w-[1100px] space-y-4">
-        <Card padding="compact" className="space-y-3">
-          <p className="text-[13px] text-gray-800">{t("config.loadError")}</p>
-          <Button variant="secondary" onClick={() => void load()}>
-            {t("config.retry")}
-          </Button>
-        </Card>
-        <Snackbar
-          open={snack != null}
-          message={snack?.message}
-          severity={snack?.severity}
-          onClose={() => setSnack(null)}
-        />
-      </div>
+      <main className="min-w-0 px-4 py-6 text-gray-900 md:px-7">
+        <div className="mx-auto w-full max-w-[1440px] space-y-4">
+          <Card padding="compact" className="space-y-3">
+            <p className="text-[13px] text-gray-800">{t("config.loadError")}</p>
+            <Button variant="secondary" onClick={() => void load()}>
+              {t("config.retry")}
+            </Button>
+          </Card>
+          <Snackbar
+            open={snack != null}
+            message={snack?.message}
+            severity={snack?.severity}
+            onClose={() => setSnack(null)}
+          />
+        </div>
+      </main>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] space-y-5">
+    <main className="min-w-0 px-4 py-6 text-gray-900 md:px-7">
+      <div className="mx-auto w-full max-w-[1440px] space-y-5">
       <Card padding="compact" className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-xs leading-5 text-gray-600">{t("config.intro")}</p>
         <Link className="text-xs font-medium text-sky-700 hover:underline" to="/b/pnl">
@@ -538,12 +541,13 @@ export default function ProfitLossConfiguration() {
         <p className="text-xs text-gray-500">{t("config.passwordHint")}</p>
       </Card>
 
-      <Snackbar
-        open={snack != null}
-        message={snack?.message}
-        severity={snack?.severity}
-        onClose={() => setSnack(null)}
-      />
-    </div>
+        <Snackbar
+          open={snack != null}
+          message={snack?.message}
+          severity={snack?.severity}
+          onClose={() => setSnack(null)}
+        />
+      </div>
+    </main>
   );
 }

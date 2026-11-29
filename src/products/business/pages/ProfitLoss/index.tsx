@@ -165,8 +165,9 @@ export default function ProfitLossReport() {
   if (loading && !report) return <TopProgress active variant="center" />;
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-5">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+    <main className="min-w-0 px-4 py-6 text-gray-900 md:px-7">
+      <div className="mx-auto w-full max-w-[1440px] space-y-5">
+        <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
             {t("nav.title")}
@@ -350,13 +351,14 @@ export default function ProfitLossReport() {
         </>
       ) : null}
 
-      <Snackbar
-        open={snack != null}
-        message={snack?.message}
-        severity={snack?.severity}
-        onClose={() => setSnack(null)}
-      />
-    </div>
+        <Snackbar
+          open={snack != null}
+          message={snack?.message}
+          severity={snack?.severity}
+          onClose={() => setSnack(null)}
+        />
+      </div>
+    </main>
   );
 }
 
