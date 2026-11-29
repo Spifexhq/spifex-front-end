@@ -29,7 +29,7 @@ const actionLinkClass =
 
 export default function FinancialModulesSettings() {
   const { t } = useTranslation("profitLoss");
-  const { handleInitUser } = useAuthContext();
+  const { syncAuth } = useAuthContext();
   const [features, setFeatures] = useState<FinancialFeaturesResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [target, setTarget] = useState<Target | null>(null);
@@ -82,7 +82,9 @@ export default function FinancialModulesSettings() {
       setFeatures(response.data);
       setTarget(null);
       setSnack({ message: t("modules.saved"), severity: "success" });
-      await handleInitUser();
+      // Force the auth snapshot to refresh so accounting/nav visibility updates
+      // immediately after enabling or disabling the module.
+      await syncAuth({ force: true, reason: "financial_features.updated" }).catch(() => undefined);
     } catch (cause) {
       setSnack({ message: apiErrorMessage(cause, t("modules.saveError")), severity: "error" });
     } finally {

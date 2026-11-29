@@ -68,6 +68,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       handleResendTwoFactor,
       handleSignOut,
       handlePermissionExists,
+      syncAuth,
     }),
     [
       userInfo,
@@ -77,6 +78,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       handleResendTwoFactor,
       handleSignOut,
       handlePermissionExists,
+      syncAuth,
     ],
   );
 

@@ -20,6 +20,7 @@ export interface AuthContextType {
   isSubscribed: boolean;
 
   handleInitUser: () => Promise<void>;
+  syncAuth: (opts?: { force?: boolean; reason?: string }) => Promise<void>;
   handlePermissionExists: (permissionCodename: string) => boolean;
   handleSignIn: (email: string, password: string) => Promise<ApiSuccess<SignInResponse | MfaRequiredPayload>>;
   handleVerifyTwoFactor: (args: VerifyTwoFactorArgs) => Promise<ApiSuccess<SignInResponse>>;
