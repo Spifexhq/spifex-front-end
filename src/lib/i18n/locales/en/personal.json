@@ -13,6 +13,7 @@
     "error": "Failed to import the default categories."
   },
   "budgets": "Budgets",
+  "goal": "Goal",
   "goals": "Goals",
   "imports": "Import statement",
   "settings": "Settings",
@@ -20,6 +21,8 @@
   "signOut": "Sign out",
   "close": "Close",
   "cancel": "Cancel",
+  "savingEntry": "Savings entry",
+  "recordedBy": "Recorded by",
   "back": "Back",
   "save": "Save",
   "saved": "Your changes have been saved.",

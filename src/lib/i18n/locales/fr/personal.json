@@ -13,6 +13,7 @@
     "error": "Impossible d'importer les catégories par défaut."
   },
   "budgets": "Budgets",
+  "goal": "Objectif",
   "goals": "Objectifs",
   "imports": "Imports",
   "settings": "Paramètres",
@@ -20,6 +21,8 @@
   "signOut": "Se déconnecter",
   "close": "Fermer",
   "cancel": "Annuler",
+  "savingEntry": "Entrée d'épargne",
+  "recordedBy": "Enregistré par",
   "back": "Retour",
   "save": "Enregistrer",
   "saved": "Vos modifications ont été enregistrées.",
