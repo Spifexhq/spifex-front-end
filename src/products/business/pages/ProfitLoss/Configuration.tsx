@@ -277,8 +277,8 @@ export default function ProfitLossConfiguration() {
   };
 
   const saveLedgerMappings = async () => {
-    const changed = Object.entries(accountDraft).filter(
-      ([accountId, line]) => dirtyAccounts.has(accountId) && line
+    const changed = Object.entries(accountDraft).filter(([accountId]) =>
+      dirtyAccounts.has(accountId)
     );
     if (!bookId || !changed.length) return;
     setBusy(true);
@@ -287,7 +287,7 @@ export default function ProfitLossConfiguration() {
         book_id: bookId,
         mappings: changed.map(([accountId, line]) => ({
           ledger_account_id: accountId,
-          line,
+          line: line || null,
         })),
         current_password: password,
       });
@@ -342,6 +342,24 @@ export default function ProfitLossConfiguration() {
         </Link>
       </header>
 
+      <Card
+        as="section"
+        tone="slate"
+        radius="xl"
+        title={t("config.passwordTitle")}
+        description={t("config.passwordHint")}
+      >
+        <div className="w-full max-w-sm">
+          <Input
+            type="password"
+            label={t("config.password")}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="current-password"
+          />
+        </div>
+      </Card>
+
       <Card as="section" tone="slate" radius="xl" title={t("config.templateTitle")}>
         <div className="flex flex-wrap items-end gap-3">
           <div className="w-full max-w-xs">
@@ -364,6 +382,7 @@ export default function ProfitLossConfiguration() {
             {t("config.currentTemplate", { template: t(`templates.${config.template_code}`) })}
           </span>
         </div>
+        <p className="mt-3 text-xs leading-5 text-slate-500">{t("config.templateHint")}</p>
       </Card>
 
       <TableCard title={t("config.mappingsTitle")}>
@@ -388,6 +407,9 @@ export default function ProfitLossConfiguration() {
               {rows.map((row) => {
                 const section = TREATMENT_SECTION[row.treatment];
                 const options = section ? lineOptions[section] ?? [] : [];
+                const lineItems = section
+                  ? [{ code: "", name: t("config.clearLine") }, ...options]
+                  : options;
                 return (
                   <tr key={row.categoryId} className="border-b border-slate-100 align-middle last:border-b-0">
                     <td className="px-5 py-2.5">
@@ -419,9 +441,14 @@ export default function ProfitLossConfiguration() {
                         <Select<{ code: string; name: string }>
                           ariaLabel={t("config.line")}
                           buttonLabel={t("config.chooseLine")}
-                          items={options}
-                          selected={options.filter((line) => line.code === row.line)}
-                          onChange={(items) => updateRow(row.categoryId, { line: items[0]?.code ?? "" })}
+                          items={lineItems}
+                          selected={lineItems.filter((line) => line.code === row.line)}
+                          onChange={(items) => {
+                            const code = items[0]?.code ?? "";
+                            updateRow(row.categoryId, code
+                              ? { line: code }
+                              : { treatment: "unclassified", line: "" });
+                          }}
                           getItemKey={(line) => line.code}
                           getItemLabel={(line) => pnlLineLabel(line.name, t)}
                           singleSelect
@@ -440,6 +467,15 @@ export default function ProfitLossConfiguration() {
               })}
             </tbody>
           </table>
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 px-5 py-3">
+          <Button
+            onClick={() => void saveMappings()}
+            isLoading={busy}
+            disabled={!password || dirty.size === 0}
+          >
+            {t("config.saveMappings", { count: dirty.size })}
+          </Button>
         </div>
       </TableCard>
 
@@ -510,6 +546,10 @@ export default function ProfitLossConfiguration() {
               <tbody>
                 {accounts.map((account) => {
                   const lines = config.lines.filter((line) => !line.is_subtotal);
+                  const lineItems = [
+                    { code: "", name: t("config.clearMapping") },
+                    ...lines,
+                  ];
                   return (
                     <tr key={account.id} className="border-b border-slate-100 align-middle last:border-b-0">
                       <td className="px-5 py-2.5">
@@ -525,8 +565,10 @@ export default function ProfitLossConfiguration() {
                         <Select<{ code: string; name: string }>
                           ariaLabel={t("config.ledgerLine")}
                           buttonLabel={t("config.chooseLine")}
-                          items={lines}
-                          selected={lines.filter((line) => line.code === (accountDraft[account.id] ?? ""))}
+                          items={lineItems}
+                          selected={accountDraft[account.id]
+                            ? lineItems.filter((line) => line.code === accountDraft[account.id])
+                            : []}
                           onChange={(items) => {
                             const line = items[0]?.code ?? "";
                             setAccountDraft((current) => ({ ...current, [account.id]: line }));
@@ -565,29 +607,6 @@ export default function ProfitLossConfiguration() {
           </div>
         </TableCard>
       )}
-      <Card
-        as="section"
-        tone="slate"
-        radius="xl"
-        title={t("config.passwordTitle")}
-        description={t("config.passwordHint")}
-      >
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="w-full max-w-sm">
-            <Input
-              type="password"
-              label={t("config.password")}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoComplete="current-password"
-            />
-          </div>
-          <Button onClick={() => void saveMappings()} isLoading={busy} disabled={!password || dirty.size === 0}>
-            {t("config.saveMappings", { count: dirty.size })}
-          </Button>
-        </div>
-      </Card>
-
         <Snackbar
           open={snack != null}
           message={snack?.message}

@@ -347,7 +347,7 @@ export const api = {
     mappings: Array<{
       ledger_account_id?: string | null;
       report_group?: string | null;
-      line: string;
+      line: string | null;
       effective_from?: string;
     }>;
     current_password: string;

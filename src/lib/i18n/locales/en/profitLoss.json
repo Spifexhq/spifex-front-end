@@ -175,7 +175,7 @@
     "passwordTitle": "Confirm changes",
     "password": "Current password",
     "saveMappings": "Save {{count}} changes",
-    "passwordHint": "Changes are effective-dated and increase the mapping version.",
+    "passwordHint": "Enter your current password to enable save actions.",
     "savedMappings": "Category classifications saved.",
     "ledgerTitle": "Ledger account mapping",
     "ledgerHint": "Map income and expense accounts to Profit or Loss lines for the ledger source. Unmapped accounts are disclosed as warnings.",
@@ -188,6 +188,9 @@
     "sourceSaved": "Report source updated.",
     "loadError": "Could not load the configuration.",
     "retry": "Try again",
-    "saveError": "Could not save the configuration."
+    "saveError": "Could not save the configuration.",
+    "templateHint": "Choose a template, then apply it. Existing category classifications are kept.",
+    "clearLine": "No line (leave unclassified)",
+    "clearMapping": "Clear mapping"
   }
 }

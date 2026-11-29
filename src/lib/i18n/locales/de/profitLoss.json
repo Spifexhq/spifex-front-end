@@ -175,7 +175,7 @@
     "passwordTitle": "Änderungen bestätigen",
     "password": "Aktuelles Passwort",
     "saveMappings": "{{count}} Änderungen speichern",
-    "passwordHint": "Änderungen gelten ab Datum und erhöhen die Zuordnungsversion.",
+    "passwordHint": "Geben Sie Ihr aktuelles Passwort ein, um Speicheraktionen zu aktivieren.",
     "savedMappings": "Klassifizierungen gespeichert.",
     "ledgerTitle": "Hauptbuchkonten-Zuordnung",
     "ledgerHint": "Ordnen Sie Ertrags- und Aufwandskonten den GuV-Zeilen für die Hauptbuchquelle zu. Nicht zugeordnete Konten werden gemeldet.",
@@ -188,6 +188,9 @@
     "sourceSaved": "Berichtsquelle aktualisiert.",
     "loadError": "Konfiguration konnte nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "saveError": "Konfiguration konnte nicht gespeichert werden."
+    "saveError": "Konfiguration konnte nicht gespeichert werden.",
+    "templateHint": "Wählen Sie eine Vorlage und wenden Sie sie an. Bestehende Kategoriezuordnungen bleiben erhalten.",
+    "clearLine": "Keine Zeile (unklassifiziert lassen)",
+    "clearMapping": "Zuordnung entfernen"
   }
 }

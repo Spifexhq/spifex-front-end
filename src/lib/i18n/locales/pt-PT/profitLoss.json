@@ -175,7 +175,7 @@
     "passwordTitle": "Confirmar alterações",
     "password": "Palavra-passe atual",
     "saveMappings": "Guardar {{count}} alterações",
-    "passwordHint": "As alterações têm data de vigência e aumentam a versão de associação.",
+    "passwordHint": "Introduza a palavra-passe atual para ativar as ações de guardar.",
     "savedMappings": "Classificações guardadas.",
     "ledgerTitle": "Associação de contas do razão",
     "ledgerHint": "Associe contas de rendimento e gasto às linhas do resultado para a fonte do razão. Contas não associadas são apresentadas como avisos.",
@@ -188,6 +188,9 @@
     "sourceSaved": "Fonte do relatório atualizada.",
     "loadError": "Não foi possível carregar a configuração.",
     "retry": "Tentar novamente",
-    "saveError": "Não foi possível guardar a configuração."
+    "saveError": "Não foi possível guardar a configuração.",
+    "templateHint": "Escolha um modelo e aplique-o. As classificações de categorias existentes são mantidas.",
+    "clearLine": "Sem linha (deixar por classificar)",
+    "clearMapping": "Remover associação"
   }
 }

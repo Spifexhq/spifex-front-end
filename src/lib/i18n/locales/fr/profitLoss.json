@@ -175,7 +175,7 @@
     "passwordTitle": "Confirmer les modifications",
     "password": "Mot de passe actuel",
     "saveMappings": "Enregistrer {{count}} modifications",
-    "passwordHint": "Les modifications sont datées et augmentent la version d'association.",
+    "passwordHint": "Saisissez votre mot de passe actuel pour activer les actions d'enregistrement.",
     "savedMappings": "Classifications enregistrées.",
     "ledgerTitle": "Association des comptes du grand livre",
     "ledgerHint": "Associez les comptes de produits et de charges aux lignes du résultat pour la source grand livre. Les comptes non associés sont signalés.",
@@ -188,6 +188,9 @@
     "sourceSaved": "Source du rapport mise à jour.",
     "loadError": "Impossible de charger la configuration.",
     "retry": "Réessayer",
-    "saveError": "Impossible d'enregistrer la configuration."
+    "saveError": "Impossible d'enregistrer la configuration.",
+    "templateHint": "Choisissez un modèle, puis appliquez-le. Les classifications existantes sont conservées.",
+    "clearLine": "Aucune ligne (laisser non classé)",
+    "clearMapping": "Supprimer l'association"
   }
 }
