@@ -1166,6 +1166,10 @@
       },
       "country": {
         "description": "O país define as perguntas legais, fiscais e de reporte local."
+      },
+      "local": {
+        "title": "Obrigações locais",
+        "description": "Requisitos fiscais e de reporte específicos do país."
       }
     },
     "questions": {

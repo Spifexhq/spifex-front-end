@@ -1166,6 +1166,10 @@
       },
       "country": {
         "description": "Das Land bestimmt die rechtlichen, steuerlichen und lokalen Berichtsfragen."
+      },
+      "local": {
+        "title": "Lokale Pflichten",
+        "description": "Länderspezifische Steuer- und Berichtsanforderungen."
       }
     },
     "questions": {

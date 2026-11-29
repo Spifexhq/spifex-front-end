@@ -1166,6 +1166,10 @@
       },
       "country": {
         "description": "Le pays détermine les questions juridiques, fiscales et de reporting local."
+      },
+      "local": {
+        "title": "Obligations locales",
+        "description": "Exigences fiscales et de reporting propres au pays."
       }
     },
     "questions": {

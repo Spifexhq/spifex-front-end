@@ -1166,6 +1166,10 @@
       },
       "country": {
         "description": "The country shapes the legal, tax and local reporting questions."
+      },
+      "local": {
+        "title": "Local compliance",
+        "description": "Country-specific tax and reporting requirements."
       }
     },
     "questions": {
