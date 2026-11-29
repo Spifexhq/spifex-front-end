@@ -135,6 +135,9 @@ function SetupOverview() {
   const completed = status.steps.filter(step => step.complete).length;
   const percent = Math.round((completed / Math.max(status.steps.length, 1)) * 100);
   const issues: OverviewIssue[] = status.steps.flatMap(step => step.available ? step.issues.map(issue => ({ code: issue.code, account_code: issue.account_code, target: STEP_TARGET[step.key] })) : []);
+  // The empty starting chart is already explained by the next action. Do not
+  // repeat it as a warning; only surface issues that need a real correction.
+  const visibleIssues = issues.filter(issue => !(issue.code === "missing_posting_accounts" && !chartComplete));
   const next = !banksReady
     ? { to: "/b/settings/banks", label: t("setupFlow.openBankSettings"), title: t("setupFlow.bankPrerequisiteTitle"), body: t("setupFlow.bankPrerequisite") }
     : !profileReady
@@ -198,15 +201,15 @@ function SetupOverview() {
       <p className="text-[11px] leading-5 text-gray-500">{t("setupFlow.validationSource")}</p>
     </Card>
 
-    {issues.length ? <section className="space-y-4 rounded-xl border border-amber-200 bg-white p-5">
+    {visibleIssues.length ? <section className="space-y-4 rounded-xl border border-amber-200 bg-white p-5">
       <div className="flex items-start gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700"><CircleAlert size={18} aria-hidden="true"/></span>
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-gray-900">{t("setupFlow.requiredActions")}</h2>
-          <p className="mt-1 text-xs leading-5 text-gray-500">{t("setupFlow.issueCount", { count: issues.length })}</p>
+          <p className="mt-1 text-xs leading-5 text-gray-500">{t("setupFlow.issueCount", { count: visibleIssues.length })}</p>
         </div>
       </div>
-      <IssueList issues={issues}/>
+      <IssueList issues={visibleIssues}/>
     </section> : null}
 
     <section className="space-y-3">
@@ -291,8 +294,9 @@ function OperationalOverview() {
       <div className="flex items-start gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700"><CircleAlert size={18} aria-hidden="true"/></span>
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900">{t("setupFlow.attention")}</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{t("setupFlow.attentionTitle")}</h2>
           <p className="mt-1 text-xs leading-5 text-slate-500">{t("setupFlow.issueCount", { count: issues.length })}</p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">{t("setupFlow.attention")}</p>
         </div>
       </div>
       <IssueList issues={issues}/>

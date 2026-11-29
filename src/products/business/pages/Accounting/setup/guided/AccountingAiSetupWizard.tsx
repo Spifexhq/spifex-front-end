@@ -117,7 +117,7 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
   );
   const questionnaireKey = `${level}:${selectedCountry}`;
   useEffect(() => {
-    if (step !== 1 || !selectedCountry) { setCountrySections(null); return; }
+    if (!selectedCountry) { setCountrySections(null); return; }
     const cached = questionnaireCache.current.get(questionnaireKey);
     if (cached) { setCountrySections(cached); return; }
     let active = true;
@@ -143,7 +143,7 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
       .catch(() => { if (active) setCountrySections(null); })
       .finally(() => { if (active) setQuestionnaireLoading(false); });
     return () => { active = false; };
-  }, [level, questionnaireKey, selectedCountry, step]);
+  }, [level, questionnaireKey, selectedCountry]);
 
   const countryQuestion = useMemo<AiSetupQuestion>(() => ({
     key: "country",
@@ -304,17 +304,34 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
         <span className="mt-1 block text-xs leading-5 text-gray-500">{item.description}</span>
       </button>)}
     </div>
-    <div className="max-w-sm"><Select<{ value: AiSetupLanguage; label: string }>
-      label={t("guidedSetup.accountLanguage")}
-      buttonLabel={t("guidedSetup.accountLanguage")}
-      items={languages.map(value => ({ value, label: t(`guidedSetup.languages.${value}`) }))}
-      selected={languages.filter(value => value === language).map(value => ({ value, label: t(`guidedSetup.languages.${value}`) }))}
-      onChange={items => setLanguage(items[0]?.value || "en")}
-      getItemKey={item => item.value}
-      getItemLabel={item => item.label}
-      singleSelect
-      hideCheckboxes
-    /></div>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="space-y-1.5">
+        <Select<{ value: string; label: string }>
+          label={t("guidedSetup.questions.country.label")}
+          buttonLabel={t("guidedSetup.questions.country.label")}
+          items={countryOptions.map(option => ({ value: option.value, label: t(option.label_key) }))}
+          selected={countryOptions.filter(option => option.value === selectedCountry).map(option => ({ value: option.value, label: t(option.label_key) }))}
+          onChange={items => changeAnswer(countryQuestion, items[0]?.value || "")}
+          getItemKey={item => item.value}
+          getItemLabel={item => item.label}
+          singleSelect
+          hideCheckboxes
+          required
+        />
+        <p className="text-xs leading-5 text-gray-500">{t("guidedSetup.questions.country.help")}</p>
+      </div>
+      <Select<{ value: AiSetupLanguage; label: string }>
+        label={t("guidedSetup.accountLanguage")}
+        buttonLabel={t("guidedSetup.accountLanguage")}
+        items={languages.map(value => ({ value, label: t(`guidedSetup.languages.${value}`) }))}
+        selected={languages.filter(value => value === language).map(value => ({ value, label: t(`guidedSetup.languages.${value}`) }))}
+        onChange={items => setLanguage(items[0]?.value || "en")}
+        getItemKey={item => item.value}
+        getItemLabel={item => item.label}
+        singleSelect
+        hideCheckboxes
+      />
+    </div>
   </> : step === 1 ? <>
     <div>
       <h2 className="text-base font-semibold text-gray-900">{t("guidedSetup.questionsTitle")}</h2>
@@ -322,13 +339,18 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
     </div>
     {questionnaireLoading && selectedCountry && !countrySections ? <p role="status" className="flex items-center gap-2 text-xs text-gray-500"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden="true"/>{t("guidedSetup.loadingQuestions")}</p> : null}
     <div className="space-y-5">
-      {questionnaire.map(section => <fieldset key={section.id} className="space-y-3">
-        <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t(section.title_key)}</legend>
-        <p className="-mt-1.5 text-xs leading-5 text-gray-500">{t(section.description_key)}</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {section.questions.map(question => <div key={question.key} className={question.type === "boolean" || question.key === "country" ? "sm:col-span-2" : ""}><QuestionField question={question} value={answers[question.key]} onChange={value => changeAnswer(question, value)} options={question.key === "country" ? countryOptions.map(option => ({ value: option.value, label: t(option.label_key) })) : undefined} otherValue={typeof answers[`${question.key}_other`] === "string" ? String(answers[`${question.key}_other`]) : ""} onOtherChange={value => setAnswers(previous => ({ ...previous, [`${question.key}_other`]: value }))} /></div>)}
-        </div>
-      </fieldset>)}
+      {questionnaire.map(section => {
+        // Country is chosen in the first step; do not ask it again here.
+        const sectionQuestions = section.questions.filter(question => question.key !== "country");
+        if (!sectionQuestions.length) return null;
+        return <fieldset key={section.id} className="space-y-3">
+          <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t(section.title_key)}</legend>
+          <p className="-mt-1.5 text-xs leading-5 text-gray-500">{t(section.description_key)}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {sectionQuestions.map(question => <div key={question.key} className={question.type === "boolean" ? "sm:col-span-2" : ""}><QuestionField question={question} value={answers[question.key]} onChange={value => changeAnswer(question, value)} otherValue={typeof answers[`${question.key}_other`] === "string" ? String(answers[`${question.key}_other`]) : ""} onOtherChange={value => setAnswers(previous => ({ ...previous, [`${question.key}_other`]: value }))} /></div>)}
+          </div>
+        </fieldset>;
+      })}
     </div>
   </> : step === 2 ? <>
     <div>
@@ -404,7 +426,7 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
     <Button variant="primary" onClick={() => go("/b/accounting/overview")}>{t("guidedSetup.openAccounting")}</Button>
   </div> : null;
 
-  const primary = step === 0 ? { label: t("guidedSetup.continue"), action: () => setStep(1), disabled: false }
+  const primary = step === 0 ? { label: t("guidedSetup.continue"), action: () => setStep(1), disabled: !selectedCountry || (questionnaireLoading && !countrySections) }
     : step === 1 ? { label: t("guidedSetup.continue"), action: () => setStep(2), disabled: missingRequired.length > 0 || (Boolean(selectedCountry) && questionnaireLoading && !countrySections) }
     : step === 2 ? { label: t("guidedSetup.generate"), action: () => void generate(), disabled: busy }
     : step === 3 ? preview?.can_apply && !hasAssumptionCorrections ? { label: t("guidedSetup.apply"), action: () => void apply(), disabled: busy || !reviewConfirmed } : { label: hasAssumptionCorrections ? t("guidedSetup.regenerateWithCorrections") : t("guidedSetup.regenerate"), action: () => void generate(assumptionCorrections()), disabled: busy }
