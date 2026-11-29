@@ -8,10 +8,14 @@ import { useAuthContext } from "@/hooks/useAuth";
 import type { PnlConfig, PnlSource, PnlTreatment } from "@/models/finance/profitLoss";
 import type { AccountingBook } from "@/models/settings/accounting";
 import type { LedgerAccount } from "@/models/settings/ledgerAccounts";
+import Badge from "@/shared/ui/Badge";
 import Button from "@/shared/ui/Button";
 import Card from "@/shared/ui/Card";
+import Checkbox from "@/shared/ui/Checkbox";
 import Input from "@/shared/ui/Input";
+import { Select } from "@/shared/ui/Select";
 import Snackbar from "@/shared/ui/Snackbar";
+import TableCard from "@/shared/ui/TableCard";
 import TopProgress from "@/shared/ui/Loaders/TopProgress";
 
 type Snack =
@@ -184,6 +188,29 @@ export default function ProfitLossConfiguration() {
     return bySection;
   }, [config]);
 
+  const treatmentItems = useMemo(
+    () => TREATMENTS.map((value) => ({ value, label: t(`treatments.${value}`) })),
+    [t],
+  );
+
+  const sourceItems = useMemo(
+    () =>
+      (["cash_settled", "cash_committed", "ledger"] as PnlSource[]).map((value) => ({
+        value,
+        label: t(`sources.${value}.label`),
+      })),
+    [t],
+  );
+
+  const templateItems = useMemo(
+    () =>
+      (["generic", "services", "retail"] as const).map((value) => ({
+        value,
+        label: t(`templates.${value}`),
+      })),
+    [t],
+  );
+
   const updateRow = (categoryId: string, patch: Partial<Row>) => {
     setRows((current) =>
       current.map((row) => (row.categoryId === categoryId ? { ...row, ...patch } : row))
@@ -300,57 +327,68 @@ export default function ProfitLossConfiguration() {
   return (
     <main className="min-w-0 px-4 py-6 text-gray-900 md:px-7">
       <div className="mx-auto w-full max-w-[1440px] space-y-5">
-      <Card padding="compact" className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-xs leading-5 text-gray-600">{t("config.intro")}</p>
-        <Link className="text-xs font-medium text-sky-700 hover:underline" to="/b/pnl">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+            {t("nav.title")}
+          </p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">
+            {t("nav.configuration")}
+          </h1>
+          <p className="mt-1 max-w-2xl text-xs leading-5 text-gray-500">{t("config.intro")}</p>
+        </div>
+        <Link className="inline-flex h-8 items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-3 text-xs font-medium text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400" to="/b/pnl">
           {t("config.backToReport")}
         </Link>
-      </Card>
+      </header>
 
-      <Card padding="compact" className="space-y-4">
-        <h2 className="text-sm font-semibold text-gray-900">{t("config.templateTitle")}</h2>
+      <Card as="section" tone="slate" radius="xl" title={t("config.templateTitle")}>
         <div className="flex flex-wrap items-end gap-3">
-          <label className="space-y-1 text-xs font-medium text-gray-600">
-            <span>{t("config.template")}</span>
-            <select
-              className="h-9 rounded-md border border-gray-300 bg-white px-3 text-[13px]"
-              value={template}
-              onChange={(event) => setTemplate(event.target.value)}
-            >
-              <option value="generic">{t("templates.generic")}</option>
-              <option value="services">{t("templates.services")}</option>
-              <option value="retail">{t("templates.retail")}</option>
-            </select>
-          </label>
+          <div className="w-full max-w-xs">
+            <Select<{ value: string; label: string }>
+              label={t("config.template")}
+              buttonLabel={t("config.template")}
+              items={templateItems}
+              selected={templateItems.filter((item) => item.value === template)}
+              onChange={(items) => setTemplate(items[0]?.value ?? "generic")}
+              getItemKey={(item) => item.value}
+              getItemLabel={(item) => item.label}
+              singleSelect
+              hideCheckboxes
+            />
+          </div>
           <Button variant="secondary" onClick={() => void applyTemplate()} isLoading={busy} disabled={!password}>
             {t("config.applyTemplate")}
           </Button>
-          <span className="text-xs text-gray-500">
+          <span className="pb-2 text-xs text-gray-500">
             {t("config.currentTemplate", { template: t(`templates.${config.template_code}`) })}
           </span>
         </div>
       </Card>
 
-      <Card padding="compact" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-gray-900">{t("config.mappingsTitle")}</h2>
-          <span className="text-xs text-gray-500">
+      <TableCard
+        title={t("config.mappingsTitle")}
+        actions={
+          <Badge tone="neutral" variant="outline">
             {t("config.mappingVersion", { version: config.mapping_version })}
-          </span>
+          </Badge>
+        }
+      >
+        <div className="space-y-3 px-5 py-4">
+          <p className="text-xs leading-5 text-slate-500">{t("config.mappingsHint")}</p>
+          {config.unmapped_categories.length > 0 ? (
+            <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              {t("config.unmapped", { count: config.unmapped_categories.length })}
+            </div>
+          ) : null}
         </div>
-        <p className="text-xs leading-5 text-gray-600">{t("config.mappingsHint")}</p>
-        {config.unmapped_categories.length > 0 && (
-          <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            {t("config.unmapped", { count: config.unmapped_categories.length })}
-          </p>
-        )}
-        <div className="max-h-[520px] overflow-auto rounded-md border border-gray-200">
-          <table className="w-full text-[13px]">
-            <thead className="sticky top-0 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+        <div className="max-h-[520px] overflow-auto border-t border-slate-100">
+          <table className="w-full min-w-[760px] text-[13px]">
+            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-left text-[11px] uppercase tracking-wide text-slate-500 backdrop-blur">
               <tr>
-                <th className="px-3 py-2">{t("config.category")}</th>
-                <th className="px-3 py-2">{t("config.treatment")}</th>
-                <th className="px-3 py-2">{t("config.line")}</th>
+                <th scope="col" className="px-5 py-2.5 font-medium">{t("config.category")}</th>
+                <th scope="col" className="w-[260px] px-5 py-2.5 font-medium">{t("config.treatment")}</th>
+                <th scope="col" className="w-[280px] px-5 py-2.5 font-medium">{t("config.line")}</th>
               </tr>
             </thead>
             <tbody>
@@ -358,43 +396,51 @@ export default function ProfitLossConfiguration() {
                 const section = TREATMENT_SECTION[row.treatment];
                 const options = section ? lineOptions[section] ?? [] : [];
                 return (
-                  <tr key={row.categoryId} className="border-t border-gray-100">
-                    <td className="px-3 py-2">
-                      <p className="font-medium text-gray-900">{row.name}</p>
-                      <p className="text-xs text-gray-500">{row.code}</p>
+                  <tr key={row.categoryId} className="border-b border-slate-100 align-middle last:border-b-0">
+                    <td className="px-5 py-2.5">
+                      <p className="font-medium text-slate-900">{row.name}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">{row.code}</p>
                     </td>
-                    <td className="px-3 py-2">
-                      <select
-                        className="h-8 w-full rounded-md border border-gray-300 bg-white px-2 text-[12px]"
-                        value={row.treatment}
-                        onChange={(event) => {
-                          const treatment = event.target.value as PnlTreatment;
+                    <td className="px-5 py-2.5">
+                      <Select<{ value: PnlTreatment; label: string }>
+                        ariaLabel={t("config.treatment")}
+                        items={treatmentItems}
+                        selected={treatmentItems.filter((item) => item.value === row.treatment)}
+                        onChange={(items) => {
+                          const treatment = items[0]?.value;
+                          if (!treatment) return;
                           const nextSection = TREATMENT_SECTION[treatment];
                           const firstLine = nextSection ? lineOptions[nextSection]?.[0]?.code ?? "" : "";
                           updateRow(row.categoryId, { treatment, line: firstLine });
                         }}
-                      >
-                        {TREATMENTS.map((treatment) => (
-                          <option key={treatment} value={treatment}>
-                            {t(`treatments.${treatment}`)}
-                          </option>
-                        ))}
-                      </select>
+                        getItemKey={(item) => item.value}
+                        getItemLabel={(item) => item.label}
+                        singleSelect
+                        hideCheckboxes
+                        hideFilter
+                        size="sm"
+                      />
                     </td>
-                    <td className="px-3 py-2">
-                      <select
-                        className="h-8 w-full rounded-md border border-gray-300 bg-white px-2 text-[12px] disabled:opacity-50"
-                        value={row.line}
-                        disabled={!section}
-                        onChange={(event) => updateRow(row.categoryId, { line: event.target.value })}
-                      >
-                        <option value="">{section ? t("config.chooseLine") : t("config.notApplicable")}</option>
-                        {options.map((line) => (
-                          <option key={line.code} value={line.code}>
-                            {line.name}
-                          </option>
-                        ))}
-                      </select>
+                    <td className="px-5 py-2.5">
+                      {section ? (
+                        <Select<{ code: string; name: string }>
+                          ariaLabel={t("config.line")}
+                          buttonLabel={t("config.chooseLine")}
+                          items={options}
+                          selected={options.filter((line) => line.code === row.line)}
+                          onChange={(items) => updateRow(row.categoryId, { line: items[0]?.code ?? "" })}
+                          getItemKey={(line) => line.code}
+                          getItemLabel={(line) => line.name}
+                          singleSelect
+                          hideCheckboxes
+                          hideFilter
+                          size="sm"
+                        />
+                      ) : (
+                        <div className="flex h-8 items-center rounded-md border border-slate-200 bg-slate-50 px-3 text-xs text-slate-400">
+                          {t("config.notApplicable")}
+                        </div>
+                      )}
                     </td>
                   </tr>
                 );
@@ -402,114 +448,119 @@ export default function ProfitLossConfiguration() {
             </tbody>
           </table>
         </div>
-      </Card>
+      </TableCard>
 
-      <Card padding="compact" className="space-y-4">
-        <h2 className="text-sm font-semibold text-gray-900">{t("config.sourceTitle")}</h2>
+      <Card as="section" tone="slate" radius="xl" title={t("config.sourceTitle")}>
         <div className="flex flex-wrap items-end gap-3">
-          <label className="space-y-1 text-xs font-medium text-gray-600">
-            <span>{t("config.source")}</span>
-            <select
-              className="h-9 rounded-md border border-gray-300 bg-white px-3 text-[13px]"
-              value={sourceMode}
-              onChange={(event) => setSourceMode(event.target.value as PnlSource)}
-            >
-              <option value="cash_settled">{t("sources.cash_settled.label")}</option>
-              <option value="cash_committed">{t("sources.cash_committed.label")}</option>
-              <option value="ledger" disabled={!config.accounting_enabled}>
-                {t("sources.ledger.label")}
-              </option>
-            </select>
-          </label>
-          {sourceMode === "ledger" && (
-            <label className="flex items-center gap-2 pb-2 text-xs text-gray-700">
-              <input
-                type="checkbox"
+          <div className="w-full max-w-sm">
+            <Select<{ value: PnlSource; label: string }>
+              label={t("config.source")}
+              buttonLabel={t("config.source")}
+              items={sourceItems}
+              selected={sourceItems.filter((item) => item.value === sourceMode)}
+              onChange={(items) => setSourceMode(items[0]?.value ?? "cash_settled")}
+              getItemKey={(item) => item.value}
+              getItemLabel={(item) => item.label}
+              singleSelect
+              hideCheckboxes
+            />
+          </div>
+          {sourceMode === "ledger" ? (
+            <div className="flex items-center gap-2 pb-2 text-xs text-gray-700">
+              <Checkbox
                 checked={acknowledgeLedger}
+                aria-label={t("config.acknowledgeLedger")}
                 onChange={(event) => setAcknowledgeLedger(event.target.checked)}
               />
-              {t("config.acknowledgeLedger")}
-            </label>
-          )}
+              <span>{t("config.acknowledgeLedger")}</span>
+            </div>
+          ) : null}
           <Button variant="secondary" onClick={() => void saveSource()} isLoading={busy} disabled={!password}>
             {t("config.saveSource")}
           </Button>
         </div>
-        {!config.accounting_enabled && (
-          <p className="text-xs text-gray-500">{t("config.ledgerUnavailable")}</p>
-        )}
+        {!config.accounting_enabled ? (
+          <p className="mt-3 text-xs text-gray-500">{t("config.ledgerUnavailable")}</p>
+        ) : null}
       </Card>
 
       {config.accounting_enabled && canViewLedger && (
-        <Card padding="compact" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-gray-900">{t("config.ledgerTitle")}</h2>
-            <select
-              className="h-8 rounded-md border border-gray-300 bg-white px-2 text-[12px]"
-              value={bookId}
-              onChange={(event) => setBookId(event.target.value)}
-            >
-              {books.map((book) => (
-                <option key={book.id} value={book.id}>
-                  {book.code} · {book.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <p className="text-xs leading-5 text-gray-600">{t("config.ledgerHint")}</p>
-          <div className="max-h-[420px] overflow-auto rounded-md border border-gray-200">
-            <table className="w-full text-[13px]">
-              <thead className="sticky top-0 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+        <TableCard
+          title={t("config.ledgerTitle")}
+          actions={
+            <div className="w-full min-w-[220px] max-w-[280px]">
+              <Select<AccountingBook>
+                ariaLabel={t("config.ledgerTitle")}
+                buttonLabel={t("config.ledgerTitle")}
+                items={books}
+                selected={books.filter((book) => book.id === bookId)}
+                onChange={(items) => setBookId(items[0]?.id ?? "")}
+                getItemKey={(book) => book.id}
+                getItemLabel={(book) => `${book.code} · ${book.name}`}
+                singleSelect
+                hideCheckboxes
+                hideFilter
+                size="sm"
+              />
+            </div>
+          }
+        >
+          <p className="px-5 py-4 text-xs leading-5 text-slate-500">{t("config.ledgerHint")}</p>
+          <div className="max-h-[420px] overflow-auto border-t border-slate-100">
+            <table className="w-full min-w-[680px] text-[13px]">
+              <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-left text-[11px] uppercase tracking-wide text-slate-500 backdrop-blur">
                 <tr>
-                  <th className="px-3 py-2">{t("config.ledgerAccount")}</th>
-                  <th className="px-3 py-2">{t("config.ledgerLine")}</th>
+                  <th scope="col" className="px-5 py-2.5 font-medium">{t("config.ledgerAccount")}</th>
+                  <th scope="col" className="w-[300px] px-5 py-2.5 font-medium">{t("config.ledgerLine")}</th>
                 </tr>
               </thead>
               <tbody>
-                {accounts.map((account) => (
-                  <tr key={account.id} className="border-t border-gray-100">
-                    <td className="px-3 py-2">
-                      <p className="font-medium text-gray-900">
-                        {account.code} · {account.name}
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        {account.statement_section}
-                        {account.report_group ? ` · ${account.report_group}` : ""}
-                      </p>
-                    </td>
-                    <td className="px-3 py-2">
-                      <select
-                        className="h-8 w-full rounded-md border border-gray-300 bg-white px-2 text-[12px]"
-                        value={accountDraft[account.id] ?? ""}
-                        onChange={(event) => {
-                          const line = event.target.value;
-                          setAccountDraft((current) => ({ ...current, [account.id]: line }));
-                          setDirtyAccounts((current) => new Set(current).add(account.id));
-                        }}
-                      >
-                        <option value="">{t("config.chooseLine")}</option>
-                        {config.lines
-                          .filter((line) => !line.is_subtotal)
-                          .map((line) => (
-                            <option key={line.code} value={line.code}>
-                              {line.name}
-                            </option>
-                          ))}
-                      </select>
-                    </td>
-                  </tr>
-                ))}
-                {accounts.length === 0 && (
+                {accounts.map((account) => {
+                  const lines = config.lines.filter((line) => !line.is_subtotal);
+                  return (
+                    <tr key={account.id} className="border-b border-slate-100 align-middle last:border-b-0">
+                      <td className="px-5 py-2.5">
+                        <p className="font-medium text-slate-900">
+                          {account.code} · {account.name}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          {account.statement_section}
+                          {account.report_group ? ` · ${account.report_group}` : ""}
+                        </p>
+                      </td>
+                      <td className="px-5 py-2.5">
+                        <Select<{ code: string; name: string }>
+                          ariaLabel={t("config.ledgerLine")}
+                          buttonLabel={t("config.chooseLine")}
+                          items={lines}
+                          selected={lines.filter((line) => line.code === (accountDraft[account.id] ?? ""))}
+                          onChange={(items) => {
+                            const line = items[0]?.code ?? "";
+                            setAccountDraft((current) => ({ ...current, [account.id]: line }));
+                            setDirtyAccounts((current) => new Set(current).add(account.id));
+                          }}
+                          getItemKey={(line) => line.code}
+                          getItemLabel={(line) => line.name}
+                          singleSelect
+                          hideCheckboxes
+                          hideFilter
+                          size="sm"
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+                {accounts.length === 0 ? (
                   <tr>
-                    <td className="px-3 py-4 text-xs text-gray-500" colSpan={2}>
+                    <td className="px-5 py-6 text-xs text-slate-500" colSpan={2}>
                       {t("config.noLedgerAccounts")}
                     </td>
                   </tr>
-                )}
+                ) : null}
               </tbody>
             </table>
           </div>
-          <div className="flex justify-end">
+          <div className="flex justify-end border-t border-slate-100 px-5 py-3">
             <Button
               variant="secondary"
               onClick={() => void saveLedgerMappings()}
@@ -519,26 +570,29 @@ export default function ProfitLossConfiguration() {
               {t("config.saveLedger", { count: dirtyAccounts.size })}
             </Button>
           </div>
-        </Card>
+        </TableCard>
       )}
-
-      <Card padding="compact" className="space-y-3">
-        <h2 className="text-sm font-semibold text-gray-900">{t("config.passwordTitle")}</h2>
+      <Card
+        as="section"
+        tone="slate"
+        radius="xl"
+        title={t("config.passwordTitle")}
+        description={t("config.passwordHint")}
+      >
         <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-[240px] space-y-1 text-xs font-medium text-gray-600">
-            <span>{t("config.password")}</span>
+          <div className="w-full max-w-sm">
             <Input
               type="password"
+              label={t("config.password")}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
             />
-          </label>
+          </div>
           <Button onClick={() => void saveMappings()} isLoading={busy} disabled={!password || dirty.size === 0}>
             {t("config.saveMappings", { count: dirty.size })}
           </Button>
         </div>
-        <p className="text-xs text-gray-500">{t("config.passwordHint")}</p>
       </Card>
 
         <Snackbar
