@@ -105,12 +105,7 @@ export default function PersonalRecordPreview({ collection, record, currency, re
     {
       key: "created_at",
       label: t("value_date"),
-      render: contribution => <div className="min-w-0"><p className="whitespace-nowrap text-xs tabular-nums">{formatDateTimeFromISO(contribution.created_at)}</p>{contribution.actor_name && <p className="mt-0.5 text-[10px] text-gray-400">{contribution.actor_name}</p>}</div>,
-    },
-    {
-      key: "note",
-      label: t("notes"),
-      render: contribution => <span className="text-xs text-gray-600">{contribution.note || t("noNote")}</span>,
+      render: contribution => <span className="whitespace-nowrap text-xs tabular-nums">{formatDateTimeFromISO(contribution.created_at)}</span>,
     },
     {
       key: "amount",
@@ -136,7 +131,7 @@ export default function PersonalRecordPreview({ collection, record, currency, re
             pagination={contribTotal > 20}
             frame={false}
             fitContent
-            initialWidths={[38, 44, 18]}
+            initialWidths={[50, 26]}
             rowHeight={40}
             emptyLabel={t("noSavingsHistory")}
             busy={contribLoading}
@@ -162,7 +157,7 @@ export default function PersonalRecordPreview({ collection, record, currency, re
     isOpen
     stackDepth={1}
     onClose={() => setSelectedContribution(null)}
-    title={selectedContribution.note || t("savingEntry")}
+    title={`${goal.name} - ${formatDateFromISO(selectedContribution.created_at)}`}
     eyebrow={t("savingsHistory")}
     footer={<div className="flex w-full items-center justify-between gap-2"><Button type="button" variant="secondary" onClick={() => setSelectedContribution(null)}>{t("back")}</Button>{!readOnly && onEditContribution && <Button type="button" onClick={() => { const contribution = selectedContribution; setSelectedContribution(null); onEditContribution(goal, contribution); }}>{t("edit")}</Button>}</div>}
   >
@@ -171,7 +166,6 @@ export default function PersonalRecordPreview({ collection, record, currency, re
       { label: t("value_date"), value: formatDateTimeFromISO(selectedContribution.created_at) },
       { label: t("goal"), value: goal.name },
       { label: t("notes"), value: selectedContribution.note || "—" },
-      { label: t("recordedBy"), value: selectedContribution.actor_name || "—" },
     ]}/>
   </SidePanel>}
   </>;
