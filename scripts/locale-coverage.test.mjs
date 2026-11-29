@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-const locales = ["en", "de", "fr", "pt"];
+const locales = ["en", "de", "fr", "pt-BR", "pt-PT"];
 const localeRoot = "src/lib/i18n/locales";
 const settingsRoot = "src/products/business/pages/Settings";
 

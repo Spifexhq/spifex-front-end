@@ -1,0 +1,137 @@
+{
+  "title": "Bancos",
+  "header": {
+    "settings": "Definições",
+    "title": "Contas bancárias"
+  },
+  "badge": {
+    "syncing": "Sincronizando…"
+  },
+  "section": {
+    "list": "Contas bancárias"
+  },
+  "empty": "Nenhuma conta bancária encontrada.",
+  "tags": {
+    "type": "Tipo",
+    "inactive": "Inativa"
+  },
+  "filters": {
+    "institutionLabel": "Instituição",
+    "accountTypeLabel": "Tipo de conta",
+    "branchLabel": "Agência",
+    "accountNumberLabel": "Número da conta",
+    "ibanLabel": "IBAN",
+    "statusLabel": "Status",
+    "clearAll": "Limpar filtros",
+    "apply": "Aplicar",
+    "more": "Mais filtros",
+    "clear": "Limpar",
+    "byInstitutionTitle": "Filtrar por instituição",
+    "institutionPlaceholder": "Digite uma instituição…",
+    "byAccountTypeTitle": "Filtrar por tipo de conta",
+    "typeAll": "Todos",
+    "multi": "Múltiplos",
+    "typeHint": "Dica: selecione um tipo para filtrar; múltiplos significa todos os tipos.",
+    "byBranchTitle": "Filtrar por agência",
+    "branchPlaceholder": "Digite uma agência…",
+    "byAccountNumberTitle": "Filtrar por número da conta",
+    "accountNumberPlaceholder": "Digite um número de conta…",
+    "byIbanTitle": "Filtrar por IBAN",
+    "ibanPlaceholder": "Digite um IBAN…",
+    "byStatusTitle": "Filtrar por status",
+    "status": {
+      "all": "Todos",
+      "active": "Ativa",
+      "inactive": "Inativa"
+    }
+  },
+  "btn": {
+    "addBank": "Adicionar conta bancária",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "retry": "Tentar novamente",
+    "selectAccountType": "Selecionar tipo de conta",
+    "selectCurrency": "Selecionar moeda"
+  },
+  "field": {
+    "institution": "Banco / instituição",
+    "accountType": "Tipo de conta",
+    "currency": "Moeda",
+    "branch": "Agência",
+    "accountNumber": "Número da conta",
+    "iban": "IBAN",
+    "initialBalance": "Saldo inicial",
+    "isActive": "Conta ativa"
+  },
+  "accountType": {
+    "checking": "Conta corrente",
+    "savings": "Poupança",
+    "investment": "Investimento",
+    "cash": "Caixa",
+    "petty_cash": "Caixa pequeno",
+    "card": "Cartão",
+    "other": "Outro"
+  },
+  "modal": {
+    "createTitle": "Adicionar conta bancária",
+    "editTitle": "Editar conta bancária",
+    "close": "Fechar"
+  },
+  "footer": {
+    "account": "Conta:",
+    "enterInstitution": "Informe um nome de banco para continuar.",
+    "shortcuts": "Atalhos: Esc fecha • Ctrl/⌘+S guardada"
+  },
+  "actions": {
+    "ok": "OK",
+    "discard": "Descartar"
+  },
+  "confirmDiscard": {
+    "title": "Descartar alterações?",
+    "message": "Você tem alterações não guardadas. Deseja descartá-las?"
+  },
+  "confirm": {
+    "delete": "Eliminar conta \"{{name}}\"?",
+    "confirmLabel": "Eliminar",
+    "cancelLabel": "Cancelar"
+  },
+  "errors": {
+    "loadFailedTitle": "Falha ao carregar",
+    "fetchError": "Falha ao buscar contas bancárias.",
+    "saveErrorTitle": "Falha ao guardar",
+    "saveError": "Falha ao guardar a conta bancária.",
+    "deleteError": "Falha ao eliminar a conta bancária.",
+    "detailError": "Falha ao carregar detalhes.",
+    "confirmFailed": "Falha ao confirmar a ação.",
+    "validationTitle": "Informações faltando",
+    "validationInstitution": "O nome do banco / instituição é obrigatório.",
+    "validationAccountType": "Selecione um tipo de conta válido."
+  },
+  "toast": {
+    "saveOk": "Conta bancária guardada.",
+    "deleteOk": "Conta bancária eliminada."
+  },
+  "preview": {
+    "fields": {
+      "institution": "Banco / instituição",
+      "account_type": "Tipo de conta",
+      "branch": "Agência",
+      "account_number": "Número da conta",
+      "iban": "IBAN",
+      "currency": "Moeda",
+      "initial_balance": "Saldo inicial",
+      "current_balance": "Saldo atual",
+      "consolidated_balance": "Saldo consolidado",
+      "is_active": "Status"
+    },
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "roles": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "member": "Membro"
+    }
+  }
+}

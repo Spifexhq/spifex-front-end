@@ -28,7 +28,7 @@ export interface SignUpRequest {
   password: string;
   timezone: string;
   country: string;
-  language?: "en" | "pt" | "fr" | "de";
+  language?: "en" | "pt" | "pt-BR" | "pt-PT" | "fr" | "de";
   currency: string;
 
   browser_language?: string;

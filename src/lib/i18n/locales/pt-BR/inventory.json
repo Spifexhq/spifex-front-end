@@ -1,0 +1,348 @@
+{
+  "section": {
+    "title": "Inventário",
+    "navigation": "Navegação do inventário",
+    "settings": "Configurações",
+    "back": "Voltar ao espaço de trabalho",
+    "expand": "Expandir barra lateral",
+    "collapse": "Recolher barra lateral",
+    "close": "Fechar",
+    "groups": {
+      "workspace": "área de trabalho",
+      "operations": "Operações"
+    }
+  },
+  "nav": {
+    "overview": "Visão geral",
+    "items": "Artigos",
+    "stock": "Stock",
+    "locations": "Localizações"
+  },
+  "common": {
+    "search": "Pesquisar",
+    "status": "Estado",
+    "location": "Localização",
+    "item": "Artigo",
+    "quantity": "Quantidade",
+    "reference": "Referência",
+    "reason": "Motivo",
+    "date": "Data",
+    "notes": "Notas",
+    "code": "Código",
+    "name": "Nome",
+    "description": "Descrição",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "default": "Predefinido",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "saving": "A salvar...",
+    "apply": "Aplicar",
+    "clear": "Limpar",
+    "retry": "Tentar novamente",
+    "add": "Adicionar",
+    "loading": "Carregando...",
+    "empty": "Nenhum registro encontrado.",
+    "all": "Todos",
+    "none": "Nenhum"
+  },
+  "status": {
+    "ok": "Em stock",
+    "low": "Stock baixo",
+    "out": "Sem stock",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "default": "Predefinido"
+  },
+  "movementType": {
+    "opening": "Saldo inicial",
+    "receipt": "Entrada",
+    "issue": "Saída",
+    "adjustment": "Ajuste",
+    "transfer_in": "Transferência recebida",
+    "transfer_out": "Transferência enviada"
+  },
+  "overview": {
+    "title": "Visão geral do inventário",
+    "metrics": {
+      "items": "Artigos",
+      "active": "Artigos ativos",
+      "units": "Unidades em stock",
+      "lowStock": "Requer atenção",
+      "value": "Valor do stock",
+      "locations": "Localizações",
+      "movements": "Movimentos (30d)"
+    },
+    "lowStockTitle": "Stock baixo e sem stock",
+    "lowStockDescription": "Artigos no ponto de encomenda ou abaixo dele.",
+    "recentMovementsTitle": "Movimentos recentes",
+    "recentMovementsDescription": "As últimas entradas do livro de stock.",
+    "byLocationTitle": "Stock por localização",
+    "byLocationDescription": "Unidades e artigos controlados por localização.",
+    "itemsLabel": "{{count}} artigos",
+    "viewStock": "Ver stock",
+    "emptyLowStock": "Nada requer atenção.",
+    "emptyMovements": "Ainda não existem movimentos.",
+    "emptyLocations": "Ainda não existem localizações."
+  },
+  "items": {
+    "add": "Adicionar artigo",
+    "empty": "Nenhum artigo encontrado.",
+    "columns": {
+      "item": "Artigo",
+      "sku": "SKU",
+      "description": "Descrição",
+      "uom": "Unidade",
+      "quantity": "Em stock",
+      "reorderPoint": "Ponto de encomenda",
+      "unitCost": "Custo unitário",
+      "status": "Estado"
+    },
+    "filters": {
+      "status": "Estado",
+      "stock": "Stock",
+      "uom": "Unidade"
+    },
+    "panel": {
+      "createTitle": "Adicionar artigo",
+      "editTitle": "Editar artigo",
+      "subtitle": "Dados principais, limite e custo de referência.",
+      "openingQuantity": "Quantidade inicial",
+      "openingQuantityHint": "Registada na localização predefinida como movimento inicial.",
+      "reorderPointHint": "Avisa quando o stock estiver no limite ou abaixo. Zero desativa o aviso.",
+      "unitCostHint": "Custo de referência por unidade na moeda do espaço de trabalho.",
+      "stockReadOnly": "O stock é alterado através de entradas, saídas, ajustes e transferências.",
+      "priceHistoryHint": "Alterar o preço regista um novo preço efetivo. Use o histórico para corrigir um preço anterior."
+    },
+    "preview": {
+      "stockTitle": "Stock por localização",
+      "movementTitle": "Movimentos recentes",
+      "emptyStock": "Sem stock em nenhuma localização.",
+      "emptyMovements": "Sem movimentos para este artigo."
+    },
+    "toast": {
+      "created": "Artigo criado.",
+      "updated": "Artigo atualizado.",
+      "deleted": "Artigo excluído."
+    },
+    "errors": {
+      "load": "Não foi possível carregar os artigos.",
+      "save": "Não foi possível salvar o artigo.",
+      "delete": "Não foi possível excluir o artigo.",
+      "validation": "SKU e nome são obrigatórios.",
+      "quantity": "A quantidade inicial deve ser um número inteiro igual ou superior a zero.",
+      "concurrent": "Este artigo foi alterado enquanto o editava. Recarregue e tente novamente."
+    }
+  },
+  "stock": {
+    "tabs": {
+      "balances": "Saldos",
+      "movements": "Movimentos"
+    },
+    "addMovement": "Ajustar stock",
+    "transfer": "Transferir",
+    "emptyBalances": "Nenhum saldo de stock encontrado.",
+    "emptyMovements": "Nenhum movimento de stock encontrado.",
+    "balanceColumns": {
+      "item": "Artigo",
+      "location": "Localização",
+      "quantity": "Em stock",
+      "reorderPoint": "Ponto de encomenda",
+      "status": "Estado"
+    },
+    "movementColumns": {
+      "date": "Data",
+      "item": "Artigo",
+      "type": "Tipo",
+      "location": "Localização",
+      "quantity": "Alteração",
+      "reference": "Referência",
+      "reason": "Motivo",
+      "user": "Usuário"
+    },
+    "filters": {
+      "status": "Estado do stock",
+      "location": "Localização",
+      "type": "Tipo de movimento",
+      "from": "Data inicial",
+      "to": "Data final",
+      "item": "Artigo"
+    },
+    "adjust": {
+      "title": "Ajustar stock",
+      "subtitle": "Registe uma entrada, saída ou contagem exata.",
+      "mode": "Movimento",
+      "receipt": "Entrada",
+      "issue": "Saída",
+      "adjustment": "Definir quantidade",
+      "item": "Artigo",
+      "location": "Localização",
+      "quantity": "Quantidade",
+      "targetQuantity": "Nova quantidade",
+      "currentQuantity": "Atual na localização: {{quantity}}",
+      "reference": "Referência",
+      "reason": "Motivo",
+      "reasonPlaceholder": "ex.: Contagem cíclica, entrega do fornecedor",
+      "date": "Data",
+      "submitReceipt": "Registar entrada",
+      "submitIssue": "Registar saída",
+      "submitAdjustment": "Definir quantidade"
+    },
+    "transferPanel": {
+      "title": "Transferir stock",
+      "subtitle": "Mova quantidade entre localizações sem alterar o total do artigo.",
+      "item": "Artigo",
+      "from": "Localização de origem",
+      "to": "Localização de destino",
+      "quantity": "Quantidade",
+      "reference": "Referência",
+      "reason": "Motivo",
+      "submit": "Transferir stock"
+    },
+    "toast": {
+      "recorded": "Movimento de stock registado.",
+      "transferred": "Stock transferido."
+    },
+    "errors": {
+      "load": "Não foi possível carregar o stock.",
+      "save": "Não foi possível registar o movimento de stock.",
+      "transfer": "Não foi possível transferir o stock.",
+      "quantity": "A quantidade deve ser superior a zero.",
+      "target": "A nova quantidade deve ser zero ou superior.",
+      "adjustment": "Escolha uma quantidade diferente para criar um ajuste.",
+      "sameLocation": "Escolha duas localizações diferentes."
+    },
+    "levelPreviewTitle": "Nível de stock",
+    "movementPreviewTitle": "Detalhes do movimento",
+    "stockValue": "Valor do stock",
+    "locationMovements": "Movimentos recentes nesta localização"
+  },
+  "locations": {
+    "add": "Adicionar localização",
+    "empty": "Nenhuma localização encontrada.",
+    "columns": {
+      "code": "Código",
+      "name": "Nome",
+      "description": "Descrição",
+      "stock": "Em stock",
+      "default": "Predefinida",
+      "status": "Estado"
+    },
+    "panel": {
+      "createTitle": "Adicionar localização",
+      "editTitle": "Editar localização",
+      "subtitle": "Armazéns, lojas e depósitos.",
+      "defaultHint": "O novo stock é registado aqui, salvo se outra localização for escolhida.",
+      "activeHint": "As localizações inativas mantêm o histórico mas não são oferecidas para novos movimentos."
+    },
+    "deleteTitle": "Excluir a localização \"{{name}}\"?",
+    "toast": {
+      "created": "Localização criada.",
+      "updated": "Localização atualizada.",
+      "deleted": "Localização excluída."
+    },
+    "errors": {
+      "load": "Não foi possível carregar as localizações.",
+      "save": "Não foi possível salvar a localização.",
+      "delete": "Não foi possível excluir a localização.",
+      "defaultDelete": "A localização predefinida não pode ser excluída.",
+      "stockDelete": "Mova ou ajuste o stock antes de excluir esta localização.",
+      "concurrent": "Esta localização foi alterada enquanto a editava. Recarregue e tente novamente.",
+      "validation": "Código e nome são obrigatórios."
+    },
+    "previewTitle": "Detalhes da localização",
+    "stockTitle": "Stock nesta localização",
+    "filters": {
+      "default": "Predefinida",
+      "custom": "Não predefinida"
+    }
+  },
+  "panel": {
+    "close": "Fechar",
+    "discard": "Descartar",
+    "discardTitle": "Descartar alterações?",
+    "discardMessage": "Tem alterações por salvar. Pretende descartá-las?",
+    "ok": "OK",
+    "shortcuts": "Atalhos: Esc fechar · Ctrl/⌘+S salvar"
+  },
+  "empty": "Nenhum registro encontrado.",
+  "units": {
+    "none": "Sem unidade",
+    "pcs": "Peças",
+    "unit": "Unidade",
+    "pair": "Par",
+    "set": "Conjunto",
+    "dozen": "Dúzia",
+    "pack": "Pacote",
+    "box": "Caixa",
+    "case": "Caixa de embarque",
+    "carton": "Cartão",
+    "pallet": "Palete",
+    "bundle": "Fardo",
+    "roll": "Rolo",
+    "sheet": "Folha",
+    "bag": "Saco",
+    "bottle": "Garrafa",
+    "can": "Lata",
+    "kit": "Kit",
+    "mg": "Miligrama",
+    "g": "Grama",
+    "kg": "Quilograma",
+    "t": "Tonelada",
+    "oz": "Onça",
+    "lb": "Libra",
+    "ml": "Mililitro",
+    "cl": "Centilitro",
+    "dl": "Decilitro",
+    "l": "Litro",
+    "m3": "Metro cúbico",
+    "gal": "Galão",
+    "fl_oz": "Onça líquida",
+    "mm": "Milímetro",
+    "cm": "Centímetro",
+    "m": "Metro",
+    "km": "Quilómetro",
+    "in": "Polegada",
+    "ft": "Pé",
+    "yd": "Jarda",
+    "cm2": "Centímetro quadrado",
+    "m2": "Metro quadrado",
+    "ft2": "Pé quadrado",
+    "min": "Minuto",
+    "h": "Hora",
+    "day": "Dia",
+    "week": "Semana",
+    "month": "Mês",
+    "year": "Ano",
+    "kwh": "Quilowatt-hora",
+    "mwh": "Megawatt-hora",
+    "other": "Outra unidade"
+  },
+  "prices": {
+    "historyTitle": "Histórico de preços",
+    "manage": "Gerenciar",
+    "effectiveAt": "Data efetiva",
+    "unitCost": "Custo unitário",
+    "change": "Variação",
+    "empty": "Ainda não existe histórico de preços.",
+    "current": "Preço atual",
+    "perUnit": "Por {{unit}}",
+    "currentTag": "Atual",
+    "correct": "Corrigir",
+    "add": "Adicionar preço",
+    "addTitle": "Adicionar alteração de preço",
+    "correctTitle": "Corrigir preço",
+    "reason": "Motivo",
+    "reasonPlaceholder": "ex.: Aumento do fornecedor, correção",
+    "invalidPrice": "Introduza um preço válido.",
+    "added": "Alteração de preço registada.",
+    "corrected": "Preço corrigido.",
+    "concurrent": "Este preço foi alterado enquanto o editava. Recarregue e tente novamente.",
+    "saveError": "Não foi possível salvar o preço.",
+    "loadError": "Não foi possível carregar o histórico de preços.",
+    "currentHint": "Preço atual: {{price}}. Salvar uma alteração acrescenta um novo preço efetivo.",
+    "back": "Voltar"
+  }
+}

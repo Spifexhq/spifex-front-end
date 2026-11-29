@@ -7,7 +7,8 @@ import { Select } from "src/shared/ui/Select";
 type AppLang = (typeof LANGS)[number];
 
 const LABELS: Record<AppLang, string> = {
-  pt: "Português",
+  "pt-BR": "Português (Brasil)",
+  "pt-PT": "Português (Portugal)",
   en: "English",
   fr: "Français",
   de: "Deutsch",
@@ -17,14 +18,14 @@ const COOKIE_NAME = "lang";
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 const I18NEXT_STORAGE_KEY = "i18nextLng";
 
-function baseOf(lang?: string) {
-  if (!lang) return "";
-  const idx = lang.indexOf("-");
-  return (idx > 0 ? lang.slice(0, idx) : lang).toLowerCase();
+function normalizeAppLang(value?: string | null): AppLang | null {
+  const lower = (value || "").trim().toLowerCase();
+  if (!lower) return null;
+  // Legacy generic Portuguese resolves to Brazilian Portuguese.
+  if (lower === "pt" || lower === "pt-br") return "pt-BR";
+  if (lower === "pt-pt") return "pt-PT";
+  return LANGS.find(lang => lang.toLowerCase() === lower) ?? null;
 }
-
-const isAppLang = (x: string): x is AppLang =>
-  (LANGS as readonly string[]).includes(x);
 
 /* ----------------------- Cookie helpers ----------------------- */
 
@@ -35,8 +36,7 @@ function getLanguageFromCookie(): AppLang | null {
 
   if (!langCookie) return null;
 
-  const value = langCookie.split("=")[1];
-  return isAppLang(value) ? value : null;
+  return normalizeAppLang(langCookie.split("=")[1]);
 }
 
 function setLanguageCookie(lang: AppLang): void {
@@ -49,8 +49,8 @@ function setLanguageCookie(lang: AppLang): void {
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
-  const currentBase = baseOf(i18n.resolvedLanguage || i18n.language);
-  const current: AppLang = isAppLang(currentBase) ? currentBase : "en";
+  const current: AppLang =
+    normalizeAppLang(i18n.resolvedLanguage || i18n.language) ?? "en";
 
   const items = useMemo<AppLang[]>(() => [...LANGS], []);
 
@@ -60,9 +60,7 @@ export default function LanguageSwitcher() {
 
     const cookieLang = getLanguageFromCookie();
     const stored = window.localStorage.getItem(I18NEXT_STORAGE_KEY);
-
-    const storedBase = stored ? baseOf(stored) : null;
-    const storedLang = storedBase && isAppLang(storedBase) ? storedBase : null;
+    const storedLang = normalizeAppLang(stored);
 
     const effective = cookieLang ?? storedLang;
 

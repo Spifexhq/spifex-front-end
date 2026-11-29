@@ -1,0 +1,59 @@
+{
+  "title": "Moeda da Organização",
+  "permissionRequired": "Você não tem permissão para alterar o modo de moeda.",
+  "currencyLocked": "A moeda base está bloqueada porque existem lançamentos contabilísticos publicados.",
+  "header": {
+    "settings": "Definições",
+    "title": "Moeda padrão da organização"
+  },
+  "section": {
+    "currency": "Moeda",
+    "mode": "Modo de moeda"
+  },
+  "field": {
+    "current": "Moeda atual",
+    "currency": "Nova moeda",
+    "password": "Palavra-passe atual",
+    "mode": "Multimoeda"
+  },
+  "mode": {
+    "single": "Moeda única",
+    "multi": "Multimoeda",
+    "singleHint": "Todas as contas e registos usam a moeda do workspace.",
+    "multiHint": "As contas podem usar outras moedas; os relatórios continuam na moeda do workspace.",
+    "alreadySingle": "O workspace já usa uma moeda única.",
+    "blocked": "Desativação bloqueada por registos existentes: {{blockers}}.",
+    "rebaseHint": "Os saldos, movimentos, orçamentos e metas existentes serão convertidos para a nova moeda com a taxa de referência de hoje. Esta operação não é revertida automaticamente."
+  },
+  "blockers": {
+    "foreign_accounts": "contas em outra moeda"
+  },
+  "btn": {
+    "change": "Alterar moeda",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "enableMulti": "Ativar multimoeda",
+    "disableMulti": "Desativar multimoeda"
+  },
+  "btnLabel": {
+    "currency": "Selecionar moeda"
+  },
+  "modal": {
+    "title": "Alterar moeda da organização",
+    "close": "Fechar",
+    "enableModeTitle": "Ativar multimoeda",
+    "disableModeTitle": "Desativar multimoeda",
+    "enableModeBody": "Você poderá criar contas em outras moedas. Valores e histórico existentes permanecem inalterados.",
+    "disableModeBody": "Só é possível voltar para moeda única quando nenhum registo usar outra moeda."
+  },
+  "toast": {
+    "success": "Moeda atualizada com sucesso.",
+    "updateError": "Não foi possível atualizar a moeda.",
+    "noSelection": "Selecione uma moeda para continuar.",
+    "missingPassword": "Informe sua palavra-passe atual para alterar a moeda.",
+    "invalidPassword": "Palavra-passe incorreta.",
+    "modeEnabled": "Multimoeda ativada.",
+    "modeDisabled": "Multimoeda desativada.",
+    "modeError": "Não foi possível atualizar o modo de moeda."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sidebar": {
+    "aria": {
+      "nav": "Barra lateral de ações rápidas do fluxo de caixa",
+      "toggleOpen": "Expandir menu",
+      "toggleClose": "Recolher menu",
+      "close": "Fechar navegação"
+    },
+    "items": {
+      "credit": "Recebimentos",
+      "debit": "Pagamentos",
+      "transfer": "Transferências",
+      "importStatement": "Importar extrato"
+    },
+    "title": "Espaço de trabalho",
+    "settings": "Definições",
+    "sections": {
+      "actions": "Ações rápidas",
+      "overview": "Visão geral"
+    }
+  }
+}

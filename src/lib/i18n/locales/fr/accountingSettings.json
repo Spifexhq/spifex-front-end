@@ -1111,7 +1111,9 @@
       "en": "Anglais",
       "pt": "Portugais",
       "fr": "Français",
-      "de": "Allemand"
+      "de": "Allemand",
+      "pt-BR": "Portugais (Brésil)",
+      "pt-PT": "Portugais (Portugal)"
     },
     "questionsTitle": "Quelques questions",
     "questionsBody": "Choisissez les réponses les plus proches. Tout peut être ajusté après la création.",

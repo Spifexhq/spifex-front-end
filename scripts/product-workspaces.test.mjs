@@ -47,7 +47,7 @@ test("paid plan checkout is scoped to the verified destination workspace",async(
 });
 test("Personal copy has the same translated keys in every supported language",()=>{
   const read=lang=>JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${lang}/personal.json`,"utf8"));
-  const en=read("en");for(const lang of ["pt","fr","de"]){const other=read(lang);assert.deepEqual(Object.keys(other).sort(),Object.keys(en).sort());for(const value of Object.values(other))assert.ok(value.trim());}
+  const en=read("en");for(const lang of ["pt-BR","pt-PT","fr","de"]){const other=read(lang);assert.deepEqual(Object.keys(other).sort(),Object.keys(en).sort());for(const value of Object.values(other))assert.ok(value.trim());}
 });
 
 

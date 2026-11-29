@@ -23,7 +23,7 @@ import { clearAiSetupScratch, readAiSetupScratch, writeAiSetupScratch } from "./
 type Answer = string | string[] | boolean;
 type Answers = Record<string, Answer>;
 
-const languages: AiSetupLanguage[] = ["en", "pt", "fr", "de"];
+const languages: AiSetupLanguage[] = ["en", "pt-BR", "pt-PT", "fr", "de"];
 const levels: AiSetupLevel[] = ["none", "basic", "average", "accountant"];
 
 function isEmpty(value: Answer | undefined) {

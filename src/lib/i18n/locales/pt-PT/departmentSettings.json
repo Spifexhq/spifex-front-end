@@ -1,0 +1,100 @@
+{
+  "title": "Departamentos",
+  "card": {
+    "settings": "Definições",
+    "departments": "Departamentos"
+  },
+  "list": {
+    "title": "Lista de departamentos"
+  },
+  "buttons": {
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar por nome ou código…",
+    "runSearchAria": "Executar busca",
+    "add": "Adicionar departamento",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "tryAgain": "Tentar novamente",
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "tags": {
+    "code": "Código",
+    "inactive": "Inativo",
+    "noName": "(sem nome)"
+  },
+  "filters": {
+    "codeLabel": "Código",
+    "nameLabel": "Nome",
+    "statusLabel": "Status",
+    "byCodeTitle": "Filtrar por código",
+    "byNameTitle": "Filtrar por nome",
+    "byStatusTitle": "Filtrar por status",
+    "codePlaceholder": "Digite um código…",
+    "namePlaceholder": "Digite um nome…",
+    "apply": "Aplicar",
+    "clear": "Limpar",
+    "clearAll": "Limpar filtros",
+    "status": {
+      "all": "Todos",
+      "active": "Ativo",
+      "inactive": "Inativo"
+    }
+  },
+  "modal": {
+    "createTitle": "Adicionar departamento",
+    "editTitle": "Editar departamento",
+    "close": "Fechar",
+    "fields": {
+      "name": "Nome",
+      "code": "Código",
+      "is_active": "Departamento ativo"
+    }
+  },
+  "footer": {
+    "department": "Departamento:",
+    "enterName": "Informe um nome de departamento para continuar.",
+    "shortcuts": "Atalhos: Esc fechar • Ctrl/⌘+S guardar"
+  },
+  "actions": {
+    "ok": "OK",
+    "discard": "Descartar"
+  },
+  "confirmDiscard": {
+    "title": "Descartar alterações?",
+    "message": "Você tem alterações não guardadas. Deseja descartá-las?"
+  },
+  "confirm": {
+    "deleteTitle": "Eliminar “{{name}}”?"
+  },
+  "errors": {
+    "fetchError": "Falha ao carregar.",
+    "saveFailed": "Falha ao guardar o departamento.",
+    "deleteFailed": "Falha ao eliminar o departamento.",
+    "confirmFailed": "Falha ao confirmar a ação.",
+    "validationTitle": "Informação ausente",
+    "validationName": "O nome do departamento é obrigatório.",
+    "concurrentChange": "Este registo foi alterado enquanto o editava. O rascunho foi mantido. Copie as suas alterações e feche e reabra o editor para rever a versão mais recente antes de guardar."
+  },
+  "toast": {
+    "saveOk": "Departamento guardado.",
+    "deleteOk": "Departamento eliminado."
+  },
+  "alerts": {
+    "noData": "Nenhum departamento encontrado nesta página."
+  },
+  "preview": {
+    "fields": {
+      "name": "Nome",
+      "code": "Código",
+      "is_active": "Departamento ativo"
+    },
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "roles": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "member": "Membro"
+    }
+  }
+}

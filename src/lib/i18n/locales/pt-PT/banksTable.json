@@ -1,0 +1,20 @@
+{
+  "aria": {
+    "section": "Bancos e saldos",
+    "loading": "A carregar bancos",
+    "row": "{{bank}} — Agência {{branch}} • Conta {{account}} — Saldo {{balance}}"
+  },
+  "labels": {
+    "banks": "Bancos",
+    "count": "({{count}})",
+    "total": "Total:",
+    "branchAccount": "Agência {{branch}} • Conta {{account}}"
+  },
+  "empty": "Nenhum banco disponível",
+  "details": "Ver contas",
+  "balanceScope": "Saldo atual · contas selecionadas",
+  "manage": "Gerir bancos",
+  "loadError": "Não foi possível carregar os saldos bancários.",
+  "allAccountsScope": "Saldo atual · todas as contas ativas",
+  "mixedCurrencies": "Várias moedas"
+}

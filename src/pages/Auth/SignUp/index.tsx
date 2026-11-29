@@ -42,14 +42,15 @@ type Snack =
   | null;
 
 type Step = 1 | 2 | 3 | 4;
-type AppLanguage = "en" | "pt" | "fr" | "de";
+type AppLanguage = "en" | "pt" | "pt-BR" | "pt-PT" | "fr" | "de";
 type AppCurrency = string;
 
 type LanguageOption = { value: AppLanguage; label: string };
 
 const LANGUAGE_OPTIONS: LanguageOption[] = [
   { value: "en", label: "English" },
-  { value: "pt", label: "Português" },
+  { value: "pt-BR", label: "Português (Brasil)" },
+  { value: "pt-PT", label: "Português (Portugal)" },
   { value: "fr", label: "Français" },
   { value: "de", label: "Deutsch" },
 ];
@@ -157,9 +158,13 @@ const SignUp = () => {
   };
 
   const normalizeLanguage = (rawLanguage: string): AppLanguage => {
-    const raw = (rawLanguage || "en").split("-")[0];
-    const allowed: AppLanguage[] = ["en", "pt", "fr", "de"];
-    return allowed.includes(raw as AppLanguage) ? (raw as AppLanguage) : "en";
+    const raw = (rawLanguage || "en").trim().toLowerCase();
+    if (raw === "pt" || raw === "pt-br") return "pt-BR";
+    if (raw === "pt-pt") return "pt-PT";
+    const allowed: AppLanguage[] = ["en", "pt-BR", "pt-PT", "fr", "de"];
+    return allowed.includes(raw as AppLanguage)
+      ? (raw as AppLanguage)
+      : (["en", "fr", "de"].includes(raw) ? (raw as AppLanguage) : "en");
   };
 
   const showSnack = (

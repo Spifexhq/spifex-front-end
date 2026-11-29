@@ -1,0 +1,16 @@
+{
+  "documentTitle": "Status - 404",
+  "heading": "Esta página não existe",
+  "subtitle": "Esta página perdeu-se pelo caminho. Verifique o endereço ou volte a um lugar conhecido.",
+  "actions": {
+    "overview": "Ir para a visão geral",
+    "retry": "Tentar novamente"
+  },
+  "badge": "404 · Fora do mapa",
+  "footer": "Uma pequena pausa. Um caminho mais claro.",
+  "socialLabel": "Spifex nas redes sociais",
+  "animation": {
+    "pause": "Pausar animação",
+    "resume": "Reproduzir animação"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "title": "Extratos Bancários",
+  "header": {
+    "settings": "Finanças",
+    "title": "Extratos bancários"
+  },
+  "btn": {
+    "upload": "Carregar arquivos",
+    "send": "Enviar",
+    "remove": "Remover",
+    "sendAll": "Enviar todos",
+    "clearQueue": "Limpar fila",
+    "applyFilters": "Aplicar",
+    "clearFilters": "Limpar"
+  },
+  "dnd": {
+    "text": "Arraste e largue arquivos PDF, PNG ou JPEG aqui, ou",
+    "click": "clique para selecionar",
+    "hint": "Dica: use Ctrl/⌘ + U para abrir o seletor."
+  },
+  "queue": {
+    "title": "Fila de upload ({{count}})"
+  },
+  "filters": {
+    "searchLabel": "Pesquisar por nome do arquivo",
+    "placeholder": "ex.: itau_outubro.pdf",
+    "status": "Estado",
+    "bank": "Conta",
+    "statusPick": "Selecionar estado",
+    "bankPick": "Filtrar por conta"
+  },
+  "statuses": {
+    "uploaded": "Carregado",
+    "processing": "A processar",
+    "ready": "Pronto",
+    "failed": "Falhou"
+  },
+  "list": {
+    "title": "Extratos carregados ({{count}})",
+    "empty": "Nenhum extrato encontrado."
+  },
+  "row": {
+    "accountOptional": "Conta (opcional)",
+    "accountButton": "Associar a uma conta"
+  },
+  "actions": {
+    "download": "Baixar",
+    "downloadJson": "JSON",
+    "analyze": "Analisar",
+    "delete": "Excluir"
+  },
+  "confirm": {
+    "deleteText": "Excluir este extrato? Esta ação não pode ser anulada.",
+    "confirmLabel": "Excluir",
+    "cancelLabel": "Cancelar"
+  },
+  "toast": {
+    "banksFetchError": "Falha ao carregar contas bancárias.",
+    "listFetchError": "Falha ao obter extratos.",
+    "nonPdfIgnored": "Arquivo ignorado (formato não suportado): {{name}}",
+    "uploadFail": "Falha ao carregar o extrato.",
+    "analysisStarted": "Análise iniciada. O estado será atualizado em breve.",
+    "analysisFail": "Não foi possível iniciar a análise.",
+    "deleteFail": "Falha ao excluir o extrato.",
+    "downloadJsonFail": "Falha ao baixar o JSON.",
+    "uploadOk": "Upload concluído.",
+    "deleteOk": "Extrato excluído com sucesso.",
+    "pdfTooLargeFriendly": "PDF demasiado grande ({{size}}). O máximo permitido é {{max}}.",
+    "imageTooLargeFriendly": "Imagem demasiado grande ({{size}}). O máximo permitido é {{max}}.",
+    "pdfTooManyPagesFriendly": "O PDF tem demasiadas páginas. O máximo permitido é {{max}} páginas.",
+    "networkError": "Erro de rede. Verifique a sua ligação e tente novamente.",
+    "permissionDenied": "Não tem permissões para executar esta ação.",
+    "notFound": "Recurso não encontrado.",
+    "payloadTooLarge": "Upload demasiado grande. Reduza o tamanho do arquivo e tente novamente.",
+    "rateLimited": "Demasiados pedidos. Aguarde um momento e tente novamente.",
+    "serverError": "Erro do servidor. Tente novamente mais tarde."
+  },
+  "aria": {
+    "uploadTrigger": "Selecionar arquivos (⌘/Ctrl+U)",
+    "progress": "Progresso do upload"
+  },
+  "meta": {
+    "chip": {
+      "uploaded": "carregado",
+      "processing": "a processar",
+      "ready": "pronto",
+      "failed": "falhou"
+    }
+  },
+  "paywall": {
+    "badge": "Com IA",
+    "title": "Subscrição necessária",
+    "body": "Esta página usa IA para extrair e estruturar os seus extratos bancários. Subscreva para desbloquear uploads, análise e exportação JSON.",
+    "cta": "Subscrever",
+    "back": "Voltar",
+    "note": "Já tem subscrição? Atualize a página ou inicie sessão novamente."
+  },
+  "workspace": {
+    "title": "Importações bancárias",
+    "newImport": "Nova importação",
+    "descriptionText": "Transforme extratos bancários em lançamentos de fluxo de caixa revistos, com um histórico claro de cada importação.",
+    "history": "Histórico de importações",
+    "uploadTitle": "Comece com um extrato bancário",
+    "uploadDescription": "Escolha a conta de origem e envie um extrato. Reveja cada transação antes de criar lançamentos.",
+    "bank": "Conta bancária",
+    "noBanks": "Não há contas bancárias ativas disponíveis. Adicione uma conta nas Configurações ou peça acesso a um administrador.",
+    "bankError": "Não foi possível carregar as contas bancárias.",
+    "fileError": "Escolha PDF, CSV, OFX ou XML até 20 MB, ou PNG, JPEG ou WebP até 10 MB.",
+    "drop": "Arraste o extrato para aqui ou escolha um arquivo",
+    "replace": "Escolher outro arquivo",
+    "formats": "PDF, CSV, OFX, XML · 20 MB / PNG, JPEG, WebP · 10 MB",
+    "uploading": "A enviar · {{progress}}%",
+    "read": "Ler extrato",
+    "retry": "Tentar novamente",
+    "error": "Não foi possível concluir a importação. A revisão salva foi preservada.",
+    "structuredTitle": "Prefira arquivos estruturados",
+    "structuredText": "CSV e OFX são lidos sem IA. Quando estes formatos não estão disponíveis, prefira PDFs nítidos.",
+    "reviewTitle": "Rever transações",
+    "reviewText": "As sugestões ajudam a classificar transações. Decide o que se torna um lançamento. Importar não liquida lançamentos nem cria prestações futuras.",
+    "search": "Pesquisar nome do arquivo ou banco",
+    "searchHint": "Prima Enter para pesquisar.",
+    "empty": "Ainda não há importações. Envie um extrato bancário para começar.",
+    "open": "Abrir",
+    "file": "Nome do arquivo",
+    "status": "Estado",
+    "uploaded": "Enviado",
+    "download": "Baixar original",
+    "notSet": "Não indicado",
+    "loading": "Carregando importação…",
+    "progress": "Progresso da importação",
+    "readingHelp": "A ler o extrato. Documentos digitalizados podem demorar alguns minutos.",
+    "matchingHelp": "A procurar correspondências no histórico confirmado e a preparar sugestões.",
+    "resumeHelp": "Pode sair e regressar pelo histórico de importações. O processamento e as escolhas salvas são preservados.",
+    "transaction": "Detalhes da transação",
+    "description": "Descrição",
+    "date": "Data",
+    "amount": "Montante",
+    "direction": "Direção",
+    "received": "Dinheiro recebido",
+    "paid": "Dinheiro pago",
+    "category": "Categoria",
+    "entity": "Entidade",
+    "document": "Tipo de documento",
+    "project": "Projeto",
+    "observation": "Observação",
+    "notes": "Notas internas",
+    "additional": "Detalhes adicionais",
+    "departments": "Distribuição por departamentos",
+    "items": "Artigos de inventário",
+    "percent": "Percentagem",
+    "quantity": "Quantidade",
+    "remove": "Remover",
+    "family": "Aplicar classificação às prestações correspondentes",
+    "familyHelp": "Copia a categoria, entidade e outros detalhes de classificação para as prestações correspondentes deste extrato. Datas e montantes permanecem individuais. Não gera prestações futuras.",
+    "required": "Indique descrição, data, montante positivo, direção e categoria. Use no máximo duas casas decimais.",
+    "duplicateWarning": "Existe uma transação semelhante no histórico ou neste extrato. Verifique a origem antes de a incluir.",
+    "aiSuggestion": "Sugestão de IA · verifique antes de aplicar",
+    "historySuggestion": "Sugestão baseada no histórico de transações",
+    "useSuggestion": "Usar sugestão",
+    "discard": "Descartar alterações não salvas desta transação?",
+    "discardAction": "Descartar alterações",
+    "cancel": "Cancelar",
+    "save": "Salvar revisão",
+    "exclude": "Excluir",
+    "confirmExclude": "Excluir {{count}} transações selecionadas desta importação? Não serão criadas transações.",
+    "completed": "Importação concluída",
+    "completedHelp": "O documento original é preservado no histórico. Os lançamentos criados estão disponíveis no Fluxo de caixa.",
+    "reviewHelp": "Verifique datas, montantes e categorias. Reveja ou exclua todas as transações pendentes antes de criar lançamentos. As sugestões nunca são registadas automaticamente.",
+    "create": "Criar {{count}} lançamentos",
+    "accepted": "{{count}} correspondências confirmadas aceites.",
+    "acceptConfirmed": "Aceitar padrões confirmados",
+    "searchTransactions": "Pesquisar transações",
+    "clear": "Limpar",
+    "review": "Rever",
+    "noTransactions": "Nenhuma transação corresponde a esta vista.",
+    "duplicate": "Possível duplicado",
+    "chooseCategory": "Escolher uma categoria",
+    "selected": "{{count}} selecionadas",
+    "apply": "Aplicar categoria",
+    "savedHelp": "A revisão é salva ao confirmar uma transação. As ações em lote afetam apenas as linhas selecionadas. Os possíveis duplicados são mantidos para sua decisão.",
+    "confirm": "Criar {{count}} lançamentos de fluxo de caixa? Importa apenas as transações revistas, sem as liquidar nem gerar prestações futuras.",
+    "created": "{{count}} lançamentos criados.",
+    "noPermission": "Não tem permissão para criar ou preparar importações.",
+    "phases": {
+      "reading": "Ler extrato",
+      "matching": "Encontrar correspondências",
+      "review": "Rever e criar"
+    },
+    "counts": {
+      "total": "Transações",
+      "pending": "Por rever",
+      "ready": "Prontas a criar",
+      "excluded": "Excluídas"
+    },
+    "states": {
+      "uploaded": "Enviado",
+      "processing": "Em processamento",
+      "ready": "Pronta",
+      "failed": "Falhou",
+      "pending": "Por rever",
+      "excluded": "Excluída",
+      "created": "Importada",
+      "error": "Requer atenção",
+      "committed": "Importada"
+    },
+    "suggestionsUnavailable": "As sugestões de IA estão temporariamente indisponíveis. As transações foram lidas com sucesso; pode revê-las e classificá-las manualmente.",
+    "processingDelay": "O processamento está a demorar mais do que o esperado. Tente novamente para retomar ou regresse mais tarde pelo histórico."
+  }
+}

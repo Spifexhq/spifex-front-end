@@ -74,7 +74,7 @@ test('the boolean switch exposes its label/state and sends the opposite value', 
   }
 });
 test('entry and transfer loading/recovery guidance is translated in every supported language', () => {
-  for (const locale of ['en', 'pt', 'fr', 'de']) for (const namespace of ['entriesModal', 'transferenceModal']) {
+  for (const locale of ['en', 'pt-BR', 'pt-PT', 'fr', 'de']) for (const namespace of ['entriesModal', 'transferenceModal']) {
     const dictionary = JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${locale}/${namespace}.json`, 'utf8'));
     for (const key of ['intro', 'loading', 'retry']) assert.ok(dictionary.guidance[key], `${locale}/${namespace}/${key}`);
   }

@@ -29,9 +29,11 @@ function baseLang(lang: string) {
 /** Currency-locale follows app language; fallback en-US */
 export function getCurrencyLocale(): string {
   const lang = getAppLanguage();
+  const lower = lang.toLowerCase();
   const b = baseLang(lang);
 
-  if (b === "pt") return "pt-BR";
+  if (lower === "pt-pt") return "pt-PT";
+  if (lower === "pt" || lower.startsWith("pt-br")) return "pt-BR";
   if (b === "en") return "en-US";
   if (b === "fr") return "fr-FR";
   if (b === "de") return "de-DE";

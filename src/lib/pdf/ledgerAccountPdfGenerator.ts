@@ -58,9 +58,11 @@ function t(key: string, opts?: Record<string, unknown>): string {
 
 function getLocale(): string {
   const lng = (i18next?.language || "en").trim();
-  if (lng === "pt") return "pt-BR";
-  if (lng === "de") return "de-DE";
-  if (lng === "fr") return "fr-FR";
+  const lower = lng.toLowerCase();
+  if (lower === "pt-pt") return "pt-PT";
+  if (lower === "pt" || lower.startsWith("pt-br")) return "pt-BR";
+  if (lower.startsWith("de")) return "de-DE";
+  if (lower.startsWith("fr")) return "fr-FR";
   return lng;
 }
 

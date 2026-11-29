@@ -6,7 +6,7 @@ const {outputText}=ts.transpileModule(fs.readFileSync('src/shared/layout/Navbar/
 const {getPageTitleKey,getPageBreadcrumbs,getSettingsDescriptionKey}=await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 const routes=['/b/home','/b/cashflow','/b/settled','/b/reports','/b/settings','/b/settings/personal','/b/settings/notifications','/b/settings/ledger-accounts','/b/settings/register/ledger-accounts','/b/accounting','/b/accounting/books','/b/accounting/setup/profile','/b/accounting/setup/review','/b/accounting/periods','/b/accounting/chart','/b/accounting/posting-policies','/b/settings/manage-currency','/b/settings/manage-formats','/b/onboarding'];
 test('page titles resolve to translations in every supported language',()=>{
- for(const language of ['en','pt','fr','de']) for(const route of routes){
+ for(const language of ['en','pt-BR','pt-PT','fr','de']) for(const route of routes){
   const [namespace,key]=getPageTitleKey(route).split(':');
   const data=JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/${namespace}.json`,'utf8'));
   assert.equal(typeof key.split('.').reduce((value,part)=>value?.[part],data),'string',`${language}: ${route}`);
@@ -24,7 +24,7 @@ test('accounting tabs retain their parent breadcrumb',()=>{
 });
 test('all settings routes have translated short descriptions',()=>{
  const paths=['personal','organization-settings','subscription-management','subscription','security','banks','departments','entities','inventory','projects','members','groups','categories','ledger-accounts','register/ledger-accounts','bank-statements','notifications','manage-currency','manage-formats','limits',...['overview','setup','periods','chart','books','bank-mappings','posting-policies','journals','reconciliation','correlation'].map(tab=>`accounting/${tab}`)];
- for(const language of ['en','pt','fr','de']){
+ for(const language of ['en','pt-BR','pt-PT','fr','de']){
   const data=JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/navbar.json`,'utf8'));
   for(const path of paths){
    const key=getSettingsDescriptionKey(`/settings/${path}`).split(':')[1].split('.')[1];

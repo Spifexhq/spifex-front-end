@@ -17,7 +17,9 @@ export function readAiSetupScratch(): AiSetupScratch | null {
     if (!parsed || typeof parsed !== "object" || !parsed.answers) return null;
     return {
       level: parsed.level === "none" || parsed.level === "average" || parsed.level === "accountant" ? parsed.level : "basic",
-      language: parsed.language === "pt" || parsed.language === "fr" || parsed.language === "de" ? parsed.language : "en",
+      language: parsed.language === "pt" || parsed.language === "pt-BR" || parsed.language === "pt-PT" || parsed.language === "fr" || parsed.language === "de"
+        ? (parsed.language === "pt" ? "pt-BR" : parsed.language)
+        : "en",
       answers: parsed.answers,
       step: typeof parsed.step === "number" ? Math.max(0, Math.min(3, parsed.step)) : 0,
     };

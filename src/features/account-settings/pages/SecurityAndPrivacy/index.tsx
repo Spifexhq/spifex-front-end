@@ -6,7 +6,7 @@ import { PreferenceSection as SectionCard, PreferenceRow as Row } from "@/shared
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { format } from "date-fns";
-import { ptBR, enUS, fr, de } from "date-fns/locale";
+import { ptBR, pt as ptPT, enUS, fr, de } from "date-fns/locale";
 import { useTranslation } from "react-i18next";
 
 import PageSkeleton, { PageSkeletonShell } from "@/shared/ui/Loaders/PageSkeleton";
@@ -86,8 +86,9 @@ const SecurityAndPrivacy: React.FC = () => {
   }, [i18n.language]);
 
   const dateLocale = useMemo(() => {
-    const base = (i18n.language || "en").split("-")[0];
-    switch (base) {
+    const lower = (i18n.language || "en").toLowerCase();
+    if (lower === "pt-pt") return ptPT;
+    switch (lower.split("-")[0]) {
       case "pt":
         return ptBR;
       case "fr":

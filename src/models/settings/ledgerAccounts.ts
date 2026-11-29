@@ -147,7 +147,7 @@ export interface LedgerProfile {
   auto_bootstrapped_at?: string | null;
 }
 
-export type LedgerGuideLanguage = "en" | "pt" | "fr" | "de";
+export type LedgerGuideLanguage = "en" | "pt" | "pt-BR" | "pt-PT" | "fr" | "de";
 export type LedgerGuideKnowledge = "none" | "basic" | "average" | "accountant";
 
 export interface LedgerGuideRequest {

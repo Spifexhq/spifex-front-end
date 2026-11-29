@@ -82,7 +82,7 @@ test('Finance loading waits for the initial table, balances and metrics, and rel
   assert.equal(isFinancePending(['banks', 'metrics'], { banks: false, metrics: false }), false);
 });
 test('recurrence selection, conflict and option diagnostics are translated', () => {
-  for (const language of ['en', 'pt', 'fr', 'de']) {
+  for (const language of ['en', 'pt-BR', 'pt-PT', 'fr', 'de']) {
     const d = JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/entriesModal.json`, 'utf8'));
     for (const key of ['explain', 'blocked', 'protection', 'conflict', 'selected', 'onlyThis']) assert.ok(d.series[key], `${language}: ${key}`);
     for (const key of ['documents', 'departments', 'forbidden', 'failed']) assert.ok(d.options[key], `${language}: ${key}`);

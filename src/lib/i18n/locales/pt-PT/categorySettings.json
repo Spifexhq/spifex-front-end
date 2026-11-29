@@ -1,0 +1,94 @@
+{
+  "common": {
+    "yes": "Sim",
+    "no": "Não",
+    "empty": "—",
+    "cancel": "Cancelar"
+  },
+  "header": {
+    "eyebrow": "Definições de cashflow",
+    "title": "Categorias",
+    "description": "Gerir as categorias operacionais que classificam os lançamentos de cashflow e funcionam como camada de ligação para as políticas contabilísticas."
+  },
+  "stats": {
+    "total": "Total",
+    "totalHelp": "Categorias disponíveis nesta organização.",
+    "active": "Ativas",
+    "activeHelp": "Categorias ativas para uso operacional.",
+    "credit": "Indicação de crédito",
+    "creditHelp": "Categorias orientadas para fluxos de entrada.",
+    "debit": "Indicação de débito",
+    "debitHelp": "Categorias orientadas para fluxos de saída."
+  },
+  "filters": {
+    "search": "Pesquisar",
+    "transactionHint": "Tipo sugerido",
+    "includeInactive": "Incluir inativas",
+    "any": "Qualquer",
+    "credit": "Crédito",
+    "debit": "Débito",
+    "searchPlaceholder": "Pesquisar por nome, código ou descrição…",
+    "parent": "Pai",
+    "noParent": "Nível superior"
+  },
+  "table": {
+    "code": "Código",
+    "name": "Nome",
+    "parent": "Pai",
+    "txHint": "Tipo sugerido",
+    "entries": "Lançamentos",
+    "sort": "Ordem de exibição",
+    "active": "Ativa",
+    "actions": "Ações",
+    "empty": "Nenhuma categoria encontrada.",
+    "status": "Status",
+    "deleteConfirm": "Eliminar esta categoria?",
+    "delete": "Eliminar",
+    "deleteError": "Não foi possível eliminar esta categoria."
+  },
+  "modal": {
+    "createTitle": "Nova categoria",
+    "editTitle": "Editar categoria",
+    "subtitle": "Defina a categoria operacional usada na classificação do cashflow e no mapeamento das políticas contabilísticas.",
+    "code": "Código",
+    "name": "Nome",
+    "description": "Descrição",
+    "parent": "Categoria pai",
+    "noParent": "Sem pai",
+    "txHint": "Indicação de transação",
+    "noHint": "Sem indicação",
+    "sortOrder": "Ordem",
+    "active": "Ativa"
+  },
+  "actions": {
+    "new": "Nova categoria",
+    "importDefaults": "Importar predefinições",
+    "importing": "A importar...",
+    "apply": "Aplicar",
+    "clear": "Limpar",
+    "edit": "Editar",
+    "delete": "Apagar",
+    "deleting": "A apagar...",
+    "cancel": "Cancelar",
+    "saving": "A guardar...",
+    "saveChanges": "Guardar alterações",
+    "createCategory": "Criar categoria"
+  },
+  "feedback": {
+    "loadError": "Não foi possível carregar as categorias de cashflow.",
+    "importError": "Não foi possível importar as categorias predefinidas.",
+    "defaultsImported": "{{count}} categorias predefinidas importadas.",
+    "defaultsAlreadyImported": "Todas as categorias predefinidas já existem.",
+    "nameRequired": "O nome é obrigatório.",
+    "created": "Categoria criada.",
+    "updated": "Categoria atualizada.",
+    "deleted": "Categoria apagada.",
+    "saveError": "Não foi possível guardar a categoria.",
+    "deleteError": "Não foi possível apagar a categoria.",
+    "deleteConfirm": "Apagar a categoria {{name}}?"
+  },
+  "status": {
+    "active": "Ativa",
+    "inactive": "Inativa"
+  }
+}

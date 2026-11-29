@@ -1,0 +1,253 @@
+{
+  "tabs": {
+    "details": "Detalhes",
+    "costCenters": "Centro de Custos",
+    "inventory": "Inventário",
+    "entities": "Envolvidos",
+    "recurrence": "Recorrência"
+  },
+  "header": {
+    "badgeIn": "RC",
+    "badgeOut": "PG",
+    "entry": "Lançamento",
+    "receipts": "Recebimentos",
+    "payments": "Pagamentos"
+  },
+  "aria": {
+    "close": "Fechar"
+  },
+  "details": {
+    "dueDate": "Vencimento",
+    "amount": "Valor",
+    "cashflowCategory": "Categoria",
+    "cashflowCategoryBtn": "Selecione a categoria",
+    "amountPlaceholder": "0,00",
+    "ledgerAccount": "Conta contábil",
+    "ledgerAccountBtn": "Selecione a conta",
+    "description": "Descrição",
+    "descriptionPlaceholder": "Descreva o lançamento",
+    "docType": "Tipo de documento",
+    "docTypeBtn": "Selecione o tipo",
+    "observation": "Observação",
+    "optional": "(opcional)",
+    "notes": "Notas",
+    "notesPlaceholder": "Notas internas (não aparecem em documentos)"
+  },
+  "costCenters": {
+    "departments": "Departamentos",
+    "departmentsBtn": "Selecione departamentos",
+    "distribution": "Distribuição (%)",
+    "total": "Total: {{value}}%",
+    "unnamedDepartment": "Departamento sem nome",
+    "noneSelected": "Nenhum departamento selecionado.",
+    "projects": "Projetos",
+    "projectsBtn": "Selecione um projeto",
+    "percent": "%",
+    "project": "Projeto",
+    "department": "Departamento"
+  },
+  "inventory": {
+    "product": "Produto",
+    "productBtn": "Selecione um produto",
+    "quantity": "Quantidade"
+  },
+  "entities": {
+    "type": "Tipo de entidade",
+    "typeBtn": "Selecione o tipo",
+    "entity": "Entidade",
+    "entityBtn": "Selecione a entidade",
+    "unnamed": "Entidade sem nome",
+    "types": {
+      "client": "Cliente",
+      "supplier": "Fornecedor",
+      "employee": "Funcionário",
+      "contractor": "Prestador",
+      "partner": "Parceiro",
+      "prospect": "Prospect",
+      "affiliate": "Afiliado",
+      "advisor": "Consultor",
+      "investor": "Investidor",
+      "other": "Outro"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Fatura",
+    "invoice_simplified": "Fatura simplificada",
+    "invoice_proforma": "Fatura proforma",
+    "credit_note": "Nota de crédito",
+    "debit_note": "Nota de débito",
+    "receipt": "Recibo",
+    "sales_order": "Pedido de venda",
+    "delivery_note": "Guia de remessa",
+    "contract": "Contrato",
+    "sow": "Escopo de trabalho (SOW)",
+    "timesheet": "Folha de horas",
+    "supplier_invoice": "Fatura do fornecedor",
+    "purchase_order": "Pedido de compra",
+    "goods_receipt_note": "Nota de receção de mercadorias",
+    "supplier_credit_note": "Nota de crédito do fornecedor",
+    "supplier_debit_note": "Nota de débito do fornecedor",
+    "expense_report": "Relatório de despesas",
+    "expense_receipt": "Recibo de despesa",
+    "service_receipt": "Recibo de serviços",
+    "card_receipt": "Recibo de cartão",
+    "payslip": "Recibo de vencimento",
+    "payroll_summary": "Resumo da folha de pagamento",
+    "bonus_commission_statement": "Demonstrativo de bónus / comissões",
+    "reimbursement_claim": "Pedido de reembolso",
+    "tax_assessment": "Liquidação de imposto",
+    "vat_return": "Declaração de IVA",
+    "withholding_statement": "Demonstrativo de retenção na fonte",
+    "social_security_notice": "Notificação da Segurança Social",
+    "customs_declaration": "Declaração aduaneira",
+    "bank_statement": "Extrato bancário",
+    "direct_debit_mandate": "Mandato de débito direto",
+    "payment_confirmation": "Confirmação de pagamento",
+    "transfer_proof": "Comprovativo de transferência",
+    "deposit_slip": "Talão de depósito",
+    "inventory_adjustment": "Ajuste de inventário",
+    "stock_transfer": "Transferência de stock",
+    "asset_purchase_invoice": "Fatura de compra de ativo",
+    "depreciation_schedule": "Plano de depreciação",
+    "disposal_writeoff": "Alienação / abate",
+    "journal_voucher": "Lançamento contabilístico",
+    "accrual_memo": "Memorando de acréscimos",
+    "amortization_schedule": "Plano de amortização",
+    "reclassification_memo": "Memorando de reclassificação",
+    "correction_note": "Nota de correção",
+    "internal_memo": "Memorando interno",
+    "quote": "Orçamento",
+    "support_ticket": "Chamado de suporte",
+    "cheque": "Cheque",
+    "other": "Outro"
+  },
+  "recurrence": {
+    "title": "Recorrência",
+    "yes": "Sim",
+    "no": "Não",
+    "installments": "Parcelas",
+    "periods": "Períodos",
+    "periodsBtn": "Selecione um período",
+    "weekend": "Fim de semana",
+    "postpone": "Postergar",
+    "antedate": "Antecipar"
+  },
+  "period": {
+    "weekly": "Semanal",
+    "monthly": "Mensal",
+    "bimonthly": "Bimestral",
+    "quarterly": "Trimestral",
+    "semiannual": "Semestral",
+    "annual": "Anual"
+  },
+  "misc": {
+    "select": "Selecione",
+    "others": "Outros"
+  },
+  "errors": {
+    "generic": {
+      "title": "Campos inválidos",
+      "message": "Corrija os campos destacados para continuar."
+    },
+    "amount": {
+      "title": "Valor inválido",
+      "message": "O campo Valor é obrigatório e deve ser maior que 0."
+    },
+    "ledger_account": {
+      "title": "Conta contábil obrigatória",
+      "message": "Selecione uma conta contábil antes de guardar."
+    },
+    "installments": {
+      "title": "Parcelas inválidas",
+      "message": "Informe um número de parcelas inteiro e maior que 0 ou desative a recorrência.",
+      "tooMany": "Use no máximo 1500 parcelas."
+    },
+    "quantity": {
+      "title": "Quantidade inválida",
+      "message": "Informe uma quantidade maior que 0 para o produto selecionado."
+    },
+    "entity": {
+      "title": "Selecione a entidade",
+      "message": "Escolha uma entidade correspondente ao tipo selecionado ou remova o tipo."
+    },
+    "departmentPercent": {
+      "title": "Percentual inválido",
+      "message": "Todos os departamentos devem ter percentuais maiores que 0."
+    },
+    "departmentSum": {
+      "title": "Distribuição incorreta",
+      "message": "A soma dos percentuais dos departamentos deve ser exatamente 100%."
+    }
+  },
+  "confirmDiscard": {
+    "title": "Descartar informações preenchidas?",
+    "message": "Você inseriu dados neste lançamento. Se sair agora, as informações serão perdidas."
+  },
+  "saveError": {
+    "title": "Erro ao guardar",
+    "generic": "Não foi possível guardar o lançamento.",
+    "unexpected": "Erro inesperado ao guardar lançamento."
+  },
+  "actions": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Salvando…",
+    "back": "Cancelar",
+    "discard": "Descartar",
+    "ok": "Entendi"
+  },
+  "footer": {
+    "value": "Valor:",
+    "enterValue": "Informe um valor para guardar.",
+    "shortcuts": "Atalhos: Esc (fechar), Ctrl/⌘+S (guardar), Ctrl+Alt+←/→ (abas)"
+  },
+  "settledInfo": "Parte deste lançamento já foi liquidada em {{date}}. Campos financeiros bloqueados.",
+  "guidance": {
+    "intro": "Informe o valor e a categoria e adicione outros detalhes se necessário.",
+    "loading": "A carregar os detalhes do lançamento…",
+    "loadError": "Não foi possível carregar algumas opções. Tente novamente para ver a lista completa.",
+    "retry": "Tentar novamente",
+    "recurrence": "Repita este lançamento de acordo com o calendário abaixo.",
+    "financialLocked": "Os campos financeiros e a recorrência estão bloqueados porque este lançamento tem liquidações ou registos contabilísticos. Pode alterar os detalhes descritivos."
+  },
+  "options": {
+    "title": "Algumas listas estão indisponíveis",
+    "categories": "Categorias",
+    "departments": "Departamentos",
+    "projects": "Projetos",
+    "inventory": "Inventário",
+    "entities": "Entidades",
+    "documents": "Tipos de documento",
+    "forbidden": "O seu perfil não tem acesso a esta lista. Solicite acesso ao administrador.",
+    "failed": "O pedido falhou (HTTP {{status}}). Tente novamente ou contacte o suporte se o problema continuar.",
+    "connection": "Não foi possível carregar a lista. Verifique a ligação e tente novamente.",
+    "reference": "Referência para o suporte: {{id}}",
+    "invalidResponse": "O servidor devolveu uma página inesperada ou repetida. Tente novamente ou contacte o suporte."
+  },
+  "series": {
+    "title": "Lançamentos relacionados",
+    "loading": "A carregar os lançamentos relacionados…",
+    "loadError": "Não foi possível carregar esta recorrência. Tente novamente antes de aplicar alterações a outros lançamentos.",
+    "applyTo": "Aplicar estas alterações a",
+    "onlyThis": "Apenas este lançamento",
+    "selected": "Este lançamento e os relacionados selecionados ({{count}})",
+    "explain": "Escolha os lançamentos relacionados no separador Recorrência. Apenas os campos alterados serão copiados. As datas selecionadas serão deslocadas pelo mesmo número de dias, mantendo o intervalo entre elas.",
+    "blocked": "Alguns lançamentos selecionados têm liquidações ou registos contabilísticos e não podem receber alterações financeiras, ou foram selecionados mais de 1.000 lançamentos. Reveja a seleção.",
+    "selectAll": "Selecionar todos",
+    "selectEntry": "Selecionar a prestação {{index}}",
+    "current": "Lançamento atual",
+    "settled": "Liquidado · campos financeiros bloqueados",
+    "partial": "Parcialmente liquidado · campos financeiros bloqueados",
+    "open": "Em aberto",
+    "edit": "Editar",
+    "protection": "Os campos financeiros dos lançamentos liquidados, parcialmente liquidados ou contabilizados permanecem bloqueados. Pode alterar detalhes descritivos. Se algum lançamento rejeitar a alteração, nada será guardado.",
+    "conflict": "Um lançamento selecionado foi alterado desde o carregamento. As suas alterações foram preservadas. Atualize a lista de relacionados, reveja os estados e tente novamente.",
+    "limit": "Selecione até 1.000 lançamentos por gravação.",
+    "posted": "Contabilizado · campos financeiros bloqueados",
+    "selectPage": "Selecionar esta página",
+    "pageRange": "{{start}}–{{end}} de {{total}} prestações",
+    "previous": "Página anterior",
+    "next": "Página seguinte",
+    "scopeDetails": "Como são aplicadas as alterações"
+  }
+}

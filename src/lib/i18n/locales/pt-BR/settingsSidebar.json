@@ -1,0 +1,48 @@
+{
+  "aria": {
+    "nav": "Barra lateral de navegação das configurações"
+  },
+  "sections": {
+    "organization": "Organização",
+    "team": "Equipe",
+    "preferences": "Preferências",
+    "workspace": "Espaço de trabalho",
+    "banking": "Bancos",
+    "management": "Gestão",
+    "accounting": "Contabilidade e Estrutura",
+    "profile": "Sua conta"
+  },
+  "items": {
+    "personal": "Configurações pessoais",
+    "notifications": "Notificações",
+    "security": "Segurança e privacidade",
+    "organization-settings": "Configurações da organização",
+    "financial-modules": "Módulos financeiros",
+    "workspaces": "Espaços de trabalho",
+    "members": "Colaboradores",
+    "groups": "Grupos",
+    "billing": "Plano e faturação",
+    "limits": "Limites e utilização",
+    "formats": "Formatos",
+    "currency": "Moeda",
+    "banks": "Bancos",
+    "categories": "Categorias",
+    "bank-statements": "Extratos",
+    "expenses": "Despesas",
+    "projects": "Projetos",
+    "inventory": "Inventário",
+    "entities": "Entidades",
+    "ledger-accounts": "Contas contábeis",
+    "departments": "Departamentos",
+    "accounting": "Contabilidade",
+    "ai-connections": "Conexões de IA"
+  },
+  "title": "Configurações",
+  "actions": {
+    "expand": "Expandir menu",
+    "collapse": "Recolher menu",
+    "close": "Fechar navegação",
+    "open": "Abrir navegação de configurações",
+    "back": "Voltar ao espaço de trabalho"
+  }
+}

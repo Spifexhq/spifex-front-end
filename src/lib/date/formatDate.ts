@@ -1,7 +1,7 @@
 // src/lib/date/formatDate.ts
 import { format } from "date-fns";
 import type { Locale } from "date-fns";
-import { ptBR, enUS, fr, de } from "date-fns/locale";
+import { ptBR, pt as ptPT, enUS, fr, de } from "date-fns/locale";
 import i18n from "@/lib/i18n";
 import { DateFormatCookie } from "@/lib/cookies";
 
@@ -9,22 +9,22 @@ export type DateFormatPreference = "AUTO" | "DMY_SLASH" | "MDY_SLASH" | "YMD_ISO
 
 /* ------------------------------ Helpers ------------------------------ */
 
-function getBaseLang(): string {
-  const lng = i18n.resolvedLanguage || i18n.language || "en";
-  return lng.split("-")[0]; // pt-BR -> pt
+function getLanguage(): string {
+  return i18n.resolvedLanguage || i18n.language || "en";
 }
 
-function getDateLocale(base: string): Locale {
-  switch (base) {
-    case "pt":
-      return ptBR;
-    case "fr":
-      return fr;
-    case "de":
-      return de;
-    default:
-      return enUS;
-  }
+function getBaseLang(): string {
+  return getLanguage().split("-")[0];
+}
+
+function getDateLocale(language: string): Locale {
+  const lower = language.toLowerCase();
+  if (lower === "pt-pt") return ptPT;
+  // Legacy "pt" and unsuffixed Portuguese resolve to Brazilian Portuguese.
+  if (lower === "pt" || lower.startsWith("pt-br")) return ptBR;
+  if (lower.startsWith("fr")) return fr;
+  if (lower.startsWith("de")) return de;
+  return enUS;
 }
 
 /** Language → default date format code (when AUTO) */
@@ -50,7 +50,7 @@ export function getEffectiveDateFormat(): {
   const pref = getCurrentDateFormatPreference();
   const code =
     pref === "AUTO" ? inferSystemDateFormatCode(base) : (pref as Exclude<DateFormatPreference, "AUTO">);
-  const locale = getDateLocale(base);
+  const locale = getDateLocale(getLanguage());
   return { code, locale };
 }
 

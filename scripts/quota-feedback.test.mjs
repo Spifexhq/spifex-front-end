@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import i18next from 'i18next';
-const translations=Object.fromEntries(['en','pt','fr','de'].map(lang=>[lang,{common:JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${lang}/common.json`,'utf8'))}]));
+const translations=Object.fromEntries(['en','pt-BR','pt-PT','fr','de'].map(lang=>[lang,{common:JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${lang}/common.json`,'utf8'))}]));
 const i18n=i18next.createInstance();await i18n.init({lng:'en',fallbackLng:'en',resources:translations});
 const events=[];
 const context=vm.createContext({exports:{},require:()=>({__esModule:true,default:i18n}),window:{dispatchEvent:event=>events.push(event)},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},Date,Set});
@@ -12,7 +12,7 @@ vm.runInContext(ts.transpileModule(fs.readFileSync('src/lib/apiErrorMessage.ts',
 const {apiErrorMessage,normalizeApiError,getQuotaIssue,notifyQuotaError}=context.exports;
 const failure={error:{code:'permission_denied',detail:{detail:'quota_exceeded',remaining:0,limit:2,reset_at:'9999-12-31T23:59:59Z'}}};
 test('nested quota failures become clear localized text without lifetime sentinel dates',async()=>{
- for(const language of ['en','pt','fr','de']){await i18n.changeLanguage(language);const message=apiErrorMessage(failure,'fallback');assert.ok(message.includes(translations[language].common.quota.exceeded));assert.ok(message.includes('2'));assert.ok(!message.includes('9999'));assert.ok(!message.includes('quota_exceeded'));}
+ for(const language of ['en','pt-BR','pt-PT','fr','de']){await i18n.changeLanguage(language);const message=apiErrorMessage(failure,'fallback');assert.ok(message.includes(translations[language].common.quota.exceeded));assert.ok(message.includes('2'));assert.ok(!message.includes('9999'));assert.ok(!message.includes('quota_exceeded'));}
  await i18n.changeLanguage('en');
 });
 test('normalization preserves machine-readable fields for quotas and retry handlers',()=>{

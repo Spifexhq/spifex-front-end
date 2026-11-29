@@ -1,0 +1,22 @@
+{
+  "aria": {
+    "menu": "Menu de ações do usuário"
+  },
+  "items": {
+    "personal": "Configurações pessoais",
+    "organization": "Configurações da organização",
+    "notifications": "Notificações",
+    "help": "Ajuda",
+    "signout": "Terminar sessão"
+  },
+  "alt": {
+    "personal": "Configurações pessoais",
+    "organization": "Configurações da organização",
+    "notifications": "Notificações",
+    "help": "Ajuda",
+    "signout": "Terminar sessão"
+  },
+  "account": "Sua conta",
+  "accountButton": "Menu da conta de {{name}}",
+  "signoutError": "Não foi possível sair. Tente novamente."
+}

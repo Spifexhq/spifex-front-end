@@ -1,0 +1,63 @@
+{
+  "title": "Segurança e Privacidade",
+  "header": {
+    "settings": "Definições",
+    "title": "Segurança e privacidade"
+  },
+  "section": {
+    "access": "Acesso e credenciais"
+  },
+  "field": {
+    "password": "Palavra-passe",
+    "lastChange": "Última alteração:",
+    "never": "nunca",
+    "current": "Palavra-passe atual",
+    "new": "Nova palavra-passe",
+    "confirm": "Confirmar nova palavra-passe",
+    "primaryEmail": "E-mail principal",
+    "currentEmail": "E-mail atual",
+    "newEmail": "Novo e-mail",
+    "currentPassword": "Palavra-passe atual",
+    "twoFactor": "Autenticação de dois fatores (2FA)",
+    "enabled": "Ativada",
+    "disabled": "Desativada",
+    "unavailable": "Indisponível",
+    "confirmEmail": "Confirme seu e-mail"
+  },
+  "btn": {
+    "changePassword": "Alterar palavra-passe",
+    "changeEmail": "Alterar e-mail",
+    "save": "Guardar",
+    "saveEmail": "Guardar e-mail",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar"
+  },
+  "modal": {
+    "title": "Alterar palavra-passe",
+    "emailTitle": "Alterar e-mail",
+    "twoFactorEnableTitle": "Ativar autenticação de dois fatores",
+    "twoFactorDisableTitle": "Desativar autenticação de dois fatores",
+    "twoFactorEnableHelp": "Ao ativar, você receberá um código de 6 dígitos por e-mail sempre que fizer login.",
+    "twoFactorDisableHelp": "Ao desativar, você fará login apenas com a sua palavra-passe.",
+    "close": "Fechar"
+  },
+  "toast": {
+    "success": "Palavra-passe alterada com sucesso.",
+    "passwordChangeRequested": "Enviamos um link de confirmação para o seu e-mail.",
+    "changeError": "Falha ao alterar a palavra-passe.",
+    "unexpected": "Erro inesperado.",
+    "passwordMismatch": "As palavras-passe não coincidem.",
+    "samePassword": "A nova palavra-passe não pode ser igual à palavra-passe atual.",
+    "weakPassword": "A nova palavra-passe não atende aos requisitos mínimos.",
+    "missingFields": "Preencha todos os campos.",
+    "emailChangeRequested": "Enviamos um link de confirmação para o seu novo e-mail.",
+    "emailChangeError": "Falha ao solicitar a alteração de e-mail.",
+    "emailInUse": "Este e-mail já está em uso.",
+    "sameEmail": "O novo e-mail não pode ser igual ao e-mail atual.",
+    "invalidCurrentPassword": "A palavra-passe atual está incorreta.",
+    "currentEmailMismatch": "O e-mail atual não corresponde à sua conta.",
+    "twoFactorEnabled": "A autenticação de dois fatores foi ativada.",
+    "twoFactorDisabled": "A autenticação de dois fatores foi desativada.",
+    "emailMismatch": "O e-mail informado não corresponde ao e-mail da sua conta."
+  }
+}

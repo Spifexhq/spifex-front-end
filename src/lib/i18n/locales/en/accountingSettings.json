@@ -1111,7 +1111,9 @@
       "en": "English",
       "pt": "Portuguese",
       "fr": "French",
-      "de": "German"
+      "de": "German",
+      "pt-BR": "Portuguese (Brazil)",
+      "pt-PT": "Portuguese (Portugal)"
     },
     "questionsTitle": "A few questions",
     "questionsBody": "Choose the closest answers. Everything can be adjusted after the setup is created.",

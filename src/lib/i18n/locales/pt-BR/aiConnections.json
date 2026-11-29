@@ -1,0 +1,68 @@
+{
+  "title": "Conexões de IA",
+  "description": "Ligue o ChatGPT ou o Claude aos seus espaços de trabalho Spifex. Escolhe os espaços de trabalho e os dados a que cada assistente pode acessar e pode revogar o acesso a qualquer momento.",
+  "endpoint": {
+    "copy": "Copiar URL",
+    "copied": "URL do MCP copiado para a área de transferência.",
+    "copyError": "Não foi possível copiar o endpoint. Copie-o manualmente."
+  },
+  "how": {
+    "title": "Conectar um assistente",
+    "description": "No ChatGPT ou no Claude, abra as configurações de conectores e adicione o Spifex como conector MCP personalizado usando o URL abaixo. Será pedido que inicie sessão e aprove a ligação.",
+    "step1": "Adicione o URL do conector https://api.spifex.com/mcp no seu assistente de IA.",
+    "step2": "Inicie sessão no Spifex e aprove a ligação.",
+    "step3": "Escolha os espaços de trabalho e os dados a que o assistente pode acessar em Ligações de IA.",
+    "docs": "Ler o guia de configuração"
+  },
+  "list": {
+    "title": "Assistentes conectados",
+    "description": "Cada assistente só pode utilizar os espaços de trabalho e os dados que ativar para ele.",
+    "refresh": "Atualizar",
+    "retry": "Tentar novamente",
+    "duplicates": "Várias linhas com o mesmo nome são registros separados criados por tentativas de ligação repetidas. Revogue cada uma que já não utiliza."
+  },
+  "columns": {
+    "client": "Assistente",
+    "status": "Estado",
+    "created": "Conectado",
+    "lastUsed": "Último uso",
+    "expires": "Expira"
+  },
+  "status": {
+    "active": "Ativo",
+    "expired": "Expirado"
+  },
+  "revoke": {
+    "action": "Revogar",
+    "confirm": "Revogar o acesso de {{client}}? O assistente perderá o acesso imediatamente e precisará ser conectado novamente para continuar.",
+    "confirmLabel": "Revogar acesso",
+    "cancel": "Manter conexão",
+    "success": "O acesso de {{client}} foi revogado.",
+    "error": "Não foi possível revogar esta conexão."
+  },
+  "empty": "Ainda não há assistentes conectados. Adicione o Spifex no ChatGPT ou no Claude para começar.",
+  "never": "Nunca",
+  "errors": {
+    "load": "Não foi possível carregar suas conexões de IA."
+  },
+  "registration": "Registro {{id}}",
+  "details": {
+    "registrationId": "ID de registro",
+    "scopes": "Acesso",
+    "registrationSource": "Método de registro",
+    "clientType": "Tipo de cliente",
+    "grantType": "Tipo de concessão"
+  },
+  "source": {
+    "dcr": "Registro dinâmico de cliente",
+    "cimd": "Documento de metadados do ID de cliente",
+    "manual": "Pré-registado"
+  },
+  "clientType": {
+    "public": "Público (PKCE)",
+    "confidential": "Confidencial"
+  },
+  "scope": {
+    "access": "Acesso ao Spifex"
+  }
+}

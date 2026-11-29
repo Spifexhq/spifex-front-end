@@ -170,7 +170,9 @@
       "en": "Englisch",
       "pt": "Portugiesisch",
       "fr": "Französisch",
-      "de": "Deutsch"
+      "de": "Deutsch",
+      "pt-BR": "Portugiesisch (Brasilien)",
+      "pt-PT": "Portugiesisch (Portugal)"
     }
   }
 }

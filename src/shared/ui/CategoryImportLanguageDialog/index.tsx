@@ -4,14 +4,16 @@ import DialogShell from "@/shared/ui/DialogShell";
 import Button from "@/shared/ui/Button";
 import { Select } from "@/shared/ui/Select";
 
-export type CategoryImportLanguage = "en" | "pt" | "fr" | "de";
+export type CategoryImportLanguage = "en" | "pt" | "pt-BR" | "pt-PT" | "fr" | "de";
 
-const LANGUAGES: CategoryImportLanguage[] = ["en", "pt", "fr", "de"];
+const LANGUAGES: CategoryImportLanguage[] = ["en", "pt-BR", "pt-PT", "fr", "de"];
 
 function currentLanguage(value: string | undefined): CategoryImportLanguage {
-  const base = String(value || "").trim().toLowerCase().split("-", 1)[0];
-  return LANGUAGES.includes(base as CategoryImportLanguage)
-    ? (base as CategoryImportLanguage)
+  const lower = String(value || "").trim().toLowerCase();
+  if (lower === "pt" || lower === "pt-br") return "pt-BR";
+  if (lower === "pt-pt") return "pt-PT";
+  return LANGUAGES.includes(lower as CategoryImportLanguage)
+    ? (lower as CategoryImportLanguage)
     : "en";
 }
 

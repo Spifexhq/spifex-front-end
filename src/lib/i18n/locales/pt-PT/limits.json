@@ -1,0 +1,413 @@
+{
+  "title": "Limites e uso",
+  "header": {
+    "kicker": "Assinatura",
+    "title": "Limites e uso",
+    "subtitle": "Plano atual:",
+    "planUnknown": "—"
+  },
+  "legend": {
+    "ok": "Dentro do limite",
+    "warn": "70–89% utilizado",
+    "high": "90–99% utilizado",
+    "exhausted": "No limite",
+    "unmetered": "Sem limite"
+  },
+  "searchPlaceholder": "Buscar por código, nome ou descrição…",
+  "th": {
+    "permission": "Permissão",
+    "period": "Período",
+    "limit": "Limite",
+    "used": "Usado",
+    "percent": "%"
+  },
+  "status": {
+    "ok": "Dentro do limite",
+    "warning": "Perto do limite",
+    "high": "Utilização elevada",
+    "exhausted": "No limite",
+    "unmetered": "Sem limite"
+  },
+  "periods": {
+    "daily": "Por dia",
+    "weekly": "Por semana",
+    "monthly": "Por mês",
+    "lifetime": "Vitalício"
+  },
+  "resets": "Renova",
+  "unmetered": "Ilimitado",
+  "notEnforced": "Não bloqueia ao atingir",
+  "infinite": "Sem limite máximo",
+  "remaining": "Restante",
+  "empty": "Nenhuma permissão corresponde à sua busca.",
+  "plan": {
+    "current": "Plano atual",
+    "manage": "Gerir plano",
+    "refresh": "Atualizar",
+    "business": "Empresarial",
+    "personal": "Pessoal",
+    "hint": "A utilização é registada por espaço de trabalho. Os limites renovam conforme o respetivo período."
+  },
+  "summary": {
+    "all": "Todos os limites",
+    "attention": "Perto do limite",
+    "atLimit": "No limite",
+    "unlimited": "Sem limite"
+  },
+  "filters": {
+    "label": "Filtros de limites",
+    "search": "Pesquisar limites",
+    "status": "Filtrar por estado",
+    "period": "Filtrar por período",
+    "sort": "Ordenar por",
+    "allStatuses": "Todos",
+    "allPeriods": "Todos os períodos",
+    "sortUsage": "Utilização",
+    "sortName": "Nome",
+    "sortPeriod": "Período",
+    "ascending": "Ascendente",
+    "descending": "Descendente",
+    "clear": "Limpar filtros"
+  },
+  "table": {
+    "title": "Limites",
+    "permission": "Limite",
+    "usage": "Utilização",
+    "period": "Período",
+    "status": "Estado",
+    "showing": "A mostrar {{shown}} de {{total}}",
+    "filtered": "{{shown}} de {{total}}"
+  },
+  "usage": {
+    "left_one": "{{count}} restante",
+    "left_other": "{{count}} restantes",
+    "noCap": "Sem limite máximo",
+    "notMetered": "Não conta para um limite",
+    "resetsOn": "Renova em {{date}}"
+  },
+  "emptyState": {
+    "title": "Nenhum limite corresponde",
+    "body": "Experimente outra pesquisa ou limpe os filtros de estado e período.",
+    "noneTitle": "Sem limites para mostrar",
+    "noneBody": "Este plano não expõe limites controláveis para este espaço de trabalho."
+  },
+  "errors": {
+    "title": "Não foi possível carregar os limites",
+    "body": "Não foi possível carregar a utilização deste espaço de trabalho.",
+    "retry": "Tentar novamente"
+  },
+  "perms": {
+    "add_cash_flow_entries": {
+      "label": "Criar lançamento no Fluxo de Caixa",
+      "description": "Permite criar novos lançamentos no Fluxo de Caixa."
+    },
+    "change_cash_flow_entries": {
+      "label": "Editar lançamento no Fluxo de Caixa",
+      "description": "Permite editar lançamentos existentes no Fluxo de Caixa."
+    },
+    "delete_cash_flow_entries": {
+      "label": "Eliminar lançamento no Fluxo de Caixa",
+      "description": "Permite eliminar lançamentos do Fluxo de Caixa."
+    },
+    "add_settled_entries": {
+      "label": "Editar lançamento descarregado",
+      "description": "Permite editar lançamentos que já foram descarregados."
+    },
+    "delete_settled_entries": {
+      "label": "Eliminar lançamento descarregado",
+      "description": "Permite eliminar lançamentos que já foram descarregados."
+    },
+    "add_transference": {
+      "label": "Registrar transferência",
+      "description": "Permite registrar transferências entre contas bancárias."
+    },
+    "add_bank": {
+      "label": "Criar conta bancária",
+      "description": "Permite criar contas bancárias."
+    },
+    "change_bank": {
+      "label": "Editar conta bancária",
+      "description": "Permite editar a configuração das contas bancárias."
+    },
+    "delete_bank": {
+      "label": "Eliminar conta bancária",
+      "description": "Permite eliminar contas bancárias."
+    },
+    "add_ledger_account": {
+      "label": "Criar conta contábil",
+      "description": "Permite criar contas no plano de contas."
+    },
+    "change_ledger_account": {
+      "label": "Editar conta contábil",
+      "description": "Permite editar contas contábeis."
+    },
+    "delete_ledger_account": {
+      "label": "Eliminar conta contábil",
+      "description": "Permite eliminar contas contábeis."
+    },
+    "add_department": {
+      "label": "Criar departamento",
+      "description": "Permite criar departamentos."
+    },
+    "change_department": {
+      "label": "Editar departamento",
+      "description": "Permite editar departamentos."
+    },
+    "delete_department": {
+      "label": "Eliminar departamento",
+      "description": "Permite eliminar departamentos."
+    },
+    "add_project": {
+      "label": "Criar projeto",
+      "description": "Permite criar projetos."
+    },
+    "change_project": {
+      "label": "Editar projeto",
+      "description": "Permite editar projetos."
+    },
+    "delete_project": {
+      "label": "Eliminar projeto",
+      "description": "Permite eliminar projetos."
+    },
+    "add_inventory": {
+      "label": "Criar item de estoque",
+      "description": "Permite criar itens de estoque."
+    },
+    "change_inventory": {
+      "label": "Editar item de estoque",
+      "description": "Permite editar itens de estoque."
+    },
+    "delete_inventory": {
+      "label": "Eliminar item de estoque",
+      "description": "Permite eliminar itens de estoque."
+    },
+    "add_entity": {
+      "label": "Criar entidade",
+      "description": "Permite criar entidades (empresas/unidades)."
+    },
+    "change_entity": {
+      "label": "Editar entidade",
+      "description": "Permite editar definições de entidades."
+    },
+    "delete_entity": {
+      "label": "Eliminar entidade",
+      "description": "Permite eliminar entidades."
+    },
+    "add_entry_view": {
+      "label": "Criar visualização guardada",
+      "description": "Permite guardar os filtros atuais como uma visualização reutilizável."
+    },
+    "add_statement": {
+      "label": "Carregar extrato bancário",
+      "description": "Permite carregar um extrato bancário para importação."
+    },
+    "add_workspace": {
+      "label": "Criar espaço de trabalho",
+      "description": "Permite criar um espaço de trabalho adicional."
+    },
+    "business_view_member": {
+      "label": "Ver membros",
+      "description": "Permite ver os membros do espaço de trabalho."
+    },
+    "business_view_member_settings_page": {
+      "label": "Ver definições de membros",
+      "description": "Permite abrir a página de definições de membros."
+    },
+    "change_entry_view": {
+      "label": "Editar visualização guardada",
+      "description": "Permite editar uma visualização de entradas guardada."
+    },
+    "change_organization_currency": {
+      "label": "Alterar moeda",
+      "description": "Permite alterar a moeda da organização."
+    },
+    "change_organization_ledger_profile": {
+      "label": "Alterar perfil contabilístico",
+      "description": "Permite editar as preferências de contabilidade e do razão."
+    },
+    "change_organization_profile": {
+      "label": "Editar perfil da organização",
+      "description": "Permite editar o perfil e a morada da organização."
+    },
+    "change_settled_entries": {
+      "label": "Editar entrada liquidada",
+      "description": "Permite editar entradas liquidadas e os detalhes da liquidação."
+    },
+    "change_statement": {
+      "label": "Rever extrato",
+      "description": "Permite rever e editar dados de extratos importados."
+    },
+    "delete_entry_view": {
+      "label": "Eliminar visualização guardada",
+      "description": "Permite eliminar uma visualização de entradas guardada."
+    },
+    "delete_statement": {
+      "label": "Eliminar extrato",
+      "description": "Permite eliminar um extrato bancário carregado."
+    },
+    "manage_access": {
+      "label": "Gerir acessos",
+      "description": "Permite administrar grupos de permissões e atribuições."
+    },
+    "manage_billing_payment_methods": {
+      "label": "Gerir métodos de pagamento",
+      "description": "Permite gerir métodos de pagamento e ações do portal de faturação."
+    },
+    "manage_billing_subscription": {
+      "label": "Gerir assinatura",
+      "description": "Permite iniciar, alterar ou cancelar a assinatura do espaço de trabalho."
+    },
+    "manage_member_roles": {
+      "label": "Gerir funções de membros",
+      "description": "Permite alterar funções de membros que não sejam proprietários."
+    },
+    "manage_members": {
+      "label": "Gerir membros",
+      "description": "Permite convidar, editar e remover membros."
+    },
+    "personal_view_overview": {
+      "label": "Ver visão geral pessoal",
+      "description": "Permite abrir a visão geral pessoal."
+    },
+    "personal_view_transactions": {
+      "label": "Ver transações pessoais",
+      "description": "Permite abrir as transações pessoais."
+    },
+    "personal_view_settled_transactions": {
+      "label": "Ver transações liquidadas",
+      "description": "Permite abrir as transações pessoais liquidadas."
+    },
+    "personal_view_bank_accounts": {
+      "label": "Ver contas bancárias pessoais",
+      "description": "Permite abrir as contas bancárias pessoais."
+    },
+    "personal_view_financial_indicators": {
+      "label": "Ver indicadores financeiros",
+      "description": "Permite consultar os indicadores financeiros pessoais."
+    },
+    "personal_view_reports": {
+      "label": "Ver relatórios pessoais",
+      "description": "Permite abrir os relatórios pessoais."
+    },
+    "personal_view_settings": {
+      "label": "Ver definições pessoais",
+      "description": "Permite abrir as definições pessoais."
+    },
+    "personal_view_categories": {
+      "label": "Ver categorias pessoais",
+      "description": "Permite abrir as categorias pessoais."
+    },
+    "personal_view_budgets": {
+      "label": "Ver orçamentos pessoais",
+      "description": "Permite abrir os orçamentos pessoais."
+    },
+    "personal_view_goals": {
+      "label": "Ver objetivos pessoais",
+      "description": "Permite abrir os objetivos pessoais."
+    },
+    "personal_view_saved_views": {
+      "label": "Ver visualizações guardadas",
+      "description": "Permite consultar as visualizações pessoais guardadas."
+    },
+    "personal_view_transaction_attachments": {
+      "label": "Ver anexos",
+      "description": "Permite consultar os anexos das transações pessoais."
+    },
+    "personal_add_transaction": {
+      "label": "Criar transação",
+      "description": "Permite criar transações pessoais."
+    },
+    "personal_change_transaction": {
+      "label": "Editar transação",
+      "description": "Permite editar transações pessoais."
+    },
+    "personal_delete_transaction": {
+      "label": "Eliminar transação",
+      "description": "Permite eliminar transações pessoais."
+    },
+    "personal_settle_transaction": {
+      "label": "Liquidar transação",
+      "description": "Permite liquidar transações pessoais."
+    },
+    "personal_reverse_settlement": {
+      "label": "Reverter liquidação",
+      "description": "Permite reverter uma liquidação pessoal."
+    },
+    "personal_add_bank_account": {
+      "label": "Criar conta bancária",
+      "description": "Permite adicionar contas bancárias pessoais."
+    },
+    "personal_change_bank_account": {
+      "label": "Editar conta bancária",
+      "description": "Permite editar contas bancárias pessoais."
+    },
+    "personal_delete_bank_account": {
+      "label": "Eliminar conta bancária",
+      "description": "Permite eliminar contas bancárias pessoais."
+    },
+    "personal_add_transfer": {
+      "label": "Criar transferência",
+      "description": "Permite transferir fundos entre contas pessoais."
+    },
+    "personal_delete_transfer": {
+      "label": "Eliminar transferência",
+      "description": "Permite eliminar transferências pessoais."
+    },
+    "personal_add_category": {
+      "label": "Criar categoria",
+      "description": "Permite criar categorias pessoais."
+    },
+    "personal_change_category": {
+      "label": "Editar categoria",
+      "description": "Permite editar categorias pessoais."
+    },
+    "personal_delete_category": {
+      "label": "Eliminar categoria",
+      "description": "Permite eliminar categorias pessoais."
+    },
+    "personal_add_budget": {
+      "label": "Criar orçamento",
+      "description": "Permite criar orçamentos pessoais."
+    },
+    "personal_change_budget": {
+      "label": "Editar orçamento",
+      "description": "Permite editar orçamentos pessoais."
+    },
+    "personal_delete_budget": {
+      "label": "Eliminar orçamento",
+      "description": "Permite eliminar orçamentos pessoais."
+    },
+    "personal_add_goal": {
+      "label": "Criar objetivo",
+      "description": "Permite criar objetivos pessoais."
+    },
+    "personal_change_goal": {
+      "label": "Editar objetivo",
+      "description": "Permite editar objetivos pessoais."
+    },
+    "personal_delete_goal": {
+      "label": "Eliminar objetivo",
+      "description": "Permite eliminar objetivos pessoais."
+    },
+    "personal_add_saved_view": {
+      "label": "Criar visualização guardada",
+      "description": "Permite guardar filtros de transações pessoais como uma visualização."
+    },
+    "personal_change_saved_view": {
+      "label": "Editar visualização guardada",
+      "description": "Permite editar uma visualização pessoal guardada."
+    },
+    "personal_delete_saved_view": {
+      "label": "Eliminar visualização guardada",
+      "description": "Permite eliminar uma visualização pessoal guardada."
+    },
+    "personal_add_transaction_attachment": {
+      "label": "Adicionar anexo",
+      "description": "Permite anexar um ficheiro a uma transação pessoal."
+    },
+    "personal_delete_transaction_attachment": {
+      "label": "Eliminar anexo",
+      "description": "Permite eliminar um anexo de uma transação pessoal."
+    }
+  }
+}

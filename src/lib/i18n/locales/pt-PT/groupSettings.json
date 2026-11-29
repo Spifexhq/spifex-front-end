@@ -1,0 +1,77 @@
+{
+  "title": "Permissões de grupo",
+  "header": {
+    "settings": "Definições",
+    "title": "Grupos e acesso"
+  },
+  "badge": {
+    "syncing": "Sincronizando dados…"
+  },
+  "left": {
+    "groups": "Grupos",
+    "results": "grupos",
+    "create": "Adicionar grupo",
+    "searchPlaceholder": "Buscar grupos…",
+    "meta": "{{perms}} permissões • {{members}} membros",
+    "empty": "Nenhum grupo encontrado."
+  },
+  "right": {
+    "selectPrompt": "Selecione um grupo para gerir as permissões.",
+    "nameLabel": "Nome do grupo",
+    "rename": "Renomear",
+    "delete": "Eliminar",
+    "closePanel": "Fechar painel",
+    "duplicate": "Duplicar",
+    "backToGroups": "Voltar aos grupos",
+    "loading": "A carregar grupo...",
+    "permissions": "permissões",
+    "system": "grupo do sistema"
+  },
+  "btn": {
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "modal": {
+    "createTitle": "Criar novo grupo",
+    "renameTitle": "Renomear grupo",
+    "close": "Fechar",
+    "nameLabelCreate": "Nome do grupo",
+    "nameLabelRename": "Novo nome do grupo",
+    "shortcuts": "Atalhos: Esc fechar • Ctrl/⌘+S guardar",
+    "descriptionLabel": "Descrição",
+    "descriptionPlaceholder": "Explique para que serve este grupo e quem o deve receber."
+  },
+  "actions": {
+    "ok": "OK",
+    "discard": "Descartar"
+  },
+  "confirmDiscard": {
+    "title": "Descartar alterações?",
+    "message": "Você tem alterações não guardadas. Deseja descartá-las?"
+  },
+  "errors": {
+    "validationTitle": "Informações obrigatórias",
+    "validationNameRequired": "Informe o nome do grupo.",
+    "submitFailed": "Não foi possível guardar. Tente novamente."
+  },
+  "toast": {
+    "loadAllError": "Não foi possível carregar os grupos. Tente novamente.",
+    "detailError": "Não foi possível carregar os detalhes deste grupo.",
+    "createSuccess": "Grupo criado com sucesso.",
+    "createError": "Não foi possível criar o grupo. Tente novamente.",
+    "renameSuccess": "Nome do grupo atualizado.",
+    "renameError": "Não foi possível renomear o grupo.",
+    "deleteSuccess": "Grupo eliminado.",
+    "deleteError": "Não foi possível eliminar o grupo.",
+    "saveSuccess": "Permissões atualizadas para este grupo.",
+    "saveError": "Não foi possível atualizar as permissões. Tente novamente.",
+    "duplicateSuccess": "Grupo duplicado.",
+    "duplicateError": "Não foi possível duplicar o grupo."
+  },
+  "confirm": {
+    "deleteText": "Tem certeza que deseja eliminar o grupo \"{{name}}\"? Esta ação não pode ser desfeita.",
+    "confirmLabel": "Eliminar grupo",
+    "cancelLabel": "Cancelar",
+    "fail": "Algo deu errado ao confirmar a ação."
+  }
+}

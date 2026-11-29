@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-const languages = ["en", "pt", "fr", "de"];
+const languages = ["en", "pt-BR", "pt-PT", "fr", "de"];
 const namespaces = ["accountingSettings", "ledgerAccounts"];
 const catalogues = Object.fromEntries(languages.map(language => [language, Object.fromEntries(namespaces.map(namespace => [namespace, JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/${namespace}.json`, "utf8"))]))]));
 const errors = [];

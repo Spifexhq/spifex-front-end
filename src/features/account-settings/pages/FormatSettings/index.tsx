@@ -10,7 +10,7 @@ import { apiErrorMessage } from "@/lib/apiErrorMessage";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { format } from "date-fns";
 import type { Locale } from "date-fns";
-import { ptBR, enUS, fr, de } from "date-fns/locale";
+import { ptBR, pt as ptPT, enUS, fr, de } from "date-fns/locale";
 import { useTranslation } from "react-i18next";
 
 import { SettingsPageSkeleton } from "@/shared/ui/Loaders/PageSkeleton";
@@ -59,8 +59,10 @@ function getBaseLang(i18nLang: string | undefined): string {
   return (i18nLang || "en").split("-")[0];
 }
 
-function getDateLocale(base: string) {
-  switch (base) {
+function getDateLocale(language: string) {
+  const lower = language.toLowerCase();
+  if (lower === "pt-pt") return ptPT;
+  switch (lower.split("-")[0]) {
     case "pt":
       return ptBR;
     case "fr":
@@ -125,7 +127,7 @@ const FormatSettings: React.FC = () => {
   }, [i18n.language]);
 
   const baseLang = getBaseLang(i18n.language);
-  const dateLocale = useMemo(() => getDateLocale(baseLang), [baseLang]);
+  const dateLocale = useMemo(() => getDateLocale(i18n.language), [i18n.language]);
 
   const today = useMemo(() => new Date(), []);
   const sampleNumberValue = 1234567.89;

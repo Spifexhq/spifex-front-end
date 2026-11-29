@@ -15,7 +15,7 @@ test('bank import copy has matching keys and interpolation in every language',()
   const load = locale => JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${locale}/statements.json`,'utf8')).workspace;
   const flatten = (object,prefix='') => Object.entries(object).flatMap(([key,value]) => typeof value === 'object' ? flatten(value,`${prefix}${key}.`) : [[`${prefix}${key}`,value]]);
   const baseline = flatten(load('en'));
-  for(const language of ['pt','fr','de']) {
+  for(const language of ['pt-BR','pt-PT','fr','de']) {
     const translated = new Map(flatten(load(language)));
     assert.deepEqual([...translated.keys()].sort(),baseline.map(([key])=>key).sort());
     for(const [key,value] of baseline) { assert.ok(translated.get(key)); assert.deepEqual(translated.get(key).match(/{{[^}]+}}/g),value.match(/{{[^}]+}}/g)); }
@@ -41,7 +41,7 @@ test('bank import review uses the canonical selection bar and reading animation'
   const page = fs.readFileSync('src/products/business/pages/Finance/BankImports/index.tsx', 'utf8');
   assert.match(page, /useReducedMotion/);
   assert.match(page, /\[92, 78, 86\]/);
-  for (const language of ['en', 'pt', 'fr', 'de']) {
+  for (const language of ['en', 'pt-BR', 'pt-PT', 'fr', 'de']) {
     const workspace = JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/statements.json`, 'utf8')).workspace;
     assert.ok(workspace.confirmExclude, language);
     assert.match(workspace.confirmExclude, /\{\{count\}\}/);

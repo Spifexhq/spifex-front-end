@@ -1,0 +1,16 @@
+{
+  "documentTitle": "Status - Em breve",
+  "heading": "Em breve",
+  "subtitle": "Estamos a dar os últimos retoques a este espaço. Entretanto, a sua visão geral está pronta.",
+  "actions": {
+    "overview": "Ir para a visão geral",
+    "retry": "Tentar novamente"
+  },
+  "badge": "Há novidades a caminho",
+  "footer": "Uma pequena pausa. Um caminho mais claro.",
+  "socialLabel": "Spifex nas redes sociais",
+  "animation": {
+    "pause": "Pausar animação",
+    "resume": "Reproduzir animação"
+  }
+}

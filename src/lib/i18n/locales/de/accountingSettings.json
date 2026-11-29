@@ -1111,7 +1111,9 @@
       "en": "Englisch",
       "pt": "Portugiesisch",
       "fr": "Französisch",
-      "de": "Deutsch"
+      "de": "Deutsch",
+      "pt-BR": "Portugiesisch (Brasilien)",
+      "pt-PT": "Portugiesisch (Portugal)"
     },
     "questionsTitle": "Einige Fragen",
     "questionsBody": "Wählen Sie die passendste Antwort. Alles kann nach der Erstellung angepasst werden.",

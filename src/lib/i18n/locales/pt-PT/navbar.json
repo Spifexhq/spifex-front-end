@@ -1,0 +1,77 @@
+{
+  "aria": {
+    "mainNav": "Navegação principal",
+    "drawerNav": "Menu lateral",
+    "breadcrumb": "Caminho de navegação"
+  },
+  "actions": {
+    "open": "Abrir menu",
+    "close": "Fechar",
+    "menu": "Menu",
+    "swipeLeftToClose": "Arraste para a esquerda para fechar"
+  },
+  "links": {
+    "cashflow": "Fluxo de Caixa",
+    "settled": "Realizado",
+    "cta": "Concluir configuração"
+  },
+  "header": "Cabeçalho da página",
+  "theme": {
+    "toDark": "Mudar para modo escuro",
+    "toLight": "Mudar para modo claro"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "list": "Notificações recentes",
+    "empty": "Nenhuma notificação por enquanto",
+    "description": "Novas notificações aparecerão aqui.",
+    "manage": "Gerir notificações"
+  },
+  "pages": {
+    "home": "Visão geral",
+    "cashflow": "Fluxo de caixa",
+    "settled": "Lançamentos realizados",
+    "settings": "Definições",
+    "currency": "Moeda",
+    "formats": "Formatos e preferências regionais",
+    "limits": "Limites e utilização",
+    "onboarding": "Configuração do espaço de trabalho",
+    "locale": "Preferências regionais",
+    "status": "Estado do espaço de trabalho",
+    "bankImports": "Importações bancárias",
+    "overview": "Visão geral",
+    "help": "Centro de ajuda"
+  },
+  "settingsDescriptions": {
+    "personal": "Gerencie seu perfil, dados de contacto e preferências pessoais.",
+    "organization-settings": "Mantenha os dados e as definições regionais da organização atualizados.",
+    "workspaces": "Crie, alterne e gira os espaços de trabalho associados à sua conta.",
+    "billing": "Consulte seu plano, faturamento e detalhes da assinatura.",
+    "security": "Gerencie o acesso, a palavra-passe e a segurança da sua conta.",
+    "banks": "Gerencie as contas bancárias usadas no fluxo de caixa.",
+    "departments": "Organize departamentos para agrupar as atividades do negócio.",
+    "entities": "Gerencie clientes, fornecedores e outros contactos comerciais.",
+    "inventory": "Gerencie itens, quantidades e informações do estoque.",
+    "projects": "Organize projetos para acompanhar atividades financeiras relacionadas.",
+    "members": "Gerencie as pessoas com acesso ao espaço de trabalho.",
+    "groups": "Defina grupos e permissões para sua equipa.",
+    "categories": "Organize as transações em categorias consistentes.",
+    "ledger-accounts": "Mantenha a estrutura de contas usada nos relatórios financeiros.",
+    "bank-statements": "Importe e revise extratos das suas contas bancárias.",
+    "notifications": "Escolha quais atualizações e lembretes deseja receber.",
+    "manage-currency": "Defina a moeda usada pela sua organização.",
+    "manage-formats": "Escolha como datas, números e valores são apresentados.",
+    "limits": "Consulte o uso e os limites incluídos no seu plano.",
+    "accounting-overview": "Configure a conexão entre o fluxo de caixa e os registos contábeis.",
+    "accounting-chart": "Consulte e organize as contas usadas na contabilidade.",
+    "accounting-books": "Gerencie livros contábeis, suas bases e moedas.",
+    "accounting-bank-mappings": "Conecte contas bancárias às contas contábeis correspondentes.",
+    "accounting-posting-policies": "Defina como as categorias geram lançamentos contábeis.",
+    "accounting-journals": "Revise os lançamentos do diário e seu status.",
+    "accounting-reconciliation": "Identifique e resolva problemas na configuração contábil.",
+    "accounting-correlation": "Explore as conexões entre os registos contábeis.",
+    "accounting-setup": "Configure e valide seu espaço contábil, uma etapa por vez.",
+    "accounting-periods": "Gerencie datas de lançamento e controles de fechamento de períodos."
+  },
+  "settingsDescription": "Gerencie as definições do espaço de trabalho."
+}

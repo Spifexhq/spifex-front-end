@@ -26,7 +26,7 @@ test('Overview and Help content are translated with consistent topic/article ide
  const read=(language,name)=>JSON.parse(fs.readFileSync(`src/lib/i18n/locales/${language}/${name}.json`,'utf8'));
  const keys=(object,prefix='')=>Object.entries(object).flatMap(([key,value])=>value&&typeof value==='object'&&!Array.isArray(value)?keys(value,`${prefix}${key}.`):[`${prefix}${key}`]).sort();
  const topicIds=read('en','help').topics.map(topic=>[topic.id,...topic.articles.map(article=>article.id)]);
- for(const lang of ['en','pt','fr','de']) {
+ for(const lang of ['en','pt-BR','pt-PT','fr','de']) {
   assert.deepEqual(keys(read(lang,'overview')),keys(read('en','overview')));
   const help=read(lang,'help');assert.deepEqual(help.topics.map(topic=>[topic.id,...topic.articles.map(article=>article.id)]),topicIds);
   for(const topic of help.topics)for(const article of topic.articles){assert.ok(article.question.trim());assert.ok(article.answer.length>30);}

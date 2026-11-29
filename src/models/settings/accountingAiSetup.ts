@@ -3,7 +3,7 @@ import type { AddAccountingBookRequest } from "./accounting";
 import type { LedgerGuideAccount } from "./ledgerAccounts";
 
 export type AiSetupLevel = "none" | "basic" | "average" | "accountant";
-export type AiSetupLanguage = "en" | "pt" | "fr" | "de";
+export type AiSetupLanguage = "en" | "pt" | "pt-BR" | "pt-PT" | "fr" | "de";
 export type AiSetupQuestionType = "single" | "multi" | "boolean" | "text" | "textarea";
 
 export interface AiSetupQuestionOption {
