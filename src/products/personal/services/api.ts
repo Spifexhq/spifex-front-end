@@ -2,7 +2,7 @@ import { getAuthGeneration } from "@/core/authentication/authGeneration";
 import { getOrgExternalIdStored } from "@/lib/tokens";
 import { http, request } from "@/core/api/http";
 
-import type { PersonalAccount, PersonalDashboard, PersonalCollection, PersonalPage, PersonalRecord, PersonalTransaction, PersonalSettledActivity, EntryAttachment } from "../types";
+import type { PersonalAccount, PersonalDashboard, PersonalCollection, PersonalPage, PersonalRecord, PersonalTransaction, PersonalSettledActivity, PersonalGoalContribution, EntryAttachment } from "../types";
 import type { CashflowBalance } from "@/shared/financial/types";
 import type { SettlementSource, BulkSettleItem } from "@/models/entries/settlements";
 import type { CashflowKpis, SettledKpis } from "@/models/components/cardKpis";
@@ -37,4 +37,7 @@ export const personalApi = {
   reverseSettlement: (entryId: string, settlementId: string) => request<PersonalTransaction>(`personal/transactions/${entryId}/settlements/${settlementId}/`, "DELETE"),
   transfer: (payload: Record<string,unknown>) => request("personal/transfers/", "POST", payload),
   contribute: (id: string, payload: Record<string,unknown>) => request(`personal/goals/${id}/contributions/`, "POST", payload),
+  goalContributions: (id: string, params: Record<string, string | number | undefined> = {}) => request<PersonalPage<PersonalGoalContribution>>(`personal/goals/${id}/contributions/`, "GET", params),
+  editContribution: (goalId: string, contributionId: string, payload: Record<string, unknown>) => request(`personal/goals/${goalId}/contributions/${contributionId}/`, "PATCH", payload),
+  removeContribution: (goalId: string, contributionId: string) => request(`personal/goals/${goalId}/contributions/${contributionId}/`, "DELETE"),
 };

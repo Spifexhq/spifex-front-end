@@ -6,6 +6,7 @@ export type PersonalAccount = { id: string; name: string; institution: string; a
 export type PersonalCategory = { id: string; name: string; code?: string; kind: "income" | "expense" | null; is_active: boolean };
 export type PersonalBudget = { id: string; name: string; month: string; category_id: string | null; category_name: string | null; category_code?: string | null; limit: string; spent: string; remaining: string; progress: number };
 export type PersonalGoal = { id: string; name: string; target: string; saved: string; remaining: string; progress: number; target_date: string | null };
+export type PersonalGoalContribution = { id: string; goal_id: string; amount: string; note: string; created_at: string; updated_at: string; actor_name: string };
 export type PersonalDashboard = OverviewData & { available_balance: string; balances_by_currency: { currency: string; balance: string }[]; budgets: PersonalBudget[]; goals: PersonalGoal[] };
 export type PersonalCollection = "transactions" | "accounts" | "categories" | "budgets" | "goals" | "transfers";
 export type PersonalWorkspaceCollection = Exclude<PersonalCollection, "accounts" | "transactions" | "transfers">;

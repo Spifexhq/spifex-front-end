@@ -15,27 +15,27 @@ import { personalApi } from "@/products/personal/services/api";
 import { api } from "@/core/api/requests";
 import { apiErrorMessage } from "@/lib/apiErrorMessage";
 import { formatCurrency, formatDateFromISO } from "@/lib";
-import type { PersonalAccount, PersonalCategory, PersonalCollection, PersonalRecord, PersonalTransaction } from "@/products/personal/types";
+import type { PersonalAccount, PersonalCategory, PersonalCollection, PersonalGoal, PersonalGoalContribution, PersonalRecord, PersonalTransaction } from "@/products/personal/types";
 import type { RecurrenceEntry } from "@/models/entries/entries";
 import { allPersonal, today } from "../services/personalData";
 import type { CurrencyOption } from "@/lib/currency/currencies";
 import { getCurrencies } from "@/lib/currency/currencies";
 
-type DialogKind = Exclude<PersonalCollection, "accounts" | "transfers"> | "settle" | "contribute" | "transfer";
-type Props = { kind: DialogKind; record?: PersonalRecord | null; currency: string; multiCurrencyEnabled?: boolean; transactionKind?: "income" | "expense"; onClose(): void; onSaved(): void; onEditRelated?(id: string): Promise<void> };
+type DialogKind = Exclude<PersonalCollection, "accounts" | "transfers"> | "settle" | "contribute" | "contribution" | "transfer";
+type Props = { kind: DialogKind; record?: PersonalRecord | PersonalGoalContribution | null; goal?: PersonalGoal | null; currency: string; multiCurrencyEnabled?: boolean; transactionKind?: "income" | "expense"; onClose(): void; onSaved(): void; onEditRelated?(id: string): Promise<void> };
 const SERIES_PAGE_SIZE = 10;
 const ATTACHMENT_LIMITS = { maxFiles: 10, maxBytes: 10 * 1024 * 1024 };
 
-export default function PersonalRecordDialog({ kind, record, currency, multiCurrencyEnabled = false, transactionKind, onClose, onSaved, onEditRelated }: Props) {
+export default function PersonalRecordDialog({ kind, record, goal, currency, multiCurrencyEnabled = false, transactionKind, onClose, onSaved, onEditRelated }: Props) {
   const { t, i18n } = useTranslation(["personal", "entriesModal"]);
   const editLocked = kind === "transactions" && !!record && "status" in record && record.status !== "pending";
   const [form, setForm] = useState<Record<string, string>>(() => ({
-    name: "", description: "", amount: kind === "settle" && record && "open_amount" in record ? record.open_amount : "",
+    name: "", description: "", amount: kind === "settle" && record && "open_amount" in record ? record.open_amount : kind === "contribution" && record && "amount" in record ? String(record.amount) : "",
     kind: transactionKind || "expense", due_date: today(), value_date: today(), month: today().slice(0, 7) + "-01",
-    category_id: "", bank_id: "", notes: "",
+    category_id: "", bank_id: "", notes: kind === "contribution" && record && "note" in record ? String(record.note) : "",
     currency: (record && "currency" in record && record.currency) || currency,
     limit: "", target: "", target_date: "", recurrence_enabled: "false", installment_count: "2", interval_months: "1", weekend_action: "0",
-    ...(kind === "settle" || kind === "contribute" ? {} : Object.fromEntries(Object.entries(record || {}).map(([key, value]) => [key, value == null ? "" : String(value)]))),
+    ...(kind === "settle" || kind === "contribute" || kind === "contribution" ? {} : Object.fromEntries(Object.entries(record || {}).map(([key, value]) => [key, value == null ? "" : String(value)]))),
   }));
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -199,7 +199,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     closeDialog();
   };
   const text = (name: string, required = true) => <Input key={name} kind="text" label={t(name)} value={form[name] || ""} required={required} maxLength={name === "notes" ? 500 : 120} disabled={busy} onChange={event => update(name, event.target.value)} />;
-  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute"} currency={kind === "transactions" ? amountCurrency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy || (kind === "transactions" && !!record && currencyChanged)} onValueChange={(value: string) => update(name, value)} />;
+  const amount = (name: string, required = true) => <Input key={name} kind="amount" allowNegative={name === "initial_balance" || kind === "contribute" || kind === "contribution"} currency={kind === "transactions" ? amountCurrency : currency} label={t(name)} value={form[name] || ""} required={required} disabled={busy || (kind === "transactions" && !!record && currencyChanged)} onValueChange={(value: string) => update(name, value)} />;
   const date = (name: string, required = true) => <Input key={name} kind="date" label={t(name)} value={form[name] || ""} required={required} disabled={busy} onValueChange={(value: string) => update(name, value)} />;
   const options = (name: string, values: { id: string; name: string }[], optional = false) => {
     const items = optional ? [{ id: "", name: t(name === "category_id" ? "allCategories" : "choose") }, ...values] : values;
@@ -233,6 +233,10 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     try {
       if (kind === "settle") await personalApi.settle(record!.id, { bank_id: form.bank_id, amount: form.amount || undefined, value_date: form.value_date, idempotency_key: key.current });
       else if (kind === "contribute") await personalApi.contribute(record!.id, { amount: form.amount, note: form.notes, idempotency_key: key.current });
+      else if (kind === "contribution") {
+        if (!goal || !record) throw new Error(t("error"));
+        await personalApi.editContribution(goal.id, record.id, { amount: form.amount, note: form.notes });
+      }
       else if (kind === "transfer") await personalApi.transfer({ source_bank_id: form.source_bank_id, destination_bank_id: form.destination_bank_id, amount: form.amount, value_date: form.value_date, notes: form.notes, idempotency_key: key.current });
       else {
         let payload: Record<string, unknown> = {};
@@ -305,7 +309,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
     finally { lock.current = false; setBusy(false); }
   };
 
-  return <FloatingDialog isOpen title={kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={attemptClose} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "currency" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }, { value: "currency", label: t("tabCurrency"), panelId: "personal-record-panel" }]} /> : undefined} overlay={showCloseConfirm ? <div className="absolute inset-0 z-20 flex items-end justify-center bg-black/20 p-0 backdrop-blur-[2px] md:items-center md:p-4" role="alertdialog" aria-modal="true" aria-labelledby="personal-close-confirm-title" aria-describedby="personal-close-confirm-desc">
+  return <FloatingDialog isOpen title={kind === "contribution" ? t("editContribution") : kind === "transactions" && !record && transactionKind ? t(transactionKind === "income" ? "createCreditEntry" : "createDebitEntry") : t(["settle", "contribute", "transfer"].includes(kind) ? kind : record ? "edit" : "create")} description={t(record && kind === "transactions" ? "editDialogHint" : kind === "contribution" ? "contributionEditHint" : `${kind}DialogHint`)} closeLabel={t("close")} onClose={attemptClose} onSubmit={save} busy={busy} loading={loading} width={600} height={650} tabs={kind === "transactions" ? <SegmentedControl<"details" | "currency" | "recurrence"> id="personal-record-tabs" value={activeTab} onChange={setActiveTab} label={t("tabs")} items={[{ value: "details", label: t("tabDetails"), panelId: "personal-record-panel" }, { value: "recurrence", label: t("tabRecurrence"), panelId: "personal-record-panel" }, { value: "currency", label: t("tabCurrency"), panelId: "personal-record-panel" }]} /> : undefined} overlay={showCloseConfirm ? <div className="absolute inset-0 z-20 flex items-end justify-center bg-black/20 p-0 backdrop-blur-[2px] md:items-center md:p-4" role="alertdialog" aria-modal="true" aria-labelledby="personal-close-confirm-title" aria-describedby="personal-close-confirm-desc">
     <div className="w-full rounded-t-2xl border border-gray-200 bg-white shadow-2xl md:max-w-md md:rounded-lg">
       <div className="border-b border-gray-100 px-5 py-4">
         <h2 id="personal-close-confirm-title" className="text-[15px] font-semibold text-gray-900">{t("entriesModal:confirmDiscard.title")}</h2>
@@ -341,7 +345,7 @@ export default function PersonalRecordDialog({ kind, record, currency, multiCurr
         {kind === "goals" && <>{text("name")}{amount("target")}{date("target_date", false)}</>}
         {kind === "settle" && <><div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs leading-6 text-gray-600 sm:col-span-2">{t("partialPaymentHint")}<p className="mt-1 font-medium text-gray-800">{t("open_amount")}: {formatCurrency(record && "open_amount" in record ? record.open_amount : "0", currency)}</p></div>{options("bank_id", accounts)}{amount("amount")}{date("value_date")}</>}
         {kind === "transfer" && <>{options("source_bank_id", accounts)}{options("destination_bank_id", accounts.filter(item => item.id !== form.source_bank_id))}{amount("amount")}{date("value_date")}{text("notes", false)}</>}
-        {kind === "contribute" && <>{amount("amount")}{text("notes", false)}<p className="text-xs leading-6 text-slate-500 sm:col-span-2">{t("contributionHint")}</p></>}
+        {(kind === "contribute" || kind === "contribution") && <>{amount("amount")}{text("notes", false)}{kind === "contribute" && <p className="text-xs leading-6 text-slate-500 sm:col-span-2">{t("contributionHint")}</p>}</>}
       </>}
       {activeTab === "currency" && kind === "transactions" && <div className="space-y-5 sm:col-span-2">
         {!multiCurrency && <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">{t("currencySingleHint")}</p>}

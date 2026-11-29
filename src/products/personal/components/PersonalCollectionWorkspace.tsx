@@ -12,11 +12,12 @@ import Popover from "@/shared/ui/Popover";
 import { Select } from "@/shared/ui/Select";
 import CategoryImportLanguageDialog, { type CategoryImportLanguage } from "@/shared/ui/CategoryImportLanguageDialog";
 import SettingsFilters from "@/shared/ui/Settings/SettingsFilters";
+import SettingsSurface from "@/shared/ui/Settings/SettingsSurface";
 import { SettingsClearFilters, SettingsFilter } from "@/shared/ui/Settings/SettingsFilter";
 import { personalApi } from "../services/api";
 import { usePersonalReadRevision } from "../hooks/usePersonalReadRevision";
 import { useCollectionColumns } from "./useCollectionColumns";
-import type { PersonalWorkspaceCollection, PersonalRecord } from "../types";
+import type { PersonalWorkspaceCollection, PersonalRecord, PersonalGoal, PersonalGoalContribution, PersonalCategory } from "../types";
 import PersonalRecordPreview from "./PersonalRecordPreview";
 import PersonalRecordDialog from "./PersonalRecordDialog";
 import PersonalCategorySidePanel from "./PersonalCategorySidePanel";
@@ -41,6 +42,7 @@ export default function PersonalCollectionWorkspace({ collection, settings = fal
   const readOnly = readonlyWorkspace(workspace?.lifecycle);
   const readRevision = usePersonalReadRevision();
   const isCategories = collection === "categories";
+  const chipFilters = settings || collection === "budgets" || collection === "goals";
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [kind, setKind] = useState<CategoryKind[]>([]);
@@ -52,7 +54,7 @@ export default function PersonalCollectionWorkspace({ collection, settings = fal
   const kindAnchorRef = useRef<HTMLDivElement | null>(null);
   const statusAnchorRef = useRef<HTMLDivElement | null>(null);
   const [preview, setPreview] = useState<PersonalRecord | null>(null);
-  const [dialog, setDialog] = useState<{ kind: PersonalWorkspaceCollection | "contribute"; record?: PersonalRecord | null } | null>(null);
+  const [dialog, setDialog] = useState<{ kind: PersonalWorkspaceCollection | "contribute" | "contribution"; record?: PersonalRecord | PersonalGoalContribution | null; goal?: PersonalGoal | null } | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [importingDefaults, setImportingDefaults] = useState(false);
@@ -113,10 +115,10 @@ export default function PersonalCollectionWorkspace({ collection, settings = fal
     setStatuses(["active"]);
     setAppliedStatuses(["active"]);
   };
-  return <div className="space-y-5">
-    {!settings && <header className="flex flex-wrap items-start justify-between gap-4"><div><h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t(collection)}</h1><p className="mt-1.5 text-sm text-gray-500">{t(`${collection}Description`)}</p></div>{canCreate && <Button type="button" onClick={() => setDialog({ kind: collection })}>{t("create")}</Button>}</header>}
+  return <SettingsSurface><div className="space-y-5">
+    {!settings && <header className="flex flex-wrap items-start justify-between gap-4"><div><h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t(collection)}</h1><p className="mt-1.5 text-sm text-gray-500">{t(`${collection}Description`)}</p></div>{canCreate && !chipFilters && <Button type="button" onClick={() => setDialog({ kind: collection })}>{t("create")}</Button>}</header>}
     {!readOnly && !canCreate && capacityCount !== undefined && addEntitlement?.limits.limit !== null && addEntitlement?.limits.limit !== undefined && capacityCount >= addEntitlement.limits.limit && <p className="text-xs text-gray-500">{t("access.resourceCapacityReached", { limit: addEntitlement.limits.limit })}</p>}
-    {settings ? <>
+    {chipFilters ? <>
       <div className="settings-toolbar mb-4">
         <SettingsFilters active={hasSettingsFilters}>
           <div ref={searchAnchorRef}><SettingsFilter label={t("search")} value={appliedSearch ? `• ${appliedSearch}` : undefined} active={!!appliedSearch} expanded={openFilter === "search"} onClick={() => setOpenFilter(current => current === "search" ? null : "search")} onClear={appliedSearch ? () => { setSearch(""); setAppliedSearch(""); } : undefined} /></div>
@@ -167,10 +169,10 @@ export default function PersonalCollectionWorkspace({ collection, settings = fal
       try { await personalApi.remove(collection, row.id); }
       catch (cause) { setError(apiErrorMessage(cause, t("error"))); throw cause; }
     }} onDeleted={refresh}/>
-    <PersonalRecordPreview collection={collection} record={preview} currency={workspace?.currency} readOnly={readOnly || !canEdit} onClose={() => setPreview(null)} onEdit={edit} onSettle={() => {}} onContribute={row => { if (collection === "goals" && canEdit) setDialog({ kind: "contribute", record: row }); }}/>
+    <PersonalRecordPreview collection={collection} record={preview} currency={workspace?.currency} readOnly={readOnly || !canEdit} onClose={() => setPreview(null)} onEdit={edit} onSettle={() => {}} onContribute={row => { if (collection === "goals" && canEdit) setDialog({ kind: "contribute", record: row }); }} onEditContribution={(goal, contribution) => { if (collection === "goals" && canEdit) setDialog({ kind: "contribution", record: contribution, goal }); }} onDeleteContribution={async (goal, contribution) => { await personalApi.removeContribution(goal.id, contribution.id); refresh(); }}/>
     {dialog?.kind === "categories"
-      ? <PersonalCategorySidePanel key={`categories:${dialog.record?.id || "new"}`} record={dialog.record} onClose={() => setDialog(null)} onSaved={refresh}/>
-      : dialog && <PersonalRecordDialog key={`${dialog.kind}:${dialog.record?.id || "new"}`} kind={dialog.kind} record={dialog.record} currency={workspace?.currency || "EUR"} multiCurrencyEnabled={Boolean(workspace?.multi_currency_enabled)} onClose={() => setDialog(null)} onSaved={refresh}/>}
+      ? <PersonalCategorySidePanel key={`categories:${dialog.record?.id || "new"}`} record={dialog.record as PersonalCategory | null} onClose={() => setDialog(null)} onSaved={refresh}/>
+      : dialog && <PersonalRecordDialog key={`${dialog.kind}:${dialog.record?.id || "new"}`} kind={dialog.kind} record={dialog.record} goal={dialog.goal} currency={workspace?.currency || "EUR"} multiCurrencyEnabled={Boolean(workspace?.multi_currency_enabled)} onClose={() => setDialog(null)} onSaved={refresh}/>}
     <CategoryImportLanguageDialog open={importOpen} busy={importingDefaults} onClose={() => { if (!importingDefaults) setImportOpen(false); }} onConfirm={language => void importDefaults(language)} />
-  </div>;
+  </div></SettingsSurface>;
 }
