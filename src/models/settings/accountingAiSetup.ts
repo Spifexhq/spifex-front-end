@@ -26,6 +26,17 @@ export interface AiSetupSection {
   questions: AiSetupQuestion[];
 }
 
+export interface AiSetupCountryOption {
+  value: string;
+  label_key: string;
+}
+
+export interface AiSetupQuestionnaireResponse {
+  level: AiSetupLevel;
+  country: string;
+  sections: AiSetupSection[];
+}
+
 export interface AiSetupCategory {
   id?: string;
   code: string;
@@ -91,6 +102,7 @@ export interface AiSetupContext {
   level: AiSetupLevel;
   level_options: AiSetupLevel[];
   questionnaires: Record<AiSetupLevel, AiSetupSection[]>;
+  country_options: AiSetupCountryOption[];
   defaults: { currency: string; country?: string };
   existing: {
     categories: AiSetupCategory[];
@@ -110,6 +122,40 @@ export interface AiSetupPreviewRequest {
   language: AiSetupLanguage;
   answers: Record<string, string | string[] | boolean>;
   assumption_feedback?: AiSetupAssumptionFeedback[];
+  improvement_feedback?: string[];
+}
+
+export type AiSetupStageKey =
+  | "accounts"
+  | "account_review"
+  | "categories"
+  | "correlations"
+  | "conversion"
+  | "final_review";
+
+export interface AiSetupAnalysisStage {
+  key: AiSetupStageKey;
+  status: "pass" | "attention";
+  counts: Record<string, number>;
+}
+
+export interface AiSetupAnalysisIssue {
+  stage: AiSetupStageKey;
+  code: string;
+  message: string;
+}
+
+export interface AiSetupAnalysis {
+  categories_exist: boolean;
+  category_strategy: "generated" | "existing_extended" | "existing_reused";
+  counts: {
+    existing_categories: number;
+    generated_categories: number;
+    complementary_categories: number;
+    total_categories: number;
+  };
+  stages: AiSetupAnalysisStage[];
+  issues: AiSetupAnalysisIssue[];
 }
 
 export interface AiSetupAssumptionFeedback {
@@ -124,10 +170,12 @@ export interface AiSetupPreviewResponse {
   prompt_version: string | null;
   language: AiSetupLanguage;
   level: AiSetupLevel;
+  country: string;
   can_apply: boolean;
   blockers: AiSetupMessage[];
   warnings: AiSetupMessage[];
   assumptions: AiSetupMessage[];
+  analysis: AiSetupAnalysis | null;
   category_labels?: Record<string, string>;
   summary: AiSetupSummary;
   revision: string;

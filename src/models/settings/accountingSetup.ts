@@ -10,6 +10,7 @@ export interface AccountingSetupStatus {
   revision: string;
   steps: SetupStep[];
   profile: { mode: "personal" | "organizational"; currency: string };
+  bank_accounts: { count: number; available: boolean; required: boolean };
   primary_book_id: string | null;
   activated_at: string | null;
 }

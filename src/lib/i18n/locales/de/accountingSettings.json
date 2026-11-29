@@ -1024,7 +1024,10 @@
     "available": "Verfügbar",
     "reviewIssue": "Prüfen",
     "issueCount": "{{count}} Elemente benötigen Aufmerksamkeit",
-    "openStep": "Öffnen"
+    "openStep": "Öffnen",
+    "openBankSettings": "Bankkonto hinzufügen",
+    "bankPrerequisiteTitle": "Fügen Sie zuerst ein Bankkonto hinzu",
+    "bankPrerequisite": "Die Buchhaltungseinrichtung benötigt mindestens ein aktives Bankkonto, damit Einnahmen, Ausgaben und Überweisungen mit den Büchern verknüpft werden können. Fügen Sie ein Bankkonto hinzu und fahren Sie dann fort."
   },
   "footer": {
     "book": "Buch",
@@ -1157,6 +1160,9 @@
       "accounting": {
         "title": "Buchhaltung",
         "description": "Basis, Kontenrahmentiefe und Berichtsstruktur."
+      },
+      "country": {
+        "description": "Das Land bestimmt die rechtlichen, steuerlichen und lokalen Berichtsfragen."
       }
     },
     "questions": {
@@ -1343,6 +1349,114 @@
       "suppliers": {
         "label": "Kaufen Sie bei Lieferanten auf Kredit?",
         "help": "Rechnungen, die nach Erhalt von Waren oder Leistungen bezahlt werden."
+      },
+      "br_nfe": {
+        "label": "Stellen Sie elektronische NF-e-Rechnungen aus?",
+        "help": "Bundesweite elektronische Rechnung für Waren oder Dienstleistungen."
+      },
+      "br_iss": {
+        "label": "Zahlen Sie die kommunale Dienstleistungssteuer (ISS)?",
+        "help": "Kommunale Steuer auf Dienstleistungen, üblich für Unternehmen und Freiberufler."
+      },
+      "br_payroll_charges": {
+        "label": "Zahlen Sie brasilianische Arbeitgeberabgaben (INSS/FGTS)?",
+        "help": "Arbeitgeberbeiträge und Einzahlungen in den Abfindungsfonds."
+      },
+      "us_state_sales_tax": {
+        "label": "Erheben Sie staatliche Umsatzsteuer?",
+        "help": "Registrierung und Meldung in einem oder mehreren Bundesstaaten."
+      },
+      "us_1099_contractors": {
+        "label": "Zahlen Sie Auftragnehmer mit Formular 1099?",
+        "help": "Selbstständige Dienstleister."
+      },
+      "us_use_tax": {
+        "label": "Müssen Sie Use Tax verfolgen?",
+        "help": "Steuer auf Waren, die in einem Staat genutzt werden, in dem sie beim Kauf nicht besteuert wurden."
+      },
+      "pt_saft": {
+        "label": "Müssen Sie SAF-T-Dateien exportieren?",
+        "help": "Standardisierte Steuerprüfungsdatei."
+      },
+      "pt_iva_cash": {
+        "label": "Sind Sie im IVA-Kassenregime?",
+        "help": "Die Umsatzsteuer wird bei Zahlung der Rechnung fällig, nicht bei Ausstellung."
+      },
+      "pt_social_security": {
+        "label": "Zahlen Sie portugiesische Sozialversicherung?",
+        "help": "Arbeitgeber- und Selbstständigenbeiträge."
+      },
+      "es_iva_filing": {
+        "label": "Wie oft melden Sie die IVA?",
+        "help": "Üblicher Meldezeitraum Ihres Unternehmens."
+      },
+      "es_intra_eu": {
+        "label": "Handeln Sie mit anderen EU-Ländern?",
+        "help": "Innergemeinschaftliche Lieferungen, Erwerbe oder Dienstleistungen."
+      },
+      "es_sii": {
+        "label": "Sind Sie im SII-System?",
+        "help": "Unmittelbare Umsatzsteuerinformation für größere Unternehmen."
+      },
+      "fr_tva_regime": {
+        "label": "Welches TVA-Regime gilt?",
+        "help": "Normal, vereinfacht oder Franchise en base."
+      },
+      "fr_fec": {
+        "label": "Müssen Sie FEC-Dateien erstellen?",
+        "help": "Datei der Buchungssätze für die Steuerprüfung."
+      },
+      "fr_einvoicing": {
+        "label": "Sind Sie von der französischen E-Rechnung betroffen?",
+        "help": "Pflichten zur elektronischen Rechnung für inländische B2B-Verkäufe."
+      },
+      "de_ust_regime": {
+        "label": "Welches USt-Regime gilt?",
+        "help": "Regelsteuersatz, Kleinunternehmerregelung oder Pauschale."
+      },
+      "de_euer": {
+        "label": "Führen Sie eine EÜR-Gewinnermittlung?",
+        "help": "Vereinfachte Gewinn- und Verlustrechnung für Kleinunternehmen."
+      },
+      "de_trade_tax": {
+        "label": "Zahlen Sie Gewerbesteuer?",
+        "help": "Kommunale Steuer auf den Gewinn des Gewerbebetriebs."
+      },
+      "uk_vat_scheme": {
+        "label": "Welches britische VAT-Regime gilt?",
+        "help": "Standard, Flat Rate, Cash Accounting oder Margin Scheme."
+      },
+      "uk_mtd": {
+        "label": "Sind Sie zu Making Tax Digital verpflichtet?",
+        "help": "Digitale Umsatzsteueraufzeichnungen und -meldungen."
+      },
+      "uk_paye": {
+        "label": "Führen Sie PAYE-Lohnabrechnungen durch?",
+        "help": "Lohnsteuer und National Insurance für Mitarbeiter."
+      },
+      "sa_zatca_phase": {
+        "label": "Welche ZATCA-E-Rechnungsphase gilt?",
+        "help": "Integrationsphase der saudischen elektronischen Rechnung."
+      },
+      "sa_zakat": {
+        "label": "Erklären Sie Zakat?",
+        "help": "Zakat-Pflichten für saudisches und GCC-Eigentum."
+      },
+      "sa_gosi": {
+        "label": "Zahlen Sie GOSI-Beiträge?",
+        "help": "Sozialversicherung für Mitarbeiter."
+      },
+      "eu_vat_scheme": {
+        "label": "Welches EU-Umsatzsteuerregime gilt?",
+        "help": "Standard-USt, OSS, Reverse Charge oder Befreiung."
+      },
+      "eu_intra_eu": {
+        "label": "Handeln Sie mit anderen EU-Ländern?",
+        "help": "Innergemeinschaftliche Lieferungen, Erwerbe oder Dienstleistungen."
+      },
+      "eu_einvoicing": {
+        "label": "Verlangt Ihr Land E-Rechnungen?",
+        "help": "Nationale oder grenzüberschreitende Regeln für elektronische Rechnungen."
       }
     },
     "options": {
@@ -1411,7 +1525,73 @@
       "new_products": "Neue Produkte einführen",
       "equipment": "Geräte oder Fahrzeuge kaufen",
       "fundraising": "Investition oder Kredit aufnehmen",
-      "new_locations": "Neuen Standort eröffnen"
+      "new_locations": "Neuen Standort eröffnen",
+      "brazil": "Brasilien",
+      "usa": "Vereinigte Staaten",
+      "portugal": "Portugal",
+      "spain": "Spanien",
+      "france": "Frankreich",
+      "germany": "Deutschland",
+      "united_kingdom": "Vereinigtes Königreich",
+      "saudi_arabia": "Saudi-Arabien",
+      "european_union": "Anderes EU-Land",
+      "mei": "MEI - Einzelmikrounternehmer",
+      "simples_nacional": "Simples-Nacional-Unternehmen",
+      "ltda": "Limitada (Ltda.)",
+      "sa": "Sociedade Anonima (S.A.)",
+      "llc": "Gesellschaft mit beschränkter Haftung (LLC)",
+      "s_corp": "S-Corporation",
+      "c_corp": "C-Corporation",
+      "sole_proprietor": "Einzelunternehmer",
+      "unipessoal": "Sociedade Unipessoal",
+      "lda": "Sociedade por Quotas (Lda.)",
+      "autonomo": "Selbstständiger",
+      "sl": "Sociedad Limitada (S.L.)",
+      "cooperative": "Genossenschaft",
+      "micro_entreprise": "Mikrounternehmen",
+      "sarl": "SARL",
+      "sas": "SAS",
+      "einzelunternehmen": "Einzelunternehmen",
+      "gmbh": "GmbH",
+      "ug": "UG (haftungsbeschränkt)",
+      "kg": "KG",
+      "ag": "AG",
+      "sole_trader": "Einzelkaufmann",
+      "ltd": "Private Limited Company (Ltd)",
+      "llp": "Limited Liability Partnership (LLP)",
+      "sole_establishment": "Einzelbetrieb",
+      "jsc": "Aktiengesellschaft (JSC)",
+      "simples": "Simples Nacional",
+      "lucro_presumido": "Lucro Presumido",
+      "lucro_real": "Lucro Real",
+      "mei_tax": "Feste monatliche MEI-Steuer",
+      "state_sales_tax": "Staatliche Umsatzsteuer",
+      "federal_only": "Nur Bundessteuer",
+      "iva": "IVA",
+      "irc": "IRC",
+      "isencao": "Umsatzsteuerbefreiung",
+      "igic": "IGIC (Kanaren)",
+      "irpf": "IRPF",
+      "tva": "TVA",
+      "franchise": "Franchise en base de TVA",
+      "ust": "Umsatzsteuer (USt)",
+      "kleinunternehmer": "Kleinunternehmerregelung",
+      "flat_rate": "Flat-Rate-Regelung",
+      "margin": "Margenregelung",
+      "zakat": "Zakat",
+      "oss": "One Stop Shop (OSS)",
+      "reverse_charge": "Reverse Charge",
+      "exempt": "Umsatzsteuerbefreiung",
+      "apr": "5. April",
+      "monthly": "Monatlich",
+      "quarterly": "Vierteljährlich",
+      "annual": "Jährlich",
+      "normal": "Normales Regime",
+      "simplified": "Vereinfachtes Regime",
+      "small_business": "Kleinunternehmerregelung",
+      "phase_1": "ZATCA Phase 1",
+      "phase_2": "ZATCA Phase 2 (Integration)",
+      "not_required": "Nicht erforderlich"
     },
     "summary": {
       "books": "Bücher",
@@ -1502,7 +1682,52 @@
     "downloadChartCsv": "CSV herunterladen",
     "copyChart": "Zeilen kopieren",
     "copied": "Kopiert",
-    "copyError": "Die Planzeilen konnten nicht kopiert werden."
+    "copyError": "Die Planzeilen konnten nicht kopiert werden.",
+    "loadingQuestions": "Fragen für dieses Land werden geladen...",
+    "improvementsTitle": "Verbesserungspunkte",
+    "improvementsHelp": "Beschreiben Sie, was an Konten, Kategorien oder Bankverknüpfungen geändert werden soll. Wir erzeugen eine neue Vorschau mit Ihren Punkten.",
+    "improvementsPlaceholder": "Zum Beispiel: Kartenentgelte von Bankgebühren trennen und eine Kategorie für Marktplatzprovisionen hinzufügen.",
+    "regenerateWithFeedback": "Mit diesen Punkten erneut erzeugen",
+    "analysis": {
+      "title": "Fachliche Prüfung",
+      "categoryCounts": "{{existing}} vorhandene Kategorien, {{generated}} ergänzende",
+      "noCounts": "Keine Einträge",
+      "issuesTitle": "Zu prüfende Punkte",
+      "allClear": "Alle Prüfungen bestanden.",
+      "confirmReview": "Ich habe die stufenweise Analyse geprüft",
+      "confirmReviewHelp": "Bestätigen Sie Konten, Kategorien und Verknüpfungen vor dem Anwenden.",
+      "strategy": {
+        "generated": "Es gab keine Kategorien, daher wurde ein vollständiger Satz erzeugt und geprüft.",
+        "existing_extended": "Die vorhandenen Kategorien wurden beibehalten und ergänzende Kategorien hinzugefügt.",
+        "existing_reused": "Die vorhandenen Kategorien wurden beibehalten und in den Regeln wiederverwendet."
+      },
+      "status": {
+        "pass": "Bestanden",
+        "attention": "Prüfen"
+      },
+      "stages": {
+        "accounts": "Konten erzeugt",
+        "account_review": "Kontenpassung",
+        "categories": "Kategorien",
+        "correlations": "Verknüpfungen",
+        "conversion": "Systemformat",
+        "final_review": "Abschlussprüfung"
+      },
+      "counts": {
+        "accounts": "Konten",
+        "posting_accounts": "Buchungskonten",
+        "issues": "Probleme",
+        "existing": "vorhanden",
+        "generated": "erzeugt",
+        "total": "gesamt",
+        "rules": "Regeln",
+        "bank_mappings": "Bankverknüpfungen",
+        "unmapped_banks": "nicht verknüpfte Banken",
+        "categories_without_rules": "Kategorien ohne Regeln",
+        "books": "Bücher",
+        "warnings": "Warnungen"
+      }
+    }
   },
   "overview": {
     "title": "Buchhaltungsübersicht",

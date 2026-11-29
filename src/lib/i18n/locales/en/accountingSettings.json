@@ -1024,7 +1024,10 @@
     "available": "Available",
     "reviewIssue": "Review",
     "issueCount": "{{count}} items need attention",
-    "openStep": "Open"
+    "openStep": "Open",
+    "openBankSettings": "Add a bank account",
+    "bankPrerequisiteTitle": "Add a bank account first",
+    "bankPrerequisite": "Accounting setup needs at least one active bank account so receipts, payments and transfers can be linked to the books. Add a bank account, then continue the setup."
   },
   "footer": {
     "book": "Book",
@@ -1157,6 +1160,9 @@
       "accounting": {
         "title": "Accounting",
         "description": "Basis, chart depth and reporting structure."
+      },
+      "country": {
+        "description": "The country shapes the legal, tax and local reporting questions."
       }
     },
     "questions": {
@@ -1343,6 +1349,114 @@
       "suppliers": {
         "label": "Do you buy from suppliers on credit?",
         "help": "Bills paid after receiving goods or services."
+      },
+      "br_nfe": {
+        "label": "Do you issue NF-e electronic invoices?",
+        "help": "Federal electronic invoice for goods or services."
+      },
+      "br_iss": {
+        "label": "Do you pay municipal service tax (ISS)?",
+        "help": "Municipal tax on services, common for companies and freelancers."
+      },
+      "br_payroll_charges": {
+        "label": "Do you pay Brazilian payroll charges (INSS/FGTS)?",
+        "help": "Employer social contributions and severance fund deposits."
+      },
+      "us_state_sales_tax": {
+        "label": "Do you collect state sales tax?",
+        "help": "Sales tax registration and filing in one or more states."
+      },
+      "us_1099_contractors": {
+        "label": "Do you pay contractors reported on Form 1099?",
+        "help": "Independent contractors paid for services."
+      },
+      "us_use_tax": {
+        "label": "Do you need to track use tax?",
+        "help": "Tax on goods used in a state where they were not taxed at purchase."
+      },
+      "pt_saft": {
+        "label": "Are you required to export SAF-T files?",
+        "help": "Standard audit file for tax purposes."
+      },
+      "pt_iva_cash": {
+        "label": "Are you on the IVA cash regime?",
+        "help": "VAT is due when invoices are paid, not when issued."
+      },
+      "pt_social_security": {
+        "label": "Do you pay Portuguese social security?",
+        "help": "Employer and self-employed social contributions."
+      },
+      "es_iva_filing": {
+        "label": "How often do you file IVA?",
+        "help": "The usual filing period for your business."
+      },
+      "es_intra_eu": {
+        "label": "Do you trade with other EU countries?",
+        "help": "Intra-community supplies, acquisitions or services."
+      },
+      "es_sii": {
+        "label": "Are you in the SII immediate supply system?",
+        "help": "Immediate VAT information supply for larger businesses."
+      },
+      "fr_tva_regime": {
+        "label": "Which TVA regime applies?",
+        "help": "Normal, simplified or franchise en base."
+      },
+      "fr_fec": {
+        "label": "Do you need to produce FEC files?",
+        "help": "Fichier des ecritures comptables for tax audit."
+      },
+      "fr_einvoicing": {
+        "label": "Are you affected by French e-invoicing?",
+        "help": "Electronic invoice obligations for domestic business-to-business sales."
+      },
+      "de_ust_regime": {
+        "label": "Which USt regime applies?",
+        "help": "Standard VAT, small-business rule or flat-rate scheme."
+      },
+      "de_euer": {
+        "label": "Do you keep an EÜR profit statement?",
+        "help": "Simple profit and loss statement for small businesses."
+      },
+      "de_trade_tax": {
+        "label": "Do you pay trade tax (Gewerbesteuer)?",
+        "help": "Municipal trade tax on business profits."
+      },
+      "uk_vat_scheme": {
+        "label": "Which UK VAT scheme applies?",
+        "help": "Standard, Flat Rate, cash accounting or margin scheme."
+      },
+      "uk_mtd": {
+        "label": "Are you required to use Making Tax Digital?",
+        "help": "Digital VAT records and submissions."
+      },
+      "uk_paye": {
+        "label": "Do you run PAYE payroll?",
+        "help": "Payroll tax and National Insurance for employees."
+      },
+      "sa_zatca_phase": {
+        "label": "Which ZATCA e-invoicing phase applies?",
+        "help": "Saudi electronic invoicing integration phase."
+      },
+      "sa_zakat": {
+        "label": "Do you file Zakat?",
+        "help": "Zakat obligations for Saudi and GCC ownership."
+      },
+      "sa_gosi": {
+        "label": "Do you pay GOSI contributions?",
+        "help": "Social insurance for employees."
+      },
+      "eu_vat_scheme": {
+        "label": "Which EU VAT scheme applies?",
+        "help": "Standard VAT, OSS, reverse charge or exemption."
+      },
+      "eu_intra_eu": {
+        "label": "Do you trade with other EU countries?",
+        "help": "Intra-community supplies, acquisitions or services."
+      },
+      "eu_einvoicing": {
+        "label": "Does your country require e-invoicing?",
+        "help": "Domestic or cross-border electronic invoice rules."
       }
     },
     "options": {
@@ -1411,7 +1525,73 @@
       "new_products": "Launch new products",
       "equipment": "Buy equipment or vehicles",
       "fundraising": "Raise investment or a loan",
-      "new_locations": "Open a new location"
+      "new_locations": "Open a new location",
+      "brazil": "Brazil",
+      "usa": "United States",
+      "portugal": "Portugal",
+      "spain": "Spain",
+      "france": "France",
+      "germany": "Germany",
+      "united_kingdom": "United Kingdom",
+      "saudi_arabia": "Saudi Arabia",
+      "european_union": "Other European Union country",
+      "mei": "MEI - individual micro-entrepreneur",
+      "simples_nacional": "Simples Nacional company",
+      "ltda": "Limitada (Ltda.)",
+      "sa": "Sociedade Anonima (S.A.)",
+      "llc": "Limited liability company (LLC)",
+      "s_corp": "S corporation",
+      "c_corp": "C corporation",
+      "sole_proprietor": "Sole proprietor",
+      "unipessoal": "Sociedade Unipessoal",
+      "lda": "Sociedade por Quotas (Lda.)",
+      "autonomo": "Autonomo",
+      "sl": "Sociedad Limitada (S.L.)",
+      "cooperative": "Cooperative",
+      "micro_entreprise": "Micro-entreprise",
+      "sarl": "SARL",
+      "sas": "SAS",
+      "einzelunternehmen": "Einzelunternehmen",
+      "gmbh": "GmbH",
+      "ug": "UG (haftungsbeschrankt)",
+      "kg": "KG",
+      "ag": "AG",
+      "sole_trader": "Sole trader",
+      "ltd": "Private limited company (Ltd)",
+      "llp": "Limited liability partnership (LLP)",
+      "sole_establishment": "Sole establishment",
+      "jsc": "Joint stock company (JSC)",
+      "simples": "Simples Nacional",
+      "lucro_presumido": "Lucro Presumido",
+      "lucro_real": "Lucro Real",
+      "mei_tax": "MEI fixed monthly tax",
+      "state_sales_tax": "State sales tax",
+      "federal_only": "Federal tax only",
+      "iva": "IVA",
+      "irc": "IRC",
+      "isencao": "VAT exemption",
+      "igic": "IGIC (Canary Islands)",
+      "irpf": "IRPF",
+      "tva": "TVA",
+      "franchise": "Franchise en base de TVA",
+      "ust": "Umsatzsteuer (USt)",
+      "kleinunternehmer": "Kleinunternehmer regulation",
+      "flat_rate": "Flat Rate Scheme",
+      "margin": "Margin scheme",
+      "zakat": "Zakat",
+      "oss": "One Stop Shop (OSS)",
+      "reverse_charge": "Reverse charge",
+      "exempt": "VAT exemption",
+      "apr": "5 April",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "annual": "Annual",
+      "normal": "Normal regime",
+      "simplified": "Simplified regime",
+      "small_business": "Small-business rule",
+      "phase_1": "ZATCA phase 1",
+      "phase_2": "ZATCA phase 2 (integration)",
+      "not_required": "Not required"
     },
     "summary": {
       "books": "Books",
@@ -1502,7 +1682,52 @@
     "downloadChartCsv": "Download CSV",
     "copyChart": "Copy rows",
     "copied": "Copied",
-    "copyError": "Could not copy the chart rows."
+    "copyError": "Could not copy the chart rows.",
+    "loadingQuestions": "Loading questions for this country...",
+    "improvementsTitle": "Improvement points",
+    "improvementsHelp": "Describe what should change in the accounts, categories or bank links. We generate a new preview with your points.",
+    "improvementsPlaceholder": "For example: separate card fees from bank fees and add a category for marketplace commissions.",
+    "regenerateWithFeedback": "Generate again with these points",
+    "analysis": {
+      "title": "Specialized review",
+      "categoryCounts": "{{existing}} existing categories, {{generated}} complementary",
+      "noCounts": "No items",
+      "issuesTitle": "Points to review",
+      "allClear": "All checks passed.",
+      "confirmReview": "I reviewed the staged analysis",
+      "confirmReviewHelp": "Confirm the accounts, categories and correlations before applying.",
+      "strategy": {
+        "generated": "No categories existed, so a complete category set was generated and checked.",
+        "existing_extended": "The existing categories were kept and complementary categories were added.",
+        "existing_reused": "The existing categories were kept and reused for the posting rules."
+      },
+      "status": {
+        "pass": "Passed",
+        "attention": "Review"
+      },
+      "stages": {
+        "accounts": "Accounts generated",
+        "account_review": "Account fit",
+        "categories": "Categories",
+        "correlations": "Correlations",
+        "conversion": "System format",
+        "final_review": "Final review"
+      },
+      "counts": {
+        "accounts": "accounts",
+        "posting_accounts": "posting accounts",
+        "issues": "issues",
+        "existing": "existing",
+        "generated": "generated",
+        "total": "total",
+        "rules": "rules",
+        "bank_mappings": "bank links",
+        "unmapped_banks": "unmapped banks",
+        "categories_without_rules": "categories without rules",
+        "books": "books",
+        "warnings": "warnings"
+      }
+    }
   },
   "overview": {
     "title": "Accounting overview",

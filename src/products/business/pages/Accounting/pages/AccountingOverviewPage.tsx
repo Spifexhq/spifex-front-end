@@ -128,13 +128,16 @@ function SetupOverview() {
 
   const chartStep = status.steps.find(step => step.key === "chart");
   const booksStep = status.steps.find(step => step.key === "books");
+  const banksReady = status.bank_accounts?.available !== false;
   const profileReady = chartStep?.available === true;
   const chartComplete = chartStep?.complete === true;
   const booksComplete = booksStep?.complete === true;
   const completed = status.steps.filter(step => step.complete).length;
   const percent = Math.round((completed / Math.max(status.steps.length, 1)) * 100);
   const issues: OverviewIssue[] = status.steps.flatMap(step => step.available ? step.issues.map(issue => ({ code: issue.code, account_code: issue.account_code, target: STEP_TARGET[step.key] })) : []);
-  const next = !profileReady
+  const next = !banksReady
+    ? { to: "/b/settings/banks", label: t("setupFlow.openBankSettings"), title: t("setupFlow.bankPrerequisiteTitle"), body: t("setupFlow.bankPrerequisite") }
+    : !profileReady
     ? { to: "/b/settings", label: t("setupFlow.openWorkspaceSettings"), title: t("setupFlow.openWorkspaceSettings"), body: t("setupFlow.currencyPrerequisite") }
     : !chartComplete
       ? { to: "/b/accounting/chart-of-accounts", label: t("setupFlow.openChart"), title: t("nav.chart"), body: t("setupFlow.descriptions.chart") }
@@ -165,6 +168,17 @@ function SetupOverview() {
       </div>
       <StatusPill tone={setupTone}>{t(`setupFlow.states.${status.status}`)}</StatusPill>
     </header>
+
+    {!banksReady ? <section className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4" role="status">
+      <div className="flex items-start gap-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-amber-200 bg-amber-100 text-amber-700"><CircleAlert size={18} aria-hidden="true"/></span>
+        <div className="min-w-0">
+          <h2 className="text-sm font-semibold text-amber-900">{t("setupFlow.bankPrerequisiteTitle")}</h2>
+          <p className="mt-1 text-xs leading-5 text-amber-950">{t("setupFlow.bankPrerequisite")}</p>
+        </div>
+      </div>
+      <Link to="/b/settings/banks" className="inline-flex h-8 items-center gap-2 rounded-md border border-amber-300 bg-white px-3 text-[12px] font-medium text-amber-900 transition-colors hover:bg-amber-100">{t("setupFlow.openBankSettings")}<ArrowRight size={13} aria-hidden="true"/></Link>
+    </section> : null}
 
     {activationError ? <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">{activationError}</p> : null}
 

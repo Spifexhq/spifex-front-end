@@ -5,9 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
 import { api } from "@/core/api/requests";
 import { apiErrorMessage } from "@/lib/apiErrorMessage";
-import { getCountries } from "@/lib/location/countries";
 import Button from "@/shared/ui/Button";
 import Card from "@/shared/ui/Card";
+import Checkbox from "@/shared/ui/Checkbox";
 import Textarea from "@/shared/ui/Input/Textarea";
 import PageSkeleton from "@/shared/ui/Loaders/PageSkeleton";
 import { Select } from "@/shared/ui/Select";
@@ -17,6 +17,7 @@ import type { AiSetupApplyResponse, AiSetupAssumptionFeedback, AiSetupContext, A
 import GuidedSetupStepper from "./GuidedSetupStepper";
 import QuestionField from "./QuestionField";
 import BlueprintPreview from "./BlueprintPreview";
+import SetupAnalysisReview from "./SetupAnalysisReview";
 import { clearAiSetupScratch, readAiSetupScratch, writeAiSetupScratch } from "./AccountingAiSetupScratch";
 
 type Answer = string | string[] | boolean;
@@ -33,8 +34,18 @@ function selectsOther(value: Answer | undefined) {
   return value === "other" || (Array.isArray(value) && value.includes("other"));
 }
 
+function countryOptionValue(value: unknown, options: { value: string; label_key: string }[], translate: (key: string) => string) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const raw = value.trim();
+  const direct = options.find(option => option.value === raw);
+  if (direct) return direct.value;
+  const normalized = raw.toLowerCase();
+  const byLabel = options.find(option => translate(option.label_key).toLowerCase() === normalized);
+  return byLabel?.value || "";
+}
+
 export default function AccountingAiSetupWizard({ onClose }: { source: string; onClose(): void }) {
-  const { t, i18n } = useTranslation("accountingSettings");
+  const { t } = useTranslation("accountingSettings");
   const { refresh } = useAccountingSetup();
   const { setHasProgress, busy, setBusy } = useAccountingAiSetup();
   const navigate = useNavigate();
@@ -52,18 +63,18 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
   const [answers, setAnswers] = useState<Answers>(scratch?.answers || {});
   const [preview, setPreview] = useState<AiSetupPreviewResponse | null>(null);
   const [assumptionFeedback, setAssumptionFeedback] = useState<Record<string, string>>({});
+  const [improvementFeedback, setImprovementFeedback] = useState("");
+  const [reviewConfirmed, setReviewConfirmed] = useState(false);
+  const [countrySections, setCountrySections] = useState<AiSetupSection[] | null>(null);
+  const [questionnaireLoading, setQuestionnaireLoading] = useState(false);
   const [result, setResult] = useState<AiSetupApplyResponse | null>(null);
   const [error, setError] = useState("");
-  const countryOptions = useMemo(() => getCountries(i18n.language).map(country => ({ value: country.label, label: country.label })), [i18n.language]);
-  const defaultCountry = useMemo(() => {
-    const raw = context?.defaults.country?.trim();
-    if (!raw) return "";
-    if (raw.length === 2) {
-      const match = getCountries(i18n.language).find(country => country.value.toUpperCase() === raw.toUpperCase());
-      if (match) return match.label;
-    }
-    return raw;
-  }, [context?.defaults.country, i18n.language]);
+  const questionnaireCache = useRef(new Map<string, AiSetupSection[]>());
+  const countryOptions = useMemo(() => context?.country_options || [], [context]);
+  const defaultCountry = useMemo(
+    () => countryOptionValue(context?.defaults.country, countryOptions, key => t(key)),
+    [context?.defaults.country, countryOptions, t],
+  );
 
   const loadContext = useCallback(async () => {
     setLoading(true);
@@ -91,20 +102,66 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
     if (step < 4 && keys.length > 0 && !onlyDefaultCountry) writeAiSetupScratch({ level, language, answers, step: Math.min(step, 2) });
   }, [answers, defaultCountry, language, level, step]);
   useEffect(() => {
-    if (!defaultCountry) return;
     setAnswers(previous => {
-      if (!previous.country) return { ...previous, country: defaultCountry };
-      const current = previous.country;
-      if (typeof current === "string" && current.length === 2) {
-        const localized = getCountries(i18n.language).find(country => country.value.toUpperCase() === current.toUpperCase())?.label;
-        return localized ? { ...previous, country: localized } : previous;
-      }
-      return previous;
+      const current = countryOptionValue(previous.country, countryOptions, key => t(key));
+      const normalized = current || defaultCountry;
+      if (!normalized || previous.country === normalized) return previous;
+      return { ...previous, country: normalized };
     });
-  }, [defaultCountry, i18n.language]);
+  }, [countryOptions, defaultCountry, t]);
   const go = (target: string) => { onClose(); navigate(target); };
 
-  const questionnaire = useMemo<AiSetupSection[]>(() => context?.questionnaires[level] || [], [context, level]);
+  const selectedCountry = useMemo(
+    () => countryOptionValue(answers.country, countryOptions, key => t(key)),
+    [answers.country, countryOptions, t],
+  );
+  const questionnaireKey = `${level}:${selectedCountry}`;
+  useEffect(() => {
+    if (step !== 1 || !selectedCountry) { setCountrySections(null); return; }
+    const cached = questionnaireCache.current.get(questionnaireKey);
+    if (cached) { setCountrySections(cached); return; }
+    let active = true;
+    setQuestionnaireLoading(true);
+    api.getAccountingAiSetupQuestionnaire({ level, country: selectedCountry })
+      .then(({ data }) => {
+        if (!active) return;
+        questionnaireCache.current.set(questionnaireKey, data.sections);
+        setCountrySections(data.sections);
+        // Switching country must not submit answers that belong to another
+        // country's closed schema.
+        const allowed = new Set<string>(["country"]);
+        for (const section of data.sections) {
+          for (const question of section.questions) {
+            allowed.add(question.key);
+            if (question.options.some(option => option.value === "other")) allowed.add(`${question.key}_other`);
+          }
+        }
+        setAnswers(previous => Object.fromEntries(
+          Object.entries(previous).filter(([key]) => allowed.has(key)),
+        ) as Answers);
+      })
+      .catch(() => { if (active) setCountrySections(null); })
+      .finally(() => { if (active) setQuestionnaireLoading(false); });
+    return () => { active = false; };
+  }, [level, questionnaireKey, selectedCountry, step]);
+
+  const countryQuestion = useMemo<AiSetupQuestion>(() => ({
+    key: "country",
+    type: "single",
+    required: true,
+    options: countryOptions,
+  }), [countryOptions]);
+  const countryOnlySection = useMemo<AiSetupSection[]>(() => [{
+    id: "company",
+    title_key: "guidedSetup.sections.company.title",
+    description_key: "guidedSetup.sections.country.description",
+    questions: [countryQuestion],
+  }], [countryQuestion]);
+  const questionnaire = useMemo<AiSetupSection[]>(() => {
+    if (!selectedCountry) return countryOnlySection;
+    if (countrySections) return countrySections;
+    return questionnaireLoading ? countryOnlySection : context?.questionnaires[level] || countryOnlySection;
+  }, [countryOnlySection, countrySections, context, level, questionnaireLoading, selectedCountry]);
   const questions = useMemo(() => questionnaire.flatMap(section => section.questions), [questionnaire]);
   const missingRequired = questions.filter(question =>
     (question.required && isEmpty(answers[question.key]))
@@ -115,9 +172,12 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
 
   const changeLevel = (next: AiSetupLevel) => {
     setLevel(next);
-    setAnswers(defaultCountry ? { country: defaultCountry } : {});
+    const retainedCountry = selectedCountry || defaultCountry;
+    setAnswers(retainedCountry ? { country: retainedCountry } : {});
+    setCountrySections(null);
     setPreview(null);
     setAssumptionFeedback({});
+    setReviewConfirmed(false);
     setError("");
   };
   const changeAnswer = (question: AiSetupQuestion, value: Answer) => {
@@ -126,8 +186,10 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
       if (!selectsOther(value)) delete next[`${question.key}_other`];
       return next;
     });
+    if (question.key === "country") setCountrySections(null);
     setPreview(null);
     setAssumptionFeedback({});
+    setReviewConfirmed(false);
   };
   const labelFor = (question: AiSetupQuestion, value: Answer | undefined) => {
     if (value === undefined) return t("guidedSetup.notAnswered");
@@ -149,14 +211,17 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
     setPreview(null);
     setStep(3);
     try {
+      const improvement = improvementFeedback.trim();
       const { data } = await api.previewAccountingAiSetup({
         level,
         language,
         answers,
         ...(feedback.length ? { assumption_feedback: feedback } : {}),
+        ...(improvement.length >= 3 ? { improvement_feedback: [improvement] } : {}),
       });
       setPreview(data);
       setAssumptionFeedback({});
+      setReviewConfirmed(false);
       if (!data.blueprint) setError(data.blockers[0]?.message || t("guidedSetup.generateError"));
     } catch (cause) {
       setError(apiErrorMessage(cause, t("guidedSetup.generateError")));
@@ -210,7 +275,11 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
     </Card>;
   }
   if (blocked) {
-    const target = blocker?.code === "profile_required" ? "/b/settings" : "/b/accounting/chart-of-accounts";
+    const target = blocker?.code === "profile_required"
+      ? "/b/settings"
+      : blocker?.code === "bank_accounts_required"
+        ? "/b/settings/banks"
+        : "/b/accounting/chart-of-accounts";
     return <Card as="section" radius="xl" tone="slate" padding="default" className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500"><Sparkles size={16} aria-hidden="true" /></span>
@@ -251,12 +320,13 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
       <h2 className="text-base font-semibold text-gray-900">{t("guidedSetup.questionsTitle")}</h2>
       <p className="mt-1 text-sm leading-6 text-gray-500">{t("guidedSetup.questionsBody")}</p>
     </div>
+    {questionnaireLoading && selectedCountry && !countrySections ? <p role="status" className="flex items-center gap-2 text-xs text-gray-500"><Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden="true"/>{t("guidedSetup.loadingQuestions")}</p> : null}
     <div className="space-y-5">
       {questionnaire.map(section => <fieldset key={section.id} className="space-y-3">
         <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t(section.title_key)}</legend>
         <p className="-mt-1.5 text-xs leading-5 text-gray-500">{t(section.description_key)}</p>
         <div className="grid gap-3 sm:grid-cols-2">
-          {section.questions.map(question => <div key={question.key} className={question.type === "boolean" ? "sm:col-span-2" : ""}><QuestionField question={question} value={answers[question.key]} onChange={value => changeAnswer(question, value)} options={question.key === "country" ? countryOptions : undefined} otherValue={typeof answers[`${question.key}_other`] === "string" ? String(answers[`${question.key}_other`]) : ""} onOtherChange={value => setAnswers(previous => ({ ...previous, [`${question.key}_other`]: value }))} /></div>)}
+          {section.questions.map(question => <div key={question.key} className={question.type === "boolean" || question.key === "country" ? "sm:col-span-2" : ""}><QuestionField question={question} value={answers[question.key]} onChange={value => changeAnswer(question, value)} options={question.key === "country" ? countryOptions.map(option => ({ value: option.value, label: t(option.label_key) })) : undefined} otherValue={typeof answers[`${question.key}_other`] === "string" ? String(answers[`${question.key}_other`]) : ""} onOtherChange={value => setAnswers(previous => ({ ...previous, [`${question.key}_other`]: value }))} /></div>)}
         </div>
       </fieldset>)}
     </div>
@@ -280,6 +350,7 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
         <h2 className="text-base font-semibold text-gray-900">{t("guidedSetup.previewTitle")}</h2>
         <p className="mt-1 text-sm leading-6 text-gray-500">{t("guidedSetup.previewBody")}</p>
       </div>
+      {preview.analysis ? <SetupAnalysisReview analysis={preview.analysis}/> : null}
       <BlueprintPreview preview={preview} banks={context.existing.bank_accounts}/>
       {preview.assumptions.length > 0 ? <section className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
         <div>
@@ -302,6 +373,30 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
           <Button type="button" variant="secondary" onClick={() => void generate(assumptionCorrections())} disabled={busy}>{t("guidedSetup.regenerateWithCorrections")}</Button>
         </div> : null}
       </section> : null}
+      <section className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
+        <div>
+          <h3 className="text-sm font-semibold text-gray-900">{t("guidedSetup.improvementsTitle")}</h3>
+          <p className="mt-1 text-xs leading-5 text-gray-500">{t("guidedSetup.improvementsHelp")}</p>
+        </div>
+        <Textarea
+          value={improvementFeedback}
+          onChange={event => setImprovementFeedback(event.target.value)}
+          placeholder={t("guidedSetup.improvementsPlaceholder")}
+          aria-label={t("guidedSetup.improvementsTitle")}
+          rows={3}
+          maxLength={600}
+        />
+        <div className="flex justify-end">
+          <Button type="button" variant="secondary" onClick={() => void generate(assumptionCorrections())} disabled={busy || improvementFeedback.trim().length < 3}>{t("guidedSetup.regenerateWithFeedback")}</Button>
+        </div>
+      </section>
+      {preview.can_apply ? <div className="flex items-start gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <Checkbox checked={reviewConfirmed} aria-label={t("guidedSetup.analysis.confirmReview")} onChange={event => setReviewConfirmed(event.target.checked)} />
+        <span className="min-w-0">
+          <span className="block text-[13px] font-medium text-gray-900">{t("guidedSetup.analysis.confirmReview")}</span>
+          <span className="mt-0.5 block text-xs leading-5 text-gray-500">{t("guidedSetup.analysis.confirmReviewHelp")}</span>
+        </span>
+      </div> : null}
     </> : null}
   </> : result ? <div className="space-y-4 py-2 text-center">
     <motion.span initial={{ scale: reduced ? 1 : 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: reduced ? 0 : 0.2 }} className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check size={20} aria-hidden="true" /></motion.span>
@@ -310,9 +405,9 @@ export default function AccountingAiSetupWizard({ onClose }: { source: string; o
   </div> : null;
 
   const primary = step === 0 ? { label: t("guidedSetup.continue"), action: () => setStep(1), disabled: false }
-    : step === 1 ? { label: t("guidedSetup.continue"), action: () => setStep(2), disabled: missingRequired.length > 0 }
+    : step === 1 ? { label: t("guidedSetup.continue"), action: () => setStep(2), disabled: missingRequired.length > 0 || (Boolean(selectedCountry) && questionnaireLoading && !countrySections) }
     : step === 2 ? { label: t("guidedSetup.generate"), action: () => void generate(), disabled: busy }
-    : step === 3 ? preview?.can_apply && !hasAssumptionCorrections ? { label: t("guidedSetup.apply"), action: () => void apply(), disabled: busy } : { label: hasAssumptionCorrections ? t("guidedSetup.regenerateWithCorrections") : t("guidedSetup.regenerate"), action: () => void generate(assumptionCorrections()), disabled: busy }
+    : step === 3 ? preview?.can_apply && !hasAssumptionCorrections ? { label: t("guidedSetup.apply"), action: () => void apply(), disabled: busy || !reviewConfirmed } : { label: hasAssumptionCorrections ? t("guidedSetup.regenerateWithCorrections") : t("guidedSetup.regenerate"), action: () => void generate(assumptionCorrections()), disabled: busy }
     : null;
 
   return <section className="space-y-4">

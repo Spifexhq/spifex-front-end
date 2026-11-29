@@ -1024,7 +1024,10 @@
     "available": "Disponible",
     "reviewIssue": "Vérifier",
     "issueCount": "{{count}} éléments nécessitent votre attention",
-    "openStep": "Ouvrir"
+    "openStep": "Ouvrir",
+    "openBankSettings": "Ajouter un compte bancaire",
+    "bankPrerequisiteTitle": "Ajoutez d'abord un compte bancaire",
+    "bankPrerequisite": "La configuration comptable nécessite au moins un compte bancaire actif pour relier les encaissements, paiements et virements aux livres. Ajoutez un compte bancaire, puis poursuivez la configuration."
   },
   "footer": {
     "book": "Livre",
@@ -1157,6 +1160,9 @@
       "accounting": {
         "title": "Comptabilité",
         "description": "Base, profondeur du plan et structure de reporting."
+      },
+      "country": {
+        "description": "Le pays détermine les questions juridiques, fiscales et de reporting local."
       }
     },
     "questions": {
@@ -1343,6 +1349,114 @@
       "suppliers": {
         "label": "Achetez-vous auprès de fournisseurs à crédit ?",
         "help": "Factures payées après réception des biens ou services."
+      },
+      "br_nfe": {
+        "label": "Émettez-vous des factures électroniques NF-e ?",
+        "help": "Facture électronique fédérale pour les biens ou services."
+      },
+      "br_iss": {
+        "label": "Payez-vous la taxe municipale sur les services (ISS) ?",
+        "help": "Taxe municipale sur les services, courante pour les entreprises et indépendants."
+      },
+      "br_payroll_charges": {
+        "label": "Payez-vous les charges sociales brésiliennes (INSS/FGTS) ?",
+        "help": "Cotisations patronales et versements au fonds de garantie."
+      },
+      "us_state_sales_tax": {
+        "label": "Collectez-vous la taxe de vente d'État ?",
+        "help": "Enregistrement et déclaration dans un ou plusieurs États."
+      },
+      "us_1099_contractors": {
+        "label": "Payez-vous des prestataires déclarés sur le formulaire 1099 ?",
+        "help": "Prestataires indépendants rémunérés pour des services."
+      },
+      "us_use_tax": {
+        "label": "Devez-vous suivre la use tax ?",
+        "help": "Taxe sur des biens utilisés dans un État où ils n'ont pas été taxés à l'achat."
+      },
+      "pt_saft": {
+        "label": "Êtes-vous tenu d'exporter des fichiers SAF-T ?",
+        "help": "Fichier normalisé d'audit fiscal."
+      },
+      "pt_iva_cash": {
+        "label": "Êtes-vous au régime de TVA sur encaissement ?",
+        "help": "La TVA est due au paiement des factures, pas à leur émission."
+      },
+      "pt_social_security": {
+        "label": "Payez-vous la sécurité sociale portugaise ?",
+        "help": "Cotisations patronales et des indépendants."
+      },
+      "es_iva_filing": {
+        "label": "À quelle fréquence déclarez-vous la TVA ?",
+        "help": "Période de déclaration habituelle de votre activité."
+      },
+      "es_intra_eu": {
+        "label": "Commercez-vous avec d'autres pays de l'UE ?",
+        "help": "Livraisons, acquisitions ou services intracommunautaires."
+      },
+      "es_sii": {
+        "label": "Êtes-vous dans le système SII ?",
+        "help": "Fourniture immédiate d'informations TVA pour les entreprises plus grandes."
+      },
+      "fr_tva_regime": {
+        "label": "Quel régime de TVA s'applique ?",
+        "help": "Normal, simplifié ou franchise en base."
+      },
+      "fr_fec": {
+        "label": "Devez-vous produire des fichiers FEC ?",
+        "help": "Fichier des écritures comptables pour le contrôle fiscal."
+      },
+      "fr_einvoicing": {
+        "label": "Êtes-vous concerné par la facturation électronique française ?",
+        "help": "Obligations de facture électronique pour les ventes B2B nationales."
+      },
+      "de_ust_regime": {
+        "label": "Quel régime d'USt s'applique ?",
+        "help": "TVA normale, régime des petites entreprises ou forfait."
+      },
+      "de_euer": {
+        "label": "Tenez-vous un compte de résultat EÜR ?",
+        "help": "Compte de résultat simplifié pour les petites entreprises."
+      },
+      "de_trade_tax": {
+        "label": "Payez-vous la taxe professionnelle (Gewerbesteuer) ?",
+        "help": "Taxe municipale sur les bénéfices de l'activité."
+      },
+      "uk_vat_scheme": {
+        "label": "Quel régime de TVA britannique s'applique ?",
+        "help": "Standard, Flat Rate, comptabilité de caisse ou régime de marge."
+      },
+      "uk_mtd": {
+        "label": "Êtes-vous soumis à Making Tax Digital ?",
+        "help": "Registres et déclarations de TVA numériques."
+      },
+      "uk_paye": {
+        "label": "Gérez-vous la paie via PAYE ?",
+        "help": "Impôt sur les salaires et National Insurance des employés."
+      },
+      "sa_zatca_phase": {
+        "label": "Quelle phase de facturation électronique ZATCA s'applique ?",
+        "help": "Phase d'intégration de la facture électronique saoudienne."
+      },
+      "sa_zakat": {
+        "label": "Déclarez-vous la Zakat ?",
+        "help": "Obligations de Zakat pour la propriété saoudienne et du CCG."
+      },
+      "sa_gosi": {
+        "label": "Payez-vous des cotisations GOSI ?",
+        "help": "Assurance sociale des employés."
+      },
+      "eu_vat_scheme": {
+        "label": "Quel régime de TVA de l'UE s'applique ?",
+        "help": "TVA normale, OSS, autoliquidation ou exonération."
+      },
+      "eu_intra_eu": {
+        "label": "Commercez-vous avec d'autres pays de l'UE ?",
+        "help": "Livraisons, acquisitions ou services intracommunautaires."
+      },
+      "eu_einvoicing": {
+        "label": "Votre pays exige-t-il la facturation électronique ?",
+        "help": "Règles nationales ou transfrontalières de facture électronique."
       }
     },
     "options": {
@@ -1411,7 +1525,73 @@
       "new_products": "Lancer de nouveaux produits",
       "equipment": "Acheter des équipements ou véhicules",
       "fundraising": "Lever des fonds ou un emprunt",
-      "new_locations": "Ouvrir un nouvel établissement"
+      "new_locations": "Ouvrir un nouvel établissement",
+      "brazil": "Brésil",
+      "usa": "États-Unis",
+      "portugal": "Portugal",
+      "spain": "Espagne",
+      "france": "France",
+      "germany": "Allemagne",
+      "united_kingdom": "Royaume-Uni",
+      "saudi_arabia": "Arabie saoudite",
+      "european_union": "Autre pays de l'Union européenne",
+      "mei": "MEI - micro-entrepreneur individuel",
+      "simples_nacional": "Entreprise Simples Nacional",
+      "ltda": "Limitada (Ltda.)",
+      "sa": "Sociedade Anonima (S.A.)",
+      "llc": "Société à responsabilité limitée (LLC)",
+      "s_corp": "Société S",
+      "c_corp": "Société C",
+      "sole_proprietor": "Entreprise individuelle",
+      "unipessoal": "Sociedade Unipessoal",
+      "lda": "Sociedade por Quotas (Lda.)",
+      "autonomo": "Autonome",
+      "sl": "Sociedad Limitada (S.L.)",
+      "cooperative": "Coopérative",
+      "micro_entreprise": "Micro-entreprise",
+      "sarl": "SARL",
+      "sas": "SAS",
+      "einzelunternehmen": "Entreprise individuelle",
+      "gmbh": "GmbH",
+      "ug": "UG (responsabilité limitée)",
+      "kg": "KG",
+      "ag": "AG",
+      "sole_trader": "Travailleur indépendant",
+      "ltd": "Société privée à responsabilité limitée (Ltd)",
+      "llp": "Société de responsabilité limitée (LLP)",
+      "sole_establishment": "Établissement individuel",
+      "jsc": "Société anonyme (JSC)",
+      "simples": "Simples Nacional",
+      "lucro_presumido": "Lucro Presumido",
+      "lucro_real": "Lucro Real",
+      "mei_tax": "Impôt mensuel fixe du MEI",
+      "state_sales_tax": "Taxe de vente d'État",
+      "federal_only": "Impôt fédéral uniquement",
+      "iva": "IVA",
+      "irc": "IRC",
+      "isencao": "Exonération de TVA",
+      "igic": "IGIC (Canaries)",
+      "irpf": "IRPF",
+      "tva": "TVA",
+      "franchise": "Franchise en base de TVA",
+      "ust": "Umsatzsteuer (USt)",
+      "kleinunternehmer": "Régime Kleinunternehmer",
+      "flat_rate": "Régime Flat Rate",
+      "margin": "Régime de la marge",
+      "zakat": "Zakat",
+      "oss": "One Stop Shop (OSS)",
+      "reverse_charge": "Autoliquidation",
+      "exempt": "Exonération de TVA",
+      "apr": "5 avril",
+      "monthly": "Mensuel",
+      "quarterly": "Trimestriel",
+      "annual": "Annuel",
+      "normal": "Régime normal",
+      "simplified": "Régime simplifié",
+      "small_business": "Régime des petites entreprises",
+      "phase_1": "ZATCA phase 1",
+      "phase_2": "ZATCA phase 2 (intégration)",
+      "not_required": "Non requis"
     },
     "summary": {
       "books": "Livres",
@@ -1502,7 +1682,52 @@
     "downloadChartCsv": "Télécharger le CSV",
     "copyChart": "Copier les lignes",
     "copied": "Copié",
-    "copyError": "Impossible de copier les lignes du plan."
+    "copyError": "Impossible de copier les lignes du plan.",
+    "loadingQuestions": "Chargement des questions pour ce pays...",
+    "improvementsTitle": "Points d'amélioration",
+    "improvementsHelp": "Décrivez ce qui doit changer dans les comptes, catégories ou liens bancaires. Nous générons un nouvel aperçu avec vos points.",
+    "improvementsPlaceholder": "Par exemple : séparer les frais de carte des frais bancaires et ajouter une catégorie pour les commissions de place de marché.",
+    "regenerateWithFeedback": "Générer à nouveau avec ces points",
+    "analysis": {
+      "title": "Revue spécialisée",
+      "categoryCounts": "{{existing}} catégories existantes, {{generated}} complémentaires",
+      "noCounts": "Aucun élément",
+      "issuesTitle": "Points à revoir",
+      "allClear": "Tous les contrôles sont passés.",
+      "confirmReview": "J'ai examiné l'analyse par étapes",
+      "confirmReviewHelp": "Confirmez les comptes, catégories et corrélations avant d'appliquer.",
+      "strategy": {
+        "generated": "Aucune catégorie n'existait : un ensemble complet a été généré et vérifié.",
+        "existing_extended": "Les catégories existantes ont été conservées et des catégories complémentaires ont été ajoutées.",
+        "existing_reused": "Les catégories existantes ont été conservées et réutilisées dans les règles."
+      },
+      "status": {
+        "pass": "Validé",
+        "attention": "À revoir"
+      },
+      "stages": {
+        "accounts": "Comptes générés",
+        "account_review": "Adéquation des comptes",
+        "categories": "Catégories",
+        "correlations": "Corrélations",
+        "conversion": "Format du système",
+        "final_review": "Revue finale"
+      },
+      "counts": {
+        "accounts": "comptes",
+        "posting_accounts": "comptes de mouvement",
+        "issues": "problèmes",
+        "existing": "existantes",
+        "generated": "générées",
+        "total": "total",
+        "rules": "règles",
+        "bank_mappings": "liens bancaires",
+        "unmapped_banks": "banques non liées",
+        "categories_without_rules": "catégories sans règles",
+        "books": "livres",
+        "warnings": "avertissements"
+      }
+    }
   },
   "overview": {
     "title": "Vue d’ensemble comptable",

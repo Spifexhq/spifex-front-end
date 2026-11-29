@@ -12,6 +12,8 @@ import type {
   AiSetupContext,
   AiSetupPreviewRequest,
   AiSetupPreviewResponse,
+  AiSetupQuestionnaireResponse,
+  AiSetupLevel,
 } from '@/models/settings/accountingAiSetup';
 import type { AxiosProgressEvent } from 'axios'
 import type { MfaRequiredPayload, SignInRequest, SignInResend2FARequest,
@@ -742,6 +744,7 @@ export const api = {
   startAccountingSetup: () => request<AccountingSetupStatus>('business/ledger/setup/start/', 'POST', {}),
   activateAccounting: (revision: string) => request<AccountingSetupStatus>('business/ledger/setup/activate/', 'POST', { revision }),
   getAccountingAiSetupContext: () => request<AiSetupContext>('business/ledger/setup/ai-guide/context/', 'GET', undefined, { fresh: true }),
+  getAccountingAiSetupQuestionnaire: (params: { level: AiSetupLevel; country: string }) => request<AiSetupQuestionnaireResponse>('business/ledger/setup/ai-guide/questionnaire/', 'GET', params, { fresh: true }),
   previewAccountingAiSetup: (payload: AiSetupPreviewRequest) => request<AiSetupPreviewResponse>('business/ledger/setup/ai-guide/preview/', 'POST', payload, { timeout: 120_000 }),
   applyAccountingAiSetup: (payload: AiSetupApplyRequest) => request<AiSetupApplyResponse>('business/ledger/setup/ai-guide/apply/', 'POST', payload, { timeout: 120_000 }),
   deleteAccountingBook: (id: string) => request(`business/ledger/books/${id}/`, "DELETE"),
