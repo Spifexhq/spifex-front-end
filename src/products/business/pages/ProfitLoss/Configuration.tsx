@@ -15,7 +15,7 @@ import Input from "@/shared/ui/Input";
 import { Select } from "@/shared/ui/Select";
 import Snackbar from "@/shared/ui/Snackbar";
 import TableCard from "@/shared/ui/TableCard";
-import TopProgress from "@/shared/ui/Loaders/TopProgress";
+import { PageSkeletonShell } from "@/shared/ui/Loaders/PageSkeleton";
 import { pnlLineLabel } from "./labels";
 
 type Snack =
@@ -301,7 +301,7 @@ export default function ProfitLossConfiguration() {
     }
   };
 
-  if (loading && !config) return <TopProgress active variant="center" />;
+  if (loading && !config) return <PageSkeletonShell variant="form" rows={6} />;
 
   if (!config) {
     return (

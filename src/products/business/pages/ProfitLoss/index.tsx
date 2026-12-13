@@ -14,7 +14,7 @@ import MetricCard from "@/shared/ui/MetricCard";
 import { Select } from "@/shared/ui/Select";
 import Snackbar from "@/shared/ui/Snackbar";
 import TableCard from "@/shared/ui/TableCard";
-import TopProgress from "@/shared/ui/Loaders/TopProgress";
+import { PageSkeletonShell } from "@/shared/ui/Loaders/PageSkeleton";
 import { pnlLineLabel } from "./labels";
 
 type Snack =
@@ -169,7 +169,7 @@ export default function ProfitLossReport() {
     [report, t],
   );
 
-  if (loading && !report) return <TopProgress active variant="center" />;
+  if (loading && !report) return <PageSkeletonShell variant="accounting" rows={6} />;
 
   return (
     <main className="min-w-0 px-4 py-6 text-gray-900 md:px-7">
